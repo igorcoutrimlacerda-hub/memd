@@ -1,0 +1,506 @@
+{
+  "schema": 1,
+  "protocolVersion": "e16/v0.9",
+  "docPath": "docs/PROTOCOLO-VALIDACAO-v0.9.md",
+  "generatedBy": "manual-e16",
+  "temporalHonesty": "E11-E15 foram desenvolvimento/exploratorios no worktree v0.9 (sem commit) sobre e328e89; este protocolo congela criterios, metricas, baselines e comandos antes da validacao final integrada; a execucao final e confirmatoria e nao reescreve resultados apos ver.",
+  "criteria": [
+    {
+      "id": "C1",
+      "condition": "Demonstrar com host real OpenCode 2.5.1 e provedor local simulado recusa de delegacao invalida antes da criacao do filho e entrega da delegacao valida no primeiro pedido ao modelo, com rotas habilitadas e limites explicitos.",
+      "evidence": [
+        "Ensaio isolado E-SPAWN.0 T0-T5b/T5a (relatorio sanitizado preservado; host/produto nao alterados)",
+        "docs/ESPAWN.md secao 8 (limites de garantia: apenas rota nativa subagent; rotas alternativas nao controladas; UPS canonico real/Step 0/budgets reais ND)",
+        "memd/test/v09-espawn.test.ts",
+        "plugin/test/espawn.test.ts"
+      ],
+      "commands": [
+        "bun test memd/test/v09-espawn.test.ts",
+        "bun test plugin/test/espawn.test.ts"
+      ]
+    },
+    {
+      "id": "C2",
+      "condition": "Implementar E-SPAWN com UPS canonico uma unica vez, perfil autorizado, bloco dinamico completo, isolamento, retomada, compactacao, preservacao de essenciais e cobertura/bloqueio das rotas habilitadas.",
+      "evidence": [
+        "memd/src/cognition/spawn.ts",
+        "plugin/src/espawn.ts",
+        "plugin/index.ts (hooks execute.before/execute.after/context/compaction)",
+        "memd/src/http.ts (rota UPS exige papel explicito, sem fallback privilegiado)",
+        "docs/ESPAWN.md",
+        "memd/test/v09-espawn.test.ts",
+        "plugin/test/espawn.test.ts"
+      ],
+      "commands": [
+        "bun test memd/test/v09-espawn.test.ts plugin/test/espawn.test.ts",
+        "bun test plugin/test",
+        "bun run typecheck"
+      ]
+    },
+    {
+      "id": "C3",
+      "condition": "Projeto H observador consultivo com autoridade do agente principal preservada.",
+      "evidence": [
+        "memd/src/cognition/projeto-h-observer.ts (mode=observation, authority=none, readOnly=true, applied=false, writeCapable=false, canChangeFocus=false, canChangePlan=false)",
+        "memd/src/cognition/projeto-h-eval.ts (avaliacao deterministica E12, 7 cenarios, 11/11 gates, sem alegacao de ganho cognitivo)",
+        "memd/src/http.ts (rota GET somente leitura)",
+        "docs/PROJETO-H-OBSERVADOR.md",
+        "docs/PROJETO-H-AVALIACAO.md"
+      ],
+      "commands": [
+        "bun test memd/test/v09-projeto-h-observer.test.ts memd/test/v09-projeto-h-eval.test.ts",
+        "bun bench/projeto-h-eval.ts --json",
+        "bun scripts/reproducible-baselines.ts --compare"
+      ]
+    },
+    {
+      "id": "C4",
+      "condition": "Memorias sinteticas com origem identificada, contexto pertinente e sem prova de execucao real.",
+      "evidence": [
+        "memd/src/core/synthetic-specializations.ts (origem/fingerprint/cenarios/tetos 120/80, validacao explicita, separacao de prova real)",
+        "memd/src/cognition/synthetic-strategies-attention.ts (10 cenarios, 99/99 gates, pesos inalterados, neural/RL desligados)",
+        "bench/baselines/v09/ (3 baselines congelados, 25126 bytes, familia v0.9-synthetic-deterministic)",
+        "docs/ESPECIALIZACAO-SINTETICA.md",
+        "docs/ESTRATEGIAS-ATENCAO-SINTETICAS.md",
+        "docs/ARTEFATOS-REPRODUZIVEIS.md"
+      ],
+      "commands": [
+        "bun test memd/test/v09-synthetic-specializations.test.ts memd/test/v09-synthetic-strategies-attention.test.ts memd/test/v09-reproducible-baselines.test.ts memd/test/v09-validation-protocol.test.ts",
+        "bun run bench:synthetic-specializations --json",
+        "bun run bench:synthetic-strategies-attention --json",
+        "bun run bench:baselines:check",
+        "bun run bench:baselines:compare"
+      ]
+    },
+    {
+      "id": "C5",
+      "condition": "Integracao verificada com typecheck, testes, regressoes, benchmarks, evidencias atuais vinculadas a revisao e documentacao de uso/limitacoes/reversao.",
+      "evidence": [
+        "Matriz de validacao final (secao 3 do protocolo)",
+        "scripts/validate-v09.ts + docs/protocols/v09-validation.json + memd/test/v09-validation-protocol.test.ts",
+        "Legado E10 preservado: 37 artefatos / 494033 bytes / 9 datasets",
+        "Baselines v0.9 congelados: 3 artefatos / 25126 bytes; hashes 16b7053a.../a458cb05.../9958aeb7...",
+        "Rollback documentado (secao 6); v0.8-checkpoint-E10 intacta; sem commit/push"
+      ],
+      "commands": [
+        "bun run typecheck",
+        "bun test memd/test",
+        "bun test plugin/test",
+        "bun run bench:ci",
+        "bun scripts/versioned-results.ts --check",
+        "bun scripts/reproducible-baselines.ts --check",
+        "bun scripts/reproducible-baselines.ts --compare",
+        "bun scripts/validate-v09.ts --check --json",
+        "bun scripts/validate-v09.ts --full"
+      ]
+    }
+  ],
+  "baselines": {
+    "dir": "bench/baselines/v09",
+    "manifest": "bench/baselines/v09/manifest.json",
+    "manifestSha256": "3a35b1cdb3e2a0eca6d5b53f2c8bc159e8cea8277d88827b781b3c2ea107d204",
+    "manifestBytes": 10102,
+    "totalBytes": 25126,
+    "family": "v0.9-synthetic-deterministic",
+    "artifactLimitBytes": 262144,
+    "totalLimitBytes": 2097152,
+    "artifacts": [
+      {
+        "path": "projeto-h-eval.json",
+        "benchmark": "projeto-h-eval",
+        "protocolVersion": "e12",
+        "bytes": 7645,
+        "sha256": "b57385b472bacf27aa90f155a87f2f0f7631cd59a839bd266f1fb3f8e07230d5",
+        "projectionHash": "16b7053aaf53128940f925bda3dd519b08c5f6a5f0c3cd3bab46cc53765be1f4",
+        "gatesPassed": 11,
+        "gatesTotal": 11
+      },
+      {
+        "path": "synthetic-specializations.json",
+        "benchmark": "synthetic-specializations",
+        "protocolVersion": "1.0",
+        "bytes": 6832,
+        "sha256": "4032b6004f039225c326e93717cf68c33a8deb083846aaf91af3f789a3b0adfc",
+        "projectionHash": "a458cb053a494bf34c690001b8f794072262a07f7b0833d27740eff19b4866e3",
+        "gatesPassed": 46,
+        "gatesTotal": 46
+      },
+      {
+        "path": "synthetic-strategies-attention.json",
+        "benchmark": "synthetic-strategies-attention",
+        "protocolVersion": "1.0",
+        "bytes": 10649,
+        "sha256": "915945bde042c727921030ef170b5495e26a881053948ddb412b3b9461a81533",
+        "projectionHash": "9958aeb7b09ca5d932e01aec35678d506e88fb9321b3df099fbbb548066ddae3",
+        "gatesPassed": 99,
+        "gatesTotal": 99
+      }
+    ]
+  },
+  "legacyE10": {
+    "artifacts": 37,
+    "bytes": 494033,
+    "datasets": 9,
+    "message": "OK: 37 artefatos verificados (494033 bytes), 9 datasets referenciados"
+  },
+  "frozenGates": {
+    "E11": {
+      "mode": "observation",
+      "authority": "none",
+      "readOnly": true,
+      "applied": false,
+      "readOnlySnapshotIdentical": true
+    },
+    "E12": {
+      "scenarios": 7,
+      "positiveScenarios": 5,
+      "negativeScenarios": 2,
+      "baselineTp": 0,
+      "baselineFp": 0,
+      "baselineFn": 7,
+      "baselineTn": 2,
+      "supervisedTp": 7,
+      "supervisedFp": 0,
+      "supervisedFn": 0,
+      "supervisedTn": 2,
+      "gatesPassed": 11,
+      "gatesTotal": 11,
+      "renderTokens": 758,
+      "renderBytes": 3181,
+      "alerts": 7,
+      "llmCalls": 0,
+      "auxTokens": 0,
+      "costUsd": 0,
+      "latencyMs": null,
+      "attemptsAvoided": 7,
+      "tokensSaved": 8100,
+      "minutesSaved": 57,
+      "reworkReduced": 6,
+      "netTokensAfterSupervisionCost": 7342,
+      "simulated": true
+    },
+    "E13": {
+      "scenarios": 3,
+      "validProposals": 3,
+      "rejectedProposals": 17,
+      "maxTokens": 120,
+      "compactMaxTokens": 80,
+      "gatesPassed": 46,
+      "gatesTotal": 46,
+      "evidence": false,
+      "isProof": false
+    },
+    "E14": {
+      "scenarios": 10,
+      "attentionScenarios": 5,
+      "strategiesScenarios": 5,
+      "scenarioGatesPassed": 87,
+      "globalGates": 12,
+      "gatesPassed": 99,
+      "gatesTotal": 99,
+      "attentionWeightsUnchanged": true,
+      "neuralDisabled": true,
+      "rlDisabled": true,
+      "noCognitiveGainClaim": true
+    },
+    "E15": {
+      "artifacts": 3,
+      "totalBytes": 25126,
+      "family": "v0.9-synthetic-deterministic",
+      "legacyArtifacts": 37,
+      "legacyBytes": 494033,
+      "legacyDatasets": 9
+    },
+    "ESPAWN": {
+      "requiredFields": 15,
+      "defaultMaxDynamicChars": 6000,
+      "defaultMaxDynamicTokens": 1500,
+      "profiles": ["planner", "builder", "projeto-h", "software-engineer-worker"],
+      "controlledRoutes": ["subagent"],
+      "uncontrolledRoutes": ["commands-with-subagent", "code-mode-agent", "automations-with-subagent", "direct-api-or-other-plugin"],
+      "t5a": "FAIL/PARTIAL",
+      "t5b": "PASS"
+    },
+    "ESPAWN0": {
+      "t0": "PASS",
+      "t1": "PASS",
+      "t2": "PASS",
+      "t3": "PASS",
+      "t4": "PASS",
+      "t5a": "FAIL/PARTIAL",
+      "t5b": "PASS",
+      "canonicalUpsReal": "ND",
+      "step0Real": "ND",
+      "realBudgets": "ND"
+    }
+  },
+  "requiredFiles": [
+    "docs/PROTOCOLO-VALIDACAO-v0.9.md",
+    "docs/protocols/v09-validation.json",
+    "scripts/validate-v09.ts",
+    "scripts/reproducible-baselines.ts",
+    "scripts/versioned-results.ts",
+    "scripts/bench-ci.ts",
+    "memd/test/v09-validation-protocol.test.ts",
+    "memd/test/v09-espawn.test.ts",
+    "plugin/test/espawn.test.ts",
+    "memd/test/v09-projeto-h-observer.test.ts",
+    "memd/test/v09-projeto-h-eval.test.ts",
+    "memd/test/v09-synthetic-specializations.test.ts",
+    "memd/test/v09-synthetic-strategies-attention.test.ts",
+    "memd/test/v09-reproducible-baselines.test.ts",
+    "memd/src/cognition/spawn.ts",
+    "plugin/src/espawn.ts",
+    "plugin/index.ts",
+    "memd/src/cognition/projeto-h-observer.ts",
+    "memd/src/cognition/projeto-h-eval.ts",
+    "memd/src/core/synthetic-specializations.ts",
+    "memd/src/cognition/synthetic-strategies-attention.ts",
+    "bench/projeto-h-eval.ts",
+    "bench/synthetic-specializations.ts",
+    "bench/synthetic-strategies-attention.ts",
+    "bench/baselines/v09/manifest.json",
+    "bench/baselines/v09/projeto-h-eval.json",
+    "bench/baselines/v09/synthetic-specializations.json",
+    "bench/baselines/v09/synthetic-strategies-attention.json",
+    "docs/ESPAWN.md",
+    "docs/PROJETO-H-OBSERVADOR.md",
+    "docs/PROJETO-H-AVALIACAO.md",
+    "docs/ESPECIALIZACAO-SINTETICA.md",
+    "docs/ESTRATEGIAS-ATENCAO-SINTETICAS.md",
+    "docs/ARTEFATOS-REPRODUZIVEIS.md",
+    "docs/OPERATIONS.md",
+    "package.json"
+  ],
+  "validationMatrix": [
+    {
+      "id": "validate-v09-check",
+      "command": "bun scripts/validate-v09.ts --check --json",
+      "args": ["scripts/validate-v09.ts", "--check", "--json"],
+      "full": true
+    },
+    {
+      "id": "typecheck",
+      "command": "bun run typecheck",
+      "args": ["run", "typecheck"],
+      "full": true
+    },
+    {
+      "id": "test-e16",
+      "command": "bun test memd/test/v09-validation-protocol.test.ts",
+      "args": ["test", "memd/test/v09-validation-protocol.test.ts"],
+      "full": true
+    },
+    {
+      "id": "test-v09-suites",
+      "command": "bun test memd/test/v09-espawn.test.ts memd/test/v09-projeto-h-observer.test.ts memd/test/v09-projeto-h-eval.test.ts memd/test/v09-synthetic-specializations.test.ts memd/test/v09-synthetic-strategies-attention.test.ts memd/test/v09-reproducible-baselines.test.ts plugin/test/espawn.test.ts",
+      "args": [
+        "test",
+        "memd/test/v09-espawn.test.ts",
+        "memd/test/v09-projeto-h-observer.test.ts",
+        "memd/test/v09-projeto-h-eval.test.ts",
+        "memd/test/v09-synthetic-specializations.test.ts",
+        "memd/test/v09-synthetic-strategies-attention.test.ts",
+        "memd/test/v09-reproducible-baselines.test.ts",
+        "plugin/test/espawn.test.ts"
+      ],
+      "full": true
+    },
+    {
+      "id": "test-memd",
+      "command": "bun test memd/test",
+      "args": ["test", "memd/test"],
+      "full": true
+    },
+    {
+      "id": "test-plugin",
+      "command": "bun test plugin/test",
+      "args": ["test", "plugin/test"],
+      "full": true
+    },
+    {
+      "id": "bench-ci",
+      "command": "bun run bench:ci",
+      "args": ["scripts/bench-ci.ts"],
+      "full": true
+    },
+    {
+      "id": "legacy-check",
+      "command": "bun scripts/versioned-results.ts --check",
+      "args": ["scripts/versioned-results.ts", "--check"],
+      "full": true
+    },
+    {
+      "id": "baselines-check",
+      "command": "bun scripts/reproducible-baselines.ts --check",
+      "args": ["scripts/reproducible-baselines.ts", "--check"],
+      "full": true
+    },
+    {
+      "id": "baselines-compare",
+      "command": "bun scripts/reproducible-baselines.ts --compare",
+      "args": ["scripts/reproducible-baselines.ts", "--compare"],
+      "full": true
+    },
+    {
+      "id": "validate-v09-final",
+      "command": "bun scripts/validate-v09.ts --check",
+      "args": ["scripts/validate-v09.ts", "--check"],
+      "full": true
+    }
+  ],
+  "requiredProtocolSections": [
+    "## 1. Escopo e honestidade temporal",
+    "## 2. Critérios de aceite C1–C5",
+    "## 3. Matriz de validação final",
+    "## 4. Métricas e gates pré-registrados",
+    "## 5. Resultados nulos, negativos e incertezas",
+    "## 6. Rollback documentado",
+    "## 7. Privacidade, segurança e limites",
+    "## 8. Aplicação verificável e execução final"
+  ],
+  "protocolTokens": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "25126",
+    "16b7053aaf53128940f925bda3dd519b08c5f6a5f0c3cd3bab46cc53765be1f4",
+    "a458cb053a494bf34c690001b8f794072262a07f7b0833d27740eff19b4866e3",
+    "9958aeb7b09ca5d932e01aec35678d506e88fb9321b3df099fbbb548066ddae3",
+    "37 artefatos",
+    "494033",
+    "9 datasets",
+    "99/99",
+    "46/46",
+    "11/11",
+    "120",
+    "80",
+    "T5a",
+    "T5b",
+    "sem alegação de ganho cognitivo",
+    "resultado nulo",
+    "rollback",
+    "detalhado.md",
+    "v0.8-checkpoint-E10",
+    "não controladas"
+  ],
+  "rollbackGroups": [
+    {
+      "id": "espawn",
+      "label": "E-SPAWN/plugin/http/agents/docs",
+      "paths": [
+        "memd/src/cognition/spawn.ts",
+        "plugin/src/espawn.ts",
+        "plugin/index.ts",
+        "memd/src/http.ts",
+        "memd/test/v09-espawn.test.ts",
+        "plugin/test/espawn.test.ts",
+        "docs/ESPAWN.md",
+        "agents/software-engineer.md"
+      ],
+      "note": "Remover hooks/imports/rotas/blocos E-SPAWN dos arquivos compartilhados; reverter rota UPS reabre fallback privilegiado (nao recomendado); sem migracao de banco."
+    },
+    {
+      "id": "e11",
+      "label": "E11 observer/http",
+      "paths": [
+        "memd/src/cognition/projeto-h-observer.ts",
+        "memd/src/http.ts",
+        "memd/test/v09-projeto-h-observer.test.ts",
+        "docs/PROJETO-H-OBSERVADOR.md"
+      ],
+      "note": "Remover modulo/rota/teste/doc; somente leitura, sem tabela/estado proprio."
+    },
+    {
+      "id": "e12",
+      "label": "E12 eval/bench",
+      "paths": [
+        "memd/src/cognition/projeto-h-eval.ts",
+        "bench/projeto-h-eval.ts",
+        "memd/test/v09-projeto-h-eval.test.ts",
+        "docs/PROJETO-H-AVALIACAO.md",
+        "package.json"
+      ],
+      "note": "Remover arquivos novos e entrada bench:projeto-h; nao alterar bench:ci/DEFAULT_BENCHMARKS."
+    },
+    {
+      "id": "e13",
+      "label": "E13 synthetic db/core/inject/outcomes/evidence/http/client/bench/docs",
+      "paths": [
+        "memd/src/core/synthetic-specializations.ts",
+        "memd/src/db.ts",
+        "memd/src/core/inject.ts",
+        "memd/src/core/outcomes.ts",
+        "memd/src/core/evidence.ts",
+        "memd/src/http.ts",
+        "plugin/src/client.ts",
+        "bench/synthetic-specializations.ts",
+        "memd/test/v09-synthetic-specializations.test.ts",
+        "docs/ESPECIALIZACAO-SINTETICA.md",
+        "package.json"
+      ],
+      "note": "Retirar blocos/imports e arquivos novos; tabela aditiva pode permanecer inerte; nao dropar banco real."
+    },
+    {
+      "id": "e14",
+      "label": "E14 synthetic scenarios/bench/docs",
+      "paths": [
+        "memd/src/cognition/synthetic-strategies-attention.ts",
+        "bench/synthetic-strategies-attention.ts",
+        "memd/test/v09-synthetic-strategies-attention.test.ts",
+        "docs/ESTRATEGIAS-ATENCAO-SINTETICAS.md",
+        "package.json"
+      ],
+      "note": "Remover arquivos novos/entrada no package.json e secoes; pesos/neural/RL nao foram alterados."
+    },
+    {
+      "id": "e15",
+      "label": "E15 baselines/script/docs",
+      "paths": [
+        "scripts/reproducible-baselines.ts",
+        "bench/baselines/v09/",
+        "memd/test/v09-reproducible-baselines.test.ts",
+        "docs/ARTEFATOS-REPRODUZIVEIS.md",
+        "docs/OPERATIONS.md",
+        "docs/CONTEXTO-USO-ORCAMENTO.md",
+        "package.json"
+      ],
+      "note": "Remover arquivos novos/diretorio de baselines e entradas bench:baselines:*; bench/results/versioned e legado E10 intactos."
+    },
+    {
+      "id": "e16",
+      "label": "E16 protocolo/runner/test",
+      "paths": [
+        "docs/PROTOCOLO-VALIDACAO-v0.9.md",
+        "docs/protocols/v09-validation.json",
+        "scripts/validate-v09.ts",
+        "memd/test/v09-validation-protocol.test.ts",
+        "docs/OPERATIONS.md",
+        "docs/ARTEFATOS-REPRODUZIVEIS.md",
+        "package.json"
+      ],
+      "note": "Remover arquivos novos/entrada validate:v09 e secoes E16; preserva E11-E15 e baselines."
+    }
+  ],
+  "privacy": {
+    "syntheticDataOnly": true,
+    "noSecrets": true,
+    "noPrivatePaths": true,
+    "noNetwork": true,
+    "noLlm": true,
+    "noDaemon": true,
+    "noRealDatabase": true,
+    "neuralShadowUnchanged": true,
+    "rlDisabled": true,
+    "weightsUnchanged": true
+  },
+  "limits": [
+    "Validacao local deterministica/offline; nao representa producao nem prova causal ou ganho cognitivo.",
+    "C1 depende de evidencia preservada do ensaio E-SPAWN.0 em host real OpenCode 2.5.1; o harness nao e reexecutado em CI/testes unitarios.",
+    "Apenas a rota nativa subagent e controlada por E-SPAWN; rotas alternativas nao sao controladas.",
+    "E13 e dado sintetico (evidence=false, isProof=false); E14 mede invariantes; E15 nao e comparavel ao baseline E10/historico/live.",
+    "Nenhum commit, push, tag, publicacao, daemon ou banco real e usado."
+  ]
+}

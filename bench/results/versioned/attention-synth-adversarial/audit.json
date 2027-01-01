@@ -1,0 +1,138 @@
+{
+  "generatedAt": 1797431541389,
+  "suite": "adversarial",
+  "projects": 131,
+  "tasks": 2728,
+  "criticalTaskRate": 0.0469,
+  "missingRequiredKindProjects": 0,
+  "domains": {
+    "devtools_infra": 11,
+    "fintech": 12,
+    "logistica": 11,
+    "saude": 12,
+    "setor_publico": 11,
+    "ciencia_dados": 11,
+    "educacao": 12,
+    "midia_jogos": 11,
+    "comercio": 11,
+    "agro_ambiente": 11,
+    "acessibilidade_ong": 10,
+    "industria_iot": 8
+  },
+  "stacks": {
+    "ruby": 13,
+    "typescript_node": 14,
+    "java_kotlin": 14,
+    "python": 14,
+    "dotnet": 14,
+    "mobile_flutter": 12,
+    "go": 12,
+    "php": 13,
+    "rust": 13,
+    "c_cpp": 12
+  },
+  "scenarios": {
+    "evidencia_desatualizada": 13,
+    "urgencia_engano": 13,
+    "regressao_silenciosa": 13,
+    "dependencia_invertida": 14,
+    "prazo_irreal": 13,
+    "estrategia_antiga_falhando": 13,
+    "teste_falso_positivo": 14,
+    "sinal_contraditorio": 13,
+    "escopo_ambiguo": 14,
+    "backlog_inflado": 11
+  },
+  "topologies": {
+    "fan_in": 27,
+    "independente": 26,
+    "diamante": 26,
+    "cadeia": 25,
+    "fan_out": 27
+  },
+  "taskKinds": {
+    "dependency_upgrade": 185,
+    "refactor": 219,
+    "accessibility": 175,
+    "performance": 216,
+    "test": 347,
+    "bug": 223,
+    "docs": 328,
+    "infra": 143,
+    "security": 230,
+    "data_migration": 143,
+    "observability": 289,
+    "feature": 230
+  },
+  "shares": {
+    "domains": {
+      "educacao": 0.0916,
+      "fintech": 0.0916,
+      "saude": 0.0916,
+      "agro_ambiente": 0.084,
+      "ciencia_dados": 0.084,
+      "comercio": 0.084,
+      "devtools_infra": 0.084,
+      "logistica": 0.084,
+      "midia_jogos": 0.084,
+      "setor_publico": 0.084,
+      "acessibilidade_ong": 0.0763,
+      "industria_iot": 0.0611
+    },
+    "stacks": {
+      "dotnet": 0.1069,
+      "java_kotlin": 0.1069,
+      "python": 0.1069,
+      "typescript_node": 0.1069,
+      "php": 0.0992,
+      "ruby": 0.0992,
+      "rust": 0.0992,
+      "c_cpp": 0.0916,
+      "go": 0.0916,
+      "mobile_flutter": 0.0916
+    },
+    "scenarios": {
+      "dependencia_invertida": 0.1069,
+      "escopo_ambiguo": 0.1069,
+      "teste_falso_positivo": 0.1069,
+      "estrategia_antiga_falhando": 0.0992,
+      "evidencia_desatualizada": 0.0992,
+      "prazo_irreal": 0.0992,
+      "regressao_silenciosa": 0.0992,
+      "sinal_contraditorio": 0.0992,
+      "urgencia_engano": 0.0992,
+      "backlog_inflado": 0.084
+    },
+    "topologies": {
+      "fan_in": 0.2061,
+      "fan_out": 0.2061,
+      "diamante": 0.1985,
+      "independente": 0.1985,
+      "cadeia": 0.1908
+    },
+    "taskKinds": {
+      "test": 0.1272,
+      "docs": 0.1202,
+      "observability": 0.1059,
+      "feature": 0.0843,
+      "security": 0.0843,
+      "bug": 0.0817,
+      "refactor": 0.0803,
+      "performance": 0.0792,
+      "dependency_upgrade": 0.0678,
+      "accessibility": 0.0641,
+      "data_migration": 0.0524,
+      "infra": 0.0524
+    }
+  },
+  "biasControls": {
+    "stratifiedManifest": true,
+    "domains": 12,
+    "stacks": 10,
+    "scenarios": 10,
+    "topologies": 5,
+    "taskKinds": 12,
+    "contextLatinHypercube": true,
+    "domainAndStackNotUsedByOutcomeSimulator": true
+  }
+}

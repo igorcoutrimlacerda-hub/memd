@@ -1,0 +1,1446 @@
+{
+  "benchmark": "ablation",
+  "version": "0.4.2",
+  "deterministic": true,
+  "simulated": true,
+  "llm": false,
+  "passed": true,
+  "fixture": {
+    "project": "prj_ablation",
+    "tasks": [
+      "cart",
+      "resume",
+      "strategy"
+    ],
+    "tokensAggregation": "sum_over_tasks",
+    "executor": "fixed-deterministic (no LLM)",
+    "network": false
+  },
+  "configApplied": {
+    "llm.enabled": false,
+    "embeddings.mode": "off",
+    "rag.enabled": true,
+    "map.enabled": true,
+    "snapshot.enabled": true,
+    "attention.enabled": true,
+    "git.enabled": true,
+    "agents.strategiesTokens": 140,
+    "attention.neural.enabled": false,
+    "attention.neural.modelPath": "$MEMD_HOME/models/attention-nn.json",
+    "attention.neural.shadow": true,
+    "attention.weights.neural": 0,
+    "attention.neural.rl.enabled": false
+  },
+  "conditions": [
+    {
+      "id": "baseline",
+      "label": "baseline (defaults dos subsistemas)",
+      "description": "Subsistemas nos defaults reais (rag/map/snapshot/attention/git ligados, estratégias 140 tokens, neural/RL desligados); LLM/embeddings/guide/reflection desligados para determinismo.",
+      "patch": {},
+      "expectedReadback": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": true,
+        "map.enabled": true,
+        "snapshot.enabled": true,
+        "attention.enabled": true,
+        "git.enabled": true,
+        "agents.strategiesTokens": 140,
+        "attention.neural.enabled": false,
+        "attention.neural.modelPath": "$MEMD_HOME/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": false
+      },
+      "configApplied": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": true,
+        "map.enabled": true,
+        "snapshot.enabled": true,
+        "attention.enabled": true,
+        "git.enabled": true,
+        "agents.strategiesTokens": 140,
+        "attention.neural.enabled": false,
+        "attention.neural.modelPath": "$MEMD_HOME/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": false
+      },
+      "observedDifference": {
+        "score": 0,
+        "criteriaPassed": 0,
+        "tokensStable": 0,
+        "tokensDynamic": 0,
+        "tokensPlan": 0,
+        "tokensMap": 0,
+        "tokensPlanMap": 0,
+        "tokensSnapshot": 0,
+        "tokensStrategies": 0,
+        "tokensAttention": 0,
+        "tokensRag": 0,
+        "notesStable": 0,
+        "notesDynamic": 0,
+        "notesTotal": 0,
+        "ledgerEvents": 0,
+        "ledgerCommits": 0,
+        "ledgerCommitted": 0,
+        "strategiesSeeded": 0,
+        "strategiesInjected": 0,
+        "strategiesApplied": 0,
+        "attentionDecisions": 0,
+        "attentionNeuralFactor": 0,
+        "attentionNeuralScore": 0,
+        "attentionRLUpdates": 0,
+        "attentionRLBias": 0
+      },
+      "metrics": {
+        "score": 1,
+        "criteriaPassed": 8,
+        "criteriaTotal": 8,
+        "taskScores": {
+          "cart": 1,
+          "resume": 1,
+          "strategy": 1
+        },
+        "criteria": {
+          "cart": {
+            "contract_tokens": true,
+            "map_injected": true,
+            "rag_extra_injected": true
+          },
+          "resume": {
+            "checkpoint_recovered": true,
+            "snapshot_injected": true,
+            "attention_injected": true
+          },
+          "strategy": {
+            "strategy_recommended": true,
+            "strategy_guidance": true
+          }
+        },
+        "tokens": {
+          "stable": 765,
+          "dynamic": 2533,
+          "plan": 507,
+          "map": 247,
+          "planMap": 754,
+          "snapshot": 294,
+          "strategies": 193,
+          "attention": 264,
+          "rag": 387
+        },
+        "notes": {
+          "stable": 12,
+          "dynamic": 0,
+          "total": 12
+        },
+        "ledger": {
+          "events": 14,
+          "commits": 1,
+          "committed": 1,
+          "pending": 0,
+          "ignored": 0
+        },
+        "strategies": {
+          "seeded": 1,
+          "injected": 3,
+          "applied": 1
+        },
+        "attention": {
+          "decisions": 5,
+          "neuralFactor": 0,
+          "neuralScore": 237,
+          "rlUpdates": 0,
+          "rlBias": 0
+        }
+      },
+      "readbackOk": true
+    },
+    {
+      "id": "rag_off",
+      "label": "rag.enabled=false",
+      "description": "Desliga indexação/roteamento Multi-RAG (canais code/document/episodic/temporal/graph).",
+      "patch": {
+        "rag": {
+          "enabled": false
+        }
+      },
+      "expectedReadback": {
+        "rag.enabled": false
+      },
+      "configApplied": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": false,
+        "map.enabled": true,
+        "snapshot.enabled": true,
+        "attention.enabled": true,
+        "git.enabled": true,
+        "agents.strategiesTokens": 140,
+        "attention.neural.enabled": false,
+        "attention.neural.modelPath": "$MEMD_HOME/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": false
+      },
+      "observedDifference": {
+        "score": -0.125,
+        "criteriaPassed": -1,
+        "tokensStable": 0,
+        "tokensDynamic": -388,
+        "tokensPlan": 0,
+        "tokensMap": 0,
+        "tokensPlanMap": 0,
+        "tokensSnapshot": 0,
+        "tokensStrategies": 0,
+        "tokensAttention": 0,
+        "tokensRag": -387,
+        "notesStable": 0,
+        "notesDynamic": 0,
+        "notesTotal": 0,
+        "ledgerEvents": 0,
+        "ledgerCommits": 0,
+        "ledgerCommitted": 0,
+        "strategiesSeeded": 0,
+        "strategiesInjected": 0,
+        "strategiesApplied": 0,
+        "attentionDecisions": 0,
+        "attentionNeuralFactor": 0,
+        "attentionNeuralScore": 0,
+        "attentionRLUpdates": 0,
+        "attentionRLBias": 0
+      },
+      "metrics": {
+        "score": 0.875,
+        "criteriaPassed": 7,
+        "criteriaTotal": 8,
+        "taskScores": {
+          "cart": 0.6667,
+          "resume": 1,
+          "strategy": 1
+        },
+        "criteria": {
+          "cart": {
+            "contract_tokens": true,
+            "map_injected": true,
+            "rag_extra_injected": false
+          },
+          "resume": {
+            "checkpoint_recovered": true,
+            "snapshot_injected": true,
+            "attention_injected": true
+          },
+          "strategy": {
+            "strategy_recommended": true,
+            "strategy_guidance": true
+          }
+        },
+        "tokens": {
+          "stable": 765,
+          "dynamic": 2145,
+          "plan": 507,
+          "map": 247,
+          "planMap": 754,
+          "snapshot": 294,
+          "strategies": 193,
+          "attention": 264,
+          "rag": 0
+        },
+        "notes": {
+          "stable": 12,
+          "dynamic": 0,
+          "total": 12
+        },
+        "ledger": {
+          "events": 14,
+          "commits": 1,
+          "committed": 1,
+          "pending": 0,
+          "ignored": 0
+        },
+        "strategies": {
+          "seeded": 1,
+          "injected": 3,
+          "applied": 1
+        },
+        "attention": {
+          "decisions": 5,
+          "neuralFactor": 0,
+          "neuralScore": 237,
+          "rlUpdates": 0,
+          "rlBias": 0
+        }
+      },
+      "readbackOk": true
+    },
+    {
+      "id": "map_off",
+      "label": "map.enabled=false",
+      "description": "Desliga materialização do mapa do projeto no fluxo de refresh.",
+      "patch": {
+        "map": {
+          "enabled": false
+        }
+      },
+      "expectedReadback": {
+        "map.enabled": false
+      },
+      "configApplied": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": true,
+        "map.enabled": false,
+        "snapshot.enabled": true,
+        "attention.enabled": true,
+        "git.enabled": true,
+        "agents.strategiesTokens": 140,
+        "attention.neural.enabled": false,
+        "attention.neural.modelPath": "$MEMD_HOME/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": false
+      },
+      "observedDifference": {
+        "score": -0.125,
+        "criteriaPassed": -1,
+        "tokensStable": 0,
+        "tokensDynamic": -280,
+        "tokensPlan": -33,
+        "tokensMap": -247,
+        "tokensPlanMap": -280,
+        "tokensSnapshot": 0,
+        "tokensStrategies": 0,
+        "tokensAttention": 0,
+        "tokensRag": 0,
+        "notesStable": 0,
+        "notesDynamic": 0,
+        "notesTotal": 0,
+        "ledgerEvents": -1,
+        "ledgerCommits": 0,
+        "ledgerCommitted": 0,
+        "strategiesSeeded": 0,
+        "strategiesInjected": 0,
+        "strategiesApplied": 0,
+        "attentionDecisions": 0,
+        "attentionNeuralFactor": 0,
+        "attentionNeuralScore": 0,
+        "attentionRLUpdates": 0,
+        "attentionRLBias": 0
+      },
+      "metrics": {
+        "score": 0.875,
+        "criteriaPassed": 7,
+        "criteriaTotal": 8,
+        "taskScores": {
+          "cart": 0.6667,
+          "resume": 1,
+          "strategy": 1
+        },
+        "criteria": {
+          "cart": {
+            "contract_tokens": true,
+            "map_injected": false,
+            "rag_extra_injected": true
+          },
+          "resume": {
+            "checkpoint_recovered": true,
+            "snapshot_injected": true,
+            "attention_injected": true
+          },
+          "strategy": {
+            "strategy_recommended": true,
+            "strategy_guidance": true
+          }
+        },
+        "tokens": {
+          "stable": 765,
+          "dynamic": 2253,
+          "plan": 474,
+          "map": 0,
+          "planMap": 474,
+          "snapshot": 294,
+          "strategies": 193,
+          "attention": 264,
+          "rag": 387
+        },
+        "notes": {
+          "stable": 12,
+          "dynamic": 0,
+          "total": 12
+        },
+        "ledger": {
+          "events": 13,
+          "commits": 1,
+          "committed": 1,
+          "pending": 0,
+          "ignored": 0
+        },
+        "strategies": {
+          "seeded": 1,
+          "injected": 3,
+          "applied": 1
+        },
+        "attention": {
+          "decisions": 5,
+          "neuralFactor": 0,
+          "neuralScore": 237,
+          "rlUpdates": 0,
+          "rlBias": 0
+        }
+      },
+      "readbackOk": true
+    },
+    {
+      "id": "snapshot_off",
+      "label": "snapshot.enabled=false",
+      "description": "Desliga Project Snapshot (build e injeção do bloco de snapshot).",
+      "patch": {
+        "snapshot": {
+          "enabled": false
+        }
+      },
+      "expectedReadback": {
+        "snapshot.enabled": false
+      },
+      "configApplied": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": true,
+        "map.enabled": true,
+        "snapshot.enabled": false,
+        "attention.enabled": true,
+        "git.enabled": true,
+        "agents.strategiesTokens": 140,
+        "attention.neural.enabled": false,
+        "attention.neural.modelPath": "$MEMD_HOME/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": false
+      },
+      "observedDifference": {
+        "score": -0.125,
+        "criteriaPassed": -1,
+        "tokensStable": 0,
+        "tokensDynamic": -293,
+        "tokensPlan": 0,
+        "tokensMap": 0,
+        "tokensPlanMap": 0,
+        "tokensSnapshot": -294,
+        "tokensStrategies": 0,
+        "tokensAttention": 0,
+        "tokensRag": 0,
+        "notesStable": 0,
+        "notesDynamic": 0,
+        "notesTotal": 0,
+        "ledgerEvents": -2,
+        "ledgerCommits": 0,
+        "ledgerCommitted": 0,
+        "strategiesSeeded": 0,
+        "strategiesInjected": 0,
+        "strategiesApplied": 0,
+        "attentionDecisions": 0,
+        "attentionNeuralFactor": 0,
+        "attentionNeuralScore": 0,
+        "attentionRLUpdates": 0,
+        "attentionRLBias": 0
+      },
+      "metrics": {
+        "score": 0.875,
+        "criteriaPassed": 7,
+        "criteriaTotal": 8,
+        "taskScores": {
+          "cart": 1,
+          "resume": 0.6667,
+          "strategy": 1
+        },
+        "criteria": {
+          "cart": {
+            "contract_tokens": true,
+            "map_injected": true,
+            "rag_extra_injected": true
+          },
+          "resume": {
+            "checkpoint_recovered": true,
+            "snapshot_injected": false,
+            "attention_injected": true
+          },
+          "strategy": {
+            "strategy_recommended": true,
+            "strategy_guidance": true
+          }
+        },
+        "tokens": {
+          "stable": 765,
+          "dynamic": 2240,
+          "plan": 507,
+          "map": 247,
+          "planMap": 754,
+          "snapshot": 0,
+          "strategies": 193,
+          "attention": 264,
+          "rag": 387
+        },
+        "notes": {
+          "stable": 12,
+          "dynamic": 0,
+          "total": 12
+        },
+        "ledger": {
+          "events": 12,
+          "commits": 1,
+          "committed": 1,
+          "pending": 0,
+          "ignored": 0
+        },
+        "strategies": {
+          "seeded": 1,
+          "injected": 3,
+          "applied": 1
+        },
+        "attention": {
+          "decisions": 5,
+          "neuralFactor": 0,
+          "neuralScore": 237,
+          "rlUpdates": 0,
+          "rlBias": 0
+        }
+      },
+      "readbackOk": true
+    },
+    {
+      "id": "attention_off",
+      "label": "attention.enabled=false",
+      "description": "Desliga o bloco de atenção/foco na injeção e o scanner de atenção.",
+      "patch": {
+        "attention": {
+          "enabled": false
+        }
+      },
+      "expectedReadback": {
+        "attention.enabled": false
+      },
+      "configApplied": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": true,
+        "map.enabled": true,
+        "snapshot.enabled": true,
+        "attention.enabled": false,
+        "git.enabled": true,
+        "agents.strategiesTokens": 140,
+        "attention.neural.enabled": false,
+        "attention.neural.modelPath": "$MEMD_HOME/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": false
+      },
+      "observedDifference": {
+        "score": -0.125,
+        "criteriaPassed": -1,
+        "tokensStable": 0,
+        "tokensDynamic": -264,
+        "tokensPlan": 0,
+        "tokensMap": 0,
+        "tokensPlanMap": 0,
+        "tokensSnapshot": 0,
+        "tokensStrategies": 0,
+        "tokensAttention": -264,
+        "tokensRag": 0,
+        "notesStable": 0,
+        "notesDynamic": 0,
+        "notesTotal": 0,
+        "ledgerEvents": 0,
+        "ledgerCommits": 0,
+        "ledgerCommitted": 0,
+        "strategiesSeeded": 0,
+        "strategiesInjected": 0,
+        "strategiesApplied": 0,
+        "attentionDecisions": 0,
+        "attentionNeuralFactor": 0,
+        "attentionNeuralScore": 0,
+        "attentionRLUpdates": 0,
+        "attentionRLBias": 0
+      },
+      "metrics": {
+        "score": 0.875,
+        "criteriaPassed": 7,
+        "criteriaTotal": 8,
+        "taskScores": {
+          "cart": 1,
+          "resume": 0.6667,
+          "strategy": 1
+        },
+        "criteria": {
+          "cart": {
+            "contract_tokens": true,
+            "map_injected": true,
+            "rag_extra_injected": true
+          },
+          "resume": {
+            "checkpoint_recovered": true,
+            "snapshot_injected": true,
+            "attention_injected": false
+          },
+          "strategy": {
+            "strategy_recommended": true,
+            "strategy_guidance": true
+          }
+        },
+        "tokens": {
+          "stable": 765,
+          "dynamic": 2269,
+          "plan": 507,
+          "map": 247,
+          "planMap": 754,
+          "snapshot": 294,
+          "strategies": 193,
+          "attention": 0,
+          "rag": 387
+        },
+        "notes": {
+          "stable": 12,
+          "dynamic": 0,
+          "total": 12
+        },
+        "ledger": {
+          "events": 14,
+          "commits": 1,
+          "committed": 1,
+          "pending": 0,
+          "ignored": 0
+        },
+        "strategies": {
+          "seeded": 1,
+          "injected": 3,
+          "applied": 1
+        },
+        "attention": {
+          "decisions": 5,
+          "neuralFactor": 0,
+          "neuralScore": 237,
+          "rlUpdates": 0,
+          "rlBias": 0
+        }
+      },
+      "readbackOk": true
+    },
+    {
+      "id": "git_off",
+      "label": "git.enabled=false",
+      "description": "Desliga o espelho Git do ledger (flush marca eventos como ignorados, sem commits).",
+      "patch": {
+        "git": {
+          "enabled": false
+        }
+      },
+      "expectedReadback": {
+        "git.enabled": false
+      },
+      "configApplied": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": true,
+        "map.enabled": true,
+        "snapshot.enabled": true,
+        "attention.enabled": true,
+        "git.enabled": false,
+        "agents.strategiesTokens": 140,
+        "attention.neural.enabled": false,
+        "attention.neural.modelPath": "$MEMD_HOME/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": false
+      },
+      "observedDifference": {
+        "score": 0,
+        "criteriaPassed": 0,
+        "tokensStable": 0,
+        "tokensDynamic": 0,
+        "tokensPlan": 0,
+        "tokensMap": 0,
+        "tokensPlanMap": 0,
+        "tokensSnapshot": 0,
+        "tokensStrategies": 0,
+        "tokensAttention": 0,
+        "tokensRag": 0,
+        "notesStable": 0,
+        "notesDynamic": 0,
+        "notesTotal": 0,
+        "ledgerEvents": 0,
+        "ledgerCommits": -1,
+        "ledgerCommitted": -1,
+        "strategiesSeeded": 0,
+        "strategiesInjected": 0,
+        "strategiesApplied": 0,
+        "attentionDecisions": 0,
+        "attentionNeuralFactor": 0,
+        "attentionNeuralScore": 0,
+        "attentionRLUpdates": 0,
+        "attentionRLBias": 0
+      },
+      "metrics": {
+        "score": 1,
+        "criteriaPassed": 8,
+        "criteriaTotal": 8,
+        "taskScores": {
+          "cart": 1,
+          "resume": 1,
+          "strategy": 1
+        },
+        "criteria": {
+          "cart": {
+            "contract_tokens": true,
+            "map_injected": true,
+            "rag_extra_injected": true
+          },
+          "resume": {
+            "checkpoint_recovered": true,
+            "snapshot_injected": true,
+            "attention_injected": true
+          },
+          "strategy": {
+            "strategy_recommended": true,
+            "strategy_guidance": true
+          }
+        },
+        "tokens": {
+          "stable": 765,
+          "dynamic": 2533,
+          "plan": 507,
+          "map": 247,
+          "planMap": 754,
+          "snapshot": 294,
+          "strategies": 193,
+          "attention": 264,
+          "rag": 387
+        },
+        "notes": {
+          "stable": 12,
+          "dynamic": 0,
+          "total": 12
+        },
+        "ledger": {
+          "events": 14,
+          "commits": 0,
+          "committed": 0,
+          "pending": 0,
+          "ignored": 14
+        },
+        "strategies": {
+          "seeded": 1,
+          "injected": 3,
+          "applied": 1
+        },
+        "attention": {
+          "decisions": 5,
+          "neuralFactor": 0,
+          "neuralScore": 237,
+          "rlUpdates": 0,
+          "rlBias": 0
+        }
+      },
+      "readbackOk": true
+    },
+    {
+      "id": "strategies_off",
+      "label": "agents.strategiesTokens=0",
+      "description": "Orçamento de estratégias 0 e nenhuma estratégia semeada: bloco não é injetado nem declarado aplicado.",
+      "patch": {
+        "agents": {
+          "strategiesTokens": 0
+        }
+      },
+      "expectedReadback": {
+        "agents.strategiesTokens": 0
+      },
+      "configApplied": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": true,
+        "map.enabled": true,
+        "snapshot.enabled": true,
+        "attention.enabled": true,
+        "git.enabled": true,
+        "agents.strategiesTokens": 0,
+        "attention.neural.enabled": false,
+        "attention.neural.modelPath": "$MEMD_HOME/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": false
+      },
+      "observedDifference": {
+        "score": -0.25,
+        "criteriaPassed": -2,
+        "tokensStable": 0,
+        "tokensDynamic": -192,
+        "tokensPlan": 0,
+        "tokensMap": 0,
+        "tokensPlanMap": 0,
+        "tokensSnapshot": 0,
+        "tokensStrategies": -193,
+        "tokensAttention": 0,
+        "tokensRag": 0,
+        "notesStable": 0,
+        "notesDynamic": 0,
+        "notesTotal": 0,
+        "ledgerEvents": -3,
+        "ledgerCommits": 0,
+        "ledgerCommitted": 0,
+        "strategiesSeeded": -1,
+        "strategiesInjected": -3,
+        "strategiesApplied": -1,
+        "attentionDecisions": 0,
+        "attentionNeuralFactor": 0,
+        "attentionNeuralScore": 10.8,
+        "attentionRLUpdates": 0,
+        "attentionRLBias": 0
+      },
+      "metrics": {
+        "score": 0.75,
+        "criteriaPassed": 6,
+        "criteriaTotal": 8,
+        "taskScores": {
+          "cart": 1,
+          "resume": 1,
+          "strategy": 0
+        },
+        "criteria": {
+          "cart": {
+            "contract_tokens": true,
+            "map_injected": true,
+            "rag_extra_injected": true
+          },
+          "resume": {
+            "checkpoint_recovered": true,
+            "snapshot_injected": true,
+            "attention_injected": true
+          },
+          "strategy": {
+            "strategy_recommended": false,
+            "strategy_guidance": false
+          }
+        },
+        "tokens": {
+          "stable": 765,
+          "dynamic": 2341,
+          "plan": 507,
+          "map": 247,
+          "planMap": 754,
+          "snapshot": 294,
+          "strategies": 0,
+          "attention": 264,
+          "rag": 387
+        },
+        "notes": {
+          "stable": 12,
+          "dynamic": 0,
+          "total": 12
+        },
+        "ledger": {
+          "events": 11,
+          "commits": 1,
+          "committed": 1,
+          "pending": 0,
+          "ignored": 0
+        },
+        "strategies": {
+          "seeded": 0,
+          "injected": 0,
+          "applied": 0
+        },
+        "attention": {
+          "decisions": 5,
+          "neuralFactor": 0,
+          "neuralScore": 247.8,
+          "rlUpdates": 0,
+          "rlBias": 0
+        }
+      },
+      "readbackOk": true
+    },
+    {
+      "id": "neural_on_default",
+      "label": "attention.neural.enabled=true (default)",
+      "description": "Neural ligado com caminho padrão de MEMD_HOME temporário (sem modelo pequeno); fallback silencioso esperado.",
+      "patch": {
+        "attention": {
+          "neural": {
+            "enabled": true
+          }
+        }
+      },
+      "expectedReadback": {
+        "attention.neural.enabled": true,
+        "attention.neural.modelPath": "$MEMD_HOME/models/attention-nn.json"
+      },
+      "configApplied": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": true,
+        "map.enabled": true,
+        "snapshot.enabled": true,
+        "attention.enabled": true,
+        "git.enabled": true,
+        "agents.strategiesTokens": 140,
+        "attention.neural.enabled": true,
+        "attention.neural.modelPath": "$MEMD_HOME/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": false
+      },
+      "observedDifference": {
+        "score": 0,
+        "criteriaPassed": 0,
+        "tokensStable": 0,
+        "tokensDynamic": 0,
+        "tokensPlan": 0,
+        "tokensMap": 0,
+        "tokensPlanMap": 0,
+        "tokensSnapshot": 0,
+        "tokensStrategies": 0,
+        "tokensAttention": 0,
+        "tokensRag": 0,
+        "notesStable": 0,
+        "notesDynamic": 0,
+        "notesTotal": 0,
+        "ledgerEvents": 0,
+        "ledgerCommits": 0,
+        "ledgerCommitted": 0,
+        "strategiesSeeded": 0,
+        "strategiesInjected": 0,
+        "strategiesApplied": 0,
+        "attentionDecisions": 0,
+        "attentionNeuralFactor": 0,
+        "attentionNeuralScore": 0,
+        "attentionRLUpdates": 0,
+        "attentionRLBias": 0
+      },
+      "metrics": {
+        "score": 1,
+        "criteriaPassed": 8,
+        "criteriaTotal": 8,
+        "taskScores": {
+          "cart": 1,
+          "resume": 1,
+          "strategy": 1
+        },
+        "criteria": {
+          "cart": {
+            "contract_tokens": true,
+            "map_injected": true,
+            "rag_extra_injected": true
+          },
+          "resume": {
+            "checkpoint_recovered": true,
+            "snapshot_injected": true,
+            "attention_injected": true
+          },
+          "strategy": {
+            "strategy_recommended": true,
+            "strategy_guidance": true
+          }
+        },
+        "tokens": {
+          "stable": 765,
+          "dynamic": 2533,
+          "plan": 507,
+          "map": 247,
+          "planMap": 754,
+          "snapshot": 294,
+          "strategies": 193,
+          "attention": 264,
+          "rag": 387
+        },
+        "notes": {
+          "stable": 12,
+          "dynamic": 0,
+          "total": 12
+        },
+        "ledger": {
+          "events": 14,
+          "commits": 1,
+          "committed": 1,
+          "pending": 0,
+          "ignored": 0
+        },
+        "strategies": {
+          "seeded": 1,
+          "injected": 3,
+          "applied": 1
+        },
+        "attention": {
+          "decisions": 5,
+          "neuralFactor": 0,
+          "neuralScore": 237,
+          "rlUpdates": 0,
+          "rlBias": 0
+        }
+      },
+      "readbackOk": true
+    },
+    {
+      "id": "neural_on_model",
+      "label": "attention.neural.enabled=true + modelo versionado",
+      "description": "Neural ligado apontando para o modelo pequeno versionado (shadow default: fator medido, decisão sombreada).",
+      "patch": {
+        "attention": {
+          "neural": {
+            "enabled": true,
+            "modelPath": "bench/results/versioned/models/attention-nn.json"
+          }
+        }
+      },
+      "expectedReadback": {
+        "attention.neural.enabled": true,
+        "attention.neural.modelPath": "bench/results/versioned/models/attention-nn.json"
+      },
+      "configApplied": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": true,
+        "map.enabled": true,
+        "snapshot.enabled": true,
+        "attention.enabled": true,
+        "git.enabled": true,
+        "agents.strategiesTokens": 140,
+        "attention.neural.enabled": true,
+        "attention.neural.modelPath": "bench/results/versioned/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": false
+      },
+      "observedDifference": {
+        "score": 0,
+        "criteriaPassed": 0,
+        "tokensStable": 0,
+        "tokensDynamic": 0,
+        "tokensPlan": 0,
+        "tokensMap": 0,
+        "tokensPlanMap": 0,
+        "tokensSnapshot": 0,
+        "tokensStrategies": 0,
+        "tokensAttention": 0,
+        "tokensRag": 0,
+        "notesStable": 0,
+        "notesDynamic": 0,
+        "notesTotal": 0,
+        "ledgerEvents": 0,
+        "ledgerCommits": 0,
+        "ledgerCommitted": 0,
+        "strategiesSeeded": 0,
+        "strategiesInjected": 0,
+        "strategiesApplied": 0,
+        "attentionDecisions": 0,
+        "attentionNeuralFactor": 0.380653,
+        "attentionNeuralScore": 0,
+        "attentionRLUpdates": 0,
+        "attentionRLBias": 0
+      },
+      "metrics": {
+        "score": 1,
+        "criteriaPassed": 8,
+        "criteriaTotal": 8,
+        "taskScores": {
+          "cart": 1,
+          "resume": 1,
+          "strategy": 1
+        },
+        "criteria": {
+          "cart": {
+            "contract_tokens": true,
+            "map_injected": true,
+            "rag_extra_injected": true
+          },
+          "resume": {
+            "checkpoint_recovered": true,
+            "snapshot_injected": true,
+            "attention_injected": true
+          },
+          "strategy": {
+            "strategy_recommended": true,
+            "strategy_guidance": true
+          }
+        },
+        "tokens": {
+          "stable": 765,
+          "dynamic": 2533,
+          "plan": 507,
+          "map": 247,
+          "planMap": 754,
+          "snapshot": 294,
+          "strategies": 193,
+          "attention": 264,
+          "rag": 387
+        },
+        "notes": {
+          "stable": 12,
+          "dynamic": 0,
+          "total": 12
+        },
+        "ledger": {
+          "events": 14,
+          "commits": 1,
+          "committed": 1,
+          "pending": 0,
+          "ignored": 0
+        },
+        "strategies": {
+          "seeded": 1,
+          "injected": 3,
+          "applied": 1
+        },
+        "attention": {
+          "decisions": 5,
+          "neuralFactor": 0.380653,
+          "neuralScore": 237,
+          "rlUpdates": 0,
+          "rlBias": 0
+        }
+      },
+      "readbackOk": true
+    },
+    {
+      "id": "neural_rl_off",
+      "label": "neural ON + RL OFF (attention.neural.rl.enabled=false)",
+      "description": "Modelo versionado ligado com RL explicitamente desligado.",
+      "patch": {
+        "attention": {
+          "neural": {
+            "enabled": true,
+            "modelPath": "bench/results/versioned/models/attention-nn.json",
+            "rl": {
+              "enabled": false
+            }
+          }
+        }
+      },
+      "expectedReadback": {
+        "attention.neural.enabled": true,
+        "attention.neural.modelPath": "bench/results/versioned/models/attention-nn.json",
+        "attention.neural.rl.enabled": false
+      },
+      "configApplied": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": true,
+        "map.enabled": true,
+        "snapshot.enabled": true,
+        "attention.enabled": true,
+        "git.enabled": true,
+        "agents.strategiesTokens": 140,
+        "attention.neural.enabled": true,
+        "attention.neural.modelPath": "bench/results/versioned/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": false
+      },
+      "observedDifference": {
+        "score": 0,
+        "criteriaPassed": 0,
+        "tokensStable": 0,
+        "tokensDynamic": 0,
+        "tokensPlan": 0,
+        "tokensMap": 0,
+        "tokensPlanMap": 0,
+        "tokensSnapshot": 0,
+        "tokensStrategies": 0,
+        "tokensAttention": 0,
+        "tokensRag": 0,
+        "notesStable": 0,
+        "notesDynamic": 0,
+        "notesTotal": 0,
+        "ledgerEvents": 0,
+        "ledgerCommits": 0,
+        "ledgerCommitted": 0,
+        "strategiesSeeded": 0,
+        "strategiesInjected": 0,
+        "strategiesApplied": 0,
+        "attentionDecisions": 0,
+        "attentionNeuralFactor": 0.380653,
+        "attentionNeuralScore": 0,
+        "attentionRLUpdates": 0,
+        "attentionRLBias": 0
+      },
+      "metrics": {
+        "score": 1,
+        "criteriaPassed": 8,
+        "criteriaTotal": 8,
+        "taskScores": {
+          "cart": 1,
+          "resume": 1,
+          "strategy": 1
+        },
+        "criteria": {
+          "cart": {
+            "contract_tokens": true,
+            "map_injected": true,
+            "rag_extra_injected": true
+          },
+          "resume": {
+            "checkpoint_recovered": true,
+            "snapshot_injected": true,
+            "attention_injected": true
+          },
+          "strategy": {
+            "strategy_recommended": true,
+            "strategy_guidance": true
+          }
+        },
+        "tokens": {
+          "stable": 765,
+          "dynamic": 2533,
+          "plan": 507,
+          "map": 247,
+          "planMap": 754,
+          "snapshot": 294,
+          "strategies": 193,
+          "attention": 264,
+          "rag": 387
+        },
+        "notes": {
+          "stable": 12,
+          "dynamic": 0,
+          "total": 12
+        },
+        "ledger": {
+          "events": 14,
+          "commits": 1,
+          "committed": 1,
+          "pending": 0,
+          "ignored": 0
+        },
+        "strategies": {
+          "seeded": 1,
+          "injected": 3,
+          "applied": 1
+        },
+        "attention": {
+          "decisions": 5,
+          "neuralFactor": 0.380653,
+          "neuralScore": 237,
+          "rlUpdates": 0,
+          "rlBias": 0
+        }
+      },
+      "readbackOk": true
+    },
+    {
+      "id": "neural_rl_on",
+      "label": "neural ON + RL ON (attention.neural.rl.enabled=true)",
+      "description": "Modelo versionado ligado com RL por projeto ligado; progresso verificado atualiza o estado RL.",
+      "patch": {
+        "attention": {
+          "neural": {
+            "enabled": true,
+            "modelPath": "bench/results/versioned/models/attention-nn.json",
+            "rl": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      "expectedReadback": {
+        "attention.neural.enabled": true,
+        "attention.neural.modelPath": "bench/results/versioned/models/attention-nn.json",
+        "attention.neural.rl.enabled": true
+      },
+      "configApplied": {
+        "llm.enabled": false,
+        "embeddings.mode": "off",
+        "rag.enabled": true,
+        "map.enabled": true,
+        "snapshot.enabled": true,
+        "attention.enabled": true,
+        "git.enabled": true,
+        "agents.strategiesTokens": 140,
+        "attention.neural.enabled": true,
+        "attention.neural.modelPath": "bench/results/versioned/models/attention-nn.json",
+        "attention.neural.shadow": true,
+        "attention.weights.neural": 0,
+        "attention.neural.rl.enabled": true
+      },
+      "observedDifference": {
+        "score": 0,
+        "criteriaPassed": 0,
+        "tokensStable": 0,
+        "tokensDynamic": 0,
+        "tokensPlan": 0,
+        "tokensMap": 0,
+        "tokensPlanMap": 0,
+        "tokensSnapshot": 0,
+        "tokensStrategies": 0,
+        "tokensAttention": 0,
+        "tokensRag": 0,
+        "notesStable": 0,
+        "notesDynamic": 0,
+        "notesTotal": 0,
+        "ledgerEvents": 0,
+        "ledgerCommits": 0,
+        "ledgerCommitted": 0,
+        "strategiesSeeded": 0,
+        "strategiesInjected": 0,
+        "strategiesApplied": 0,
+        "attentionDecisions": 0,
+        "attentionNeuralFactor": 0.445028,
+        "attentionNeuralScore": 0,
+        "attentionRLUpdates": 1,
+        "attentionRLBias": 0.005
+      },
+      "metrics": {
+        "score": 1,
+        "criteriaPassed": 8,
+        "criteriaTotal": 8,
+        "taskScores": {
+          "cart": 1,
+          "resume": 1,
+          "strategy": 1
+        },
+        "criteria": {
+          "cart": {
+            "contract_tokens": true,
+            "map_injected": true,
+            "rag_extra_injected": true
+          },
+          "resume": {
+            "checkpoint_recovered": true,
+            "snapshot_injected": true,
+            "attention_injected": true
+          },
+          "strategy": {
+            "strategy_recommended": true,
+            "strategy_guidance": true
+          }
+        },
+        "tokens": {
+          "stable": 765,
+          "dynamic": 2533,
+          "plan": 507,
+          "map": 247,
+          "planMap": 754,
+          "snapshot": 294,
+          "strategies": 193,
+          "attention": 264,
+          "rag": 387
+        },
+        "notes": {
+          "stable": 12,
+          "dynamic": 0,
+          "total": 12
+        },
+        "ledger": {
+          "events": 14,
+          "commits": 1,
+          "committed": 1,
+          "pending": 0,
+          "ignored": 0
+        },
+        "strategies": {
+          "seeded": 1,
+          "injected": 3,
+          "applied": 1
+        },
+        "attention": {
+          "decisions": 5,
+          "neuralFactor": 0.445028,
+          "neuralScore": 237,
+          "rlUpdates": 1,
+          "rlBias": 0.005
+        }
+      },
+      "readbackOk": true
+    },
+    {
+      "id": "caaa_off",
+      "label": "CAAA desligado (simulado/não desligável)",
+      "description": "CAAA não possui flag de desligamento no config e não deve ser desligado via orçamento 0 (piso Math.max(120, ...)). Condição apenas documentada; nenhuma métrica foi inventada nem medida como se o CAAA estivesse OFF.",
+      "patch": {},
+      "expectedReadback": {},
+      "notSwitchable": true,
+      "simulated": true,
+      "note": "CAAA sempre ativo; 4 camadas (canônica, especialização, projeto e foco) não têm switch real de config.",
+      "configApplied": {
+        "caaa.enabled": "sempre_ativo (sem flag de config)",
+        "agents.specializationTokens": "piso efetivo Math.max(120, ...) — orçamento 0 não desliga"
+      },
+      "observedDifference": {},
+      "readbackOk": true
+    }
+  ],
+  "gates": [
+    {
+      "name": "config_readback_expected",
+      "passed": true,
+      "detail": "todas as condições releram os valores esperados do config real"
+    },
+    {
+      "name": "config_changed_vs_baseline",
+      "passed": true,
+      "detail": "toda condição switchable alterou o read-back em relação ao baseline"
+    },
+    {
+      "name": "baseline_fixture_complete",
+      "passed": true,
+      "detail": "score=1 blocos(map=247,snap=294,strat=193,attn=264,rag=387) ledger_commits=1 strategies_applied=1"
+    },
+    {
+      "name": "sensitivity_rag",
+      "passed": true,
+      "detail": "delta tokensRag=-387"
+    },
+    {
+      "name": "sensitivity_map",
+      "passed": true,
+      "detail": "delta tokensMap=-247"
+    },
+    {
+      "name": "sensitivity_snapshot",
+      "passed": true,
+      "detail": "delta tokensSnapshot=-294"
+    },
+    {
+      "name": "sensitivity_attention",
+      "passed": true,
+      "detail": "delta tokensAttention=-264"
+    },
+    {
+      "name": "sensitivity_git",
+      "passed": true,
+      "detail": "delta committed=-1 commits=-1"
+    },
+    {
+      "name": "sensitivity_strategies",
+      "passed": true,
+      "detail": "delta injected=-3 applied=-1"
+    },
+    {
+      "name": "sensitivity_neural_model",
+      "passed": true,
+      "detail": "delta neuralFactor=0.380653"
+    },
+    {
+      "name": "sensitivity_neural_rl_off",
+      "passed": true,
+      "detail": "delta neuralFactor=0.380653 rlUpdates=0"
+    },
+    {
+      "name": "sensitivity_neural_rl_on",
+      "passed": true,
+      "detail": "delta rlUpdates=1 rlBias=0.005"
+    },
+    {
+      "name": "caaa_not_switchable_annotated",
+      "passed": true,
+      "detail": "CAAA marcado como notSwitchable/simulated sem métricas fabricadas"
+    }
+  ],
+  "limitations": [
+    "Simulação determinística com executor fixo (sem LLM): mede contexto/critérios/tokens/eventos, não qualidade de resposta de modelo.",
+    "Tokens por bloco são estimativas determinísticas (estimateTokens, ~len/4) sobre as seções realmente injetadas pelo inject real; não usam tokenizer do provedor.",
+    "CAAA é sempre ativo: não há flag de config para desligá-lo e o orçamento 0 não desliga (piso Math.max(120,...)); a condição caaa_off é marcada notSwitchable/simulated e não inventa métricas.",
+    "attention.neural ON com caminho default usa MEMD_HOME temporário sem modelo (fallback silencioso, fator 0); o modelo versionado é testado em neural_on_model/neural_rl_off/neural_rl_on em shadow mode (decisão não é alterada pelo fator neural).",
+    "maps/snapshot/ledger refletem o fluxo síncrono da fixture (sem worker/jobs assíncronos nem remoto Git); map.enabled=false mede uma fixture nova sem mapa previamente materializado.",
+    "Estratégia validada é semeada quando agents.strategiesTokens>0; em strategies_off não há estratégia semeada (agents.strategiesTokens=0), então bloco e aplicação ficam zerados.",
+    "Relógio/timestamps não entram no relatório; commit sha do ledger não é exposto nas métricas (apenas contagens/estado)."
+  ]
+}

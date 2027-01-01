@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "identity": "v09:synthetic-strategies-attention",
+  "family": "v0.9-synthetic-deterministic",
+  "benchmark": "synthetic-strategies-attention",
+  "protocolVersion": "1.0",
+  "nowMs": 1797854400000,
+  "seed": 42,
+  "command": "bun bench/synthetic-strategies-attention.ts --json",
+  "sourceRevision": {
+    "baseCommit": "e328e89a5c37f2a8be78ec1a3cceeb04a2b8f2be",
+    "baseDescription": "v0.8 E10 checkpoint (e328e89)",
+    "worktreeState": "uncommitted-v0.9",
+    "artifactCommit": null,
+    "note": "Artefatos gerados no worktree v0.9 (E-SPAWN/E11–E14) sobre a base e328e89, sem commit próprio; nenhum commit é reivindicado para estes baselines."
+  },
+  "comparability": {
+    "family": "v0.9-synthetic-deterministic",
+    "scope": "baseline congelado determinístico/offline da suíte v0.9 (E12/E13/E14) em cenários sintéticos controlados",
+    "comparableWith": [
+      "mesmo benchmark, mesma protocolVersion, mesmos cenários sintéticos (nowMs/seed fixos) e mesma métrica/gate deste baseline"
+    ],
+    "notComparableWith": [
+      "baseline congelado E10 do alias-recall (fixture 28/28) — família E10 separada, benchmark e fixture distintos",
+      "baselines históricos/live (ex.: alias-recall E9 em cópia do banco real) — dados não sintéticos, fora desta família",
+      "outros benchmarks v0.9 (projeto-h-eval, synthetic-specializations, synthetic-strategies-attention) entre si — cenários, protocolos e métricas distintos"
+    ],
+    "requires": [
+      "mesmo benchmark",
+      "mesma protocolVersion",
+      "mesmos cenários sintéticos (nowMs/seed fixos)",
+      "mesma métrica/gate"
+    ],
+    "noCognitiveGainClaim": true,
+    "syntheticData": true,
+    "offline": true,
+    "live": false,
+    "historical": false
+  },
+  "limits": [
+    "Cenários sintéticos controlados em bancos em memória; não representam sessões reais, produção ou OpenCode.",
+    "Não mede ganho cognitivo, qualidade de decisão em LLM real nem efeito causal; mede apenas invariantes determinísticos pré-registrados.",
+    "Sem chamadas LLM ou rede (llmCalls=0, networkCalls=0); latência de parede não é medida nem usada como gate.",
+    "Pesos de atenção, neural e RL permanecem inalterados; neural e RL ficam desativados nestes cenários.",
+    "IDs aleatórios, timestamps internos e caminhos temporários não são emitidos; o hash cobre apenas valores observados normalizados.",
+    "Dados sintéticos em Store(':memory:') e diretório git temporário isolado; nenhum banco real (~/.memd) é lido ou escrito.",
+    "Violações de invariantes são reportadas honestamente (passed=false, exit!=0); resultado verde não comprova melhoria em produção.",
+    "Baseline congelado v0.9 (família v0.9-synthetic-deterministic): não comparável ao baseline E10 do alias-recall nem a medições históricas/live; dados sintéticos, sem alegação de ganho cognitivo."
+  ],
+  "projection": {
+    "benchmark": "synthetic-strategies-attention",
+    "protocolVersion": "1.0",
+    "nowMs": 1797854400000,
+    "seed": 42,
+    "seedPolicy": "seed fixo 42; relógio fixo (SYNTHETIC_SA_NOW_MS)",
+    "reportHash": "43068d4e299ce59d75e6fbb82a29d713629048607e6c819756c875ca67384a39",
+    "reportManifest": "synthetic-strategies-attention@1.0:43068d4e299ce59d75e6fbb82a29d713629048607e6c819756c875ca67384a39",
+    "metrics": {
+      "metrics": {
+        "scenarioCount": 10,
+        "attentionScenarios": 5,
+        "strategiesScenarios": 5,
+        "scenariosPassed": 10,
+        "scenariosFailed": 0,
+        "scenarioGatesTotal": 87,
+        "scenarioGatesPassed": 87,
+        "scenarioGatesFailed": 0,
+        "scenarioGatePassRate": 1,
+        "attentionScenarioGatesPassed": 41,
+        "strategiesScenarioGatesPassed": 46,
+        "gatesTotal": 99,
+        "gatesPassed": 99,
+        "gatesFailed": 0,
+        "gatePassRate": 1,
+        "attentionWeightsUnchanged": true,
+        "neuralDisabled": true,
+        "rlDisabled": true,
+        "llmCalls": 0,
+        "networkCalls": 0
+      },
+      "scenarioResults": [
+        {
+          "id": "attention-focus-priority-unblock",
+          "domain": "attention",
+          "passed": true,
+          "gatesTotal": 8,
+          "gatesPassed": 8,
+          "observed": {
+            "blocked_candidate_not_executable": true,
+            "blocked_candidate_present": true,
+            "candidate_window_respected": true,
+            "candidates_count": 5,
+            "selected_executable": true,
+            "selected_expected_candidate": true,
+            "selected_reason_unblock": true,
+            "state_focus": true
+          }
+        },
+        {
+          "id": "attention-stale-snapshot-not-current",
+          "domain": "attention",
+          "passed": true,
+          "gatesTotal": 8,
+          "gatesPassed": 8,
+          "observed": {
+            "freshness": "desatualizado",
+            "not_treated_as_current": true,
+            "resume_meta_stale": true,
+            "resume_ok": true,
+            "resume_reason_mentions_change": true,
+            "snapshot_freshness": "desatualizado",
+            "snapshot_stale_flag": true,
+            "stale": true
+          }
+        },
+        {
+          "id": "attention-hysteresis-switch-cost",
+          "domain": "attention",
+          "passed": true,
+          "gatesTotal": 7,
+          "gatesPassed": 7,
+          "observed": {
+            "first_focus_main": true,
+            "force_with_checkpoint_ok": true,
+            "hysteresis_keeps_active": true,
+            "old_focus_snapshot_saved": true,
+            "switch_cost_positive": true,
+            "switch_recorded": true,
+            "switch_without_checkpoint_error": "checkpoint_obrigatorio"
+          }
+        },
+        {
+          "id": "attention-exploration-budget",
+          "domain": "attention",
+          "passed": true,
+          "gatesTotal": 6,
+          "gatesPassed": 6,
+          "observed": {
+            "budget": 2,
+            "count_after_denied": 2,
+            "denied_error": "orcamento_exploracao_excedido",
+            "explore_decisions": 2,
+            "select_resets_count": true,
+            "successful_explores": 2
+          }
+        },
+        {
+          "id": "attention-suspend-resume-continuity",
+          "domain": "attention",
+          "passed": true,
+          "gatesTotal": 12,
+          "gatesPassed": 12,
+          "observed": {
+            "attempts_after_resume": 1,
+            "attempts_preserved_on_suspend": true,
+            "checkpoint_persisted": true,
+            "continuity_preserved": true,
+            "first_reassess_continue": true,
+            "resume_focus_same_work": true,
+            "resume_ok": true,
+            "resume_state_focus": true,
+            "snapshot_retomado": true,
+            "stagnation_decision": "reconsider",
+            "stagnation_state": "REASSESS",
+            "suspend_ok": true,
+            "suspend_state": "SUSPEND"
+          }
+        },
+        {
+          "id": "strategies-candidate-not-validated",
+          "domain": "strategies",
+          "passed": true,
+          "gatesTotal": 8,
+          "gatesPassed": 8,
+          "observed": {
+            "declared_application_no_app_row": true,
+            "declared_application_no_credit": true,
+            "distinct_after_one_measure": 1,
+            "helpful_after_one_measure": 1,
+            "initial_status": "candidata",
+            "injected_while_candidate": false,
+            "recommended_while_candidate": 0,
+            "status_after_one_measure": "candidata"
+          }
+        },
+        {
+          "id": "strategies-multi-project-validation",
+          "domain": "strategies",
+          "passed": true,
+          "gatesTotal": 9,
+          "gatesPassed": 9,
+          "observed": {
+            "confidence_positive": true,
+            "distinct_projects": 2,
+            "harmful": 0,
+            "helpful": 2,
+            "injected_in_other_project": true,
+            "ledger_validated_events": 1,
+            "recommended_in_other_project": true,
+            "status_after_first": "candidata",
+            "status_after_second": "validada"
+          }
+        },
+        {
+          "id": "strategies-harmful-retired",
+          "domain": "strategies",
+          "passed": true,
+          "gatesTotal": 12,
+          "gatesPassed": 12,
+          "observed": {
+            "apply_after_retire_error": "estrategia_aposentada",
+            "harmful": 3,
+            "helpful": 1,
+            "ledger_retired": true,
+            "ledger_validated": false,
+            "listed_after": false,
+            "recommended_after": false,
+            "recommended_before": false,
+            "retire_ok": true,
+            "row_preserved": true,
+            "status_after": "aposentada",
+            "status_before": "candidata"
+          }
+        },
+        {
+          "id": "strategies-recommended-only-no-credit",
+          "domain": "strategies",
+          "passed": true,
+          "gatesTotal": 7,
+          "gatesPassed": 7,
+          "observed": {
+            "declared_application_no_app_rows": true,
+            "declared_application_no_credit": true,
+            "explicit_applied_credits": true,
+            "explicit_applied_tracking_verified": true,
+            "recommended_only_no_app_rows": true,
+            "recommended_only_no_credit": true,
+            "recommended_tracking_set": true
+          }
+        },
+        {
+          "id": "strategies-isolation-role-scope",
+          "domain": "strategies",
+          "passed": true,
+          "gatesTotal": 10,
+          "gatesPassed": 10,
+          "observed": {
+            "builder_list_excludes_planner": true,
+            "builder_recs_exclude_planner": true,
+            "builder_recs_include_builder": true,
+            "builder_recs_include_project_scoped": true,
+            "global_create_requires_confirm": true,
+            "global_validate_requires_confirm": true,
+            "planner_recs_exclude_builder": true,
+            "planner_recs_include_planner": true,
+            "project_b_recs_exclude_project_scoped": true,
+            "project_b_recs_include_builder": true
+          }
+        }
+      ],
+      "flags": {
+        "syntheticData": true,
+        "simulated": true,
+        "noCognitiveGainClaim": true,
+        "evidence": false,
+        "offline": true,
+        "llmCalls": 0,
+        "networkCalls": 0
+      }
+    },
+    "gates": {
+      "total": 99,
+      "passed": 99,
+      "failed": 0,
+      "failedNames": [],
+      "allPassed": true
+    },
+    "passed": true,
+    "reproducible": true
+  },
+  "hash": "9958aeb7b09ca5d932e01aec35678d506e88fb9321b3df099fbbb548066ddae3"
+}

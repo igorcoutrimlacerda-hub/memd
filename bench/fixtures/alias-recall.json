@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "name": "alias-recall-frozen-e10",
+  "description": "Fixture sintética congelada para bench/alias-recall.ts (default). Sem dados reais, sem segredos; timestamps fixos.",
+  "notes": [
+    {
+      "id": "fx_note_bun",
+      "projectID": "prj_alpha",
+      "type": "decisao",
+      "status": "confirmada",
+      "statement": "Sempre use bun test para rodar a suite de testes deste projeto",
+      "evidence": "",
+      "aliases": "jest vitest mocha runner"
+    },
+    {
+      "id": "fx_note_pnpm",
+      "projectID": "prj_alpha",
+      "type": "preferencia",
+      "status": "confirmada",
+      "statement": "Prefiro pnpm em todos os comandos em vez de npm install",
+      "evidence": "",
+      "aliases": "yarn lockfile gerenciador pacotes"
+    },
+    {
+      "id": "fx_note_sqlite",
+      "projectID": "prj_alpha",
+      "type": "decisao",
+      "status": "confirmada",
+      "statement": "O banco local usa SQLite com FTS5 e modo WAL",
+      "evidence": "",
+      "aliases": "postgres mysql duckdb storage"
+    },
+    {
+      "id": "fx_note_idioma",
+      "projectID": "prj_alpha",
+      "type": "preferencia",
+      "status": "confirmada",
+      "statement": "Responda os relatorios em portugues do Brasil",
+      "evidence": "",
+      "aliases": "idioma lingua traducao locale"
+    },
+    {
+      "id": "fx_note_gitignore",
+      "projectID": "prj_alpha",
+      "type": "restricao",
+      "status": "confirmada",
+      "statement": "Nunca comite node_modules nem o diretorio .memd no repositorio",
+      "evidence": "",
+      "aliases": "ignorados artefatos versionamento"
+    },
+    {
+      "id": "fx_note_cache",
+      "projectID": "prj_beta",
+      "type": "decisao",
+      "status": "confirmada",
+      "statement": "O cache de consultas expira em sessenta segundos",
+      "evidence": "",
+      "aliases": "redis ttl expiracao"
+    },
+    {
+      "id": "fx_note_fila",
+      "projectID": "prj_beta",
+      "type": "decisao",
+      "status": "confirmada",
+      "statement": "A fila de eventos utiliza backoff exponencial",
+      "evidence": "",
+      "aliases": "retry atraso progressivo"
+    },
+    {
+      "id": "fx_note_painel",
+      "projectID": "prj_beta",
+      "type": "fato",
+      "status": "confirmada",
+      "statement": "O painel de metricas exibe latencia media",
+      "evidence": "",
+      "aliases": "dashboard grafana telemetria"
+    }
+  ]
+}

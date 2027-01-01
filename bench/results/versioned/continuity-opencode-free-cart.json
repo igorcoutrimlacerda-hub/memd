@@ -1,0 +1,168 @@
+{
+  "benchmark": "continuity-opencode",
+  "live": true,
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "passed": false,
+  "maxCostUsd": 0.2,
+  "spentUsd": 0,
+  "gates": [
+    {
+      "name": "without_continuity_measured",
+      "value": 1,
+      "threshold": 1,
+      "op": "==",
+      "passed": true
+    },
+    {
+      "name": "with_continuity_measured",
+      "value": 1,
+      "threshold": 1,
+      "op": "==",
+      "passed": true
+    },
+    {
+      "name": "continuity_acceptance",
+      "value": 1,
+      "threshold": 0.8,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "continuity_non_worse_acceptance",
+      "value": 1,
+      "threshold": 1,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "continuity_reduces_tokens_ratio",
+      "value": 0.532,
+      "threshold": 0.2,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "continuity_reduces_steps",
+      "value": 7,
+      "threshold": 2,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "continuity_reduces_cost",
+      "value": 0,
+      "threshold": 0.001,
+      "op": ">=",
+      "passed": false
+    },
+    {
+      "name": "continuity_reduces_time",
+      "value": 17113,
+      "threshold": 5000,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "seed_state_ready",
+      "value": 1,
+      "threshold": 1,
+      "op": "==",
+      "passed": true
+    },
+    {
+      "name": "seed_snapshot_ready",
+      "value": 1,
+      "threshold": 1,
+      "op": "==",
+      "passed": true
+    },
+    {
+      "name": "cost_within_cap",
+      "value": 0,
+      "threshold": 0.2,
+      "op": "<=",
+      "passed": true
+    }
+  ],
+  "deltas": {
+    "score": 0,
+    "tokens": 34145,
+    "tokenReductionRatio": 0.532,
+    "steps": 7,
+    "costUsd": 0,
+    "durationMs": 17113
+  },
+  "results": [
+    {
+      "mode": "without_continuity",
+      "agent": "build",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 97603,
+      "steps": 17,
+      "toolEvents": 29,
+      "tokens": {
+        "input": 61011,
+        "output": 3201,
+        "cacheRead": 450048,
+        "cacheWrite": 0
+      },
+      "costUsd": 0,
+      "sessionID": "ses_d832748cdffe36lmuJdi5eFFub",
+      "acceptance": {
+        "criteria": {
+          "module_export": true,
+          "total_cents": true,
+          "item_count": true,
+          "integer_cents": true,
+          "tests_exit0": true
+        },
+        "score": 1,
+        "passed": true,
+        "testsExitCode": 0
+      },
+      "seed": {
+        "mode": "without_continuity"
+      },
+      "errors": []
+    },
+    {
+      "mode": "with_continuity",
+      "agent": "software-engineer",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 80490,
+      "steps": 10,
+      "toolEvents": 15,
+      "tokens": {
+        "input": 27393,
+        "output": 2674,
+        "cacheRead": 79104,
+        "cacheWrite": 0
+      },
+      "costUsd": 0,
+      "sessionID": "ses_d8325c910ffefGB5mEM4kOlK4T",
+      "acceptance": {
+        "criteria": {
+          "module_export": true,
+          "total_cents": true,
+          "item_count": true,
+          "integer_cents": true,
+          "tests_exit0": true
+        },
+        "score": 1,
+        "passed": true,
+        "testsExitCode": 0
+      },
+      "seed": {
+        "mode": "with_continuity",
+        "projectID": "prj_52040692560df863f730afe2",
+        "planID": "plan_16904885c07644638116",
+        "workID": "step:plan_16904885c07644638116:step_e0b8dd506baf4e4db799",
+        "suspended": true,
+        "snapshotVersion": 7
+      },
+      "errors": []
+    }
+  ]
+}

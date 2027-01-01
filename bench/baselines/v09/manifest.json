@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "generatedBy": "scripts/reproducible-baselines.ts --collect",
+  "family": "v0.9-synthetic-deterministic",
+  "policy": {
+    "maxFileBytes": 262144,
+    "maxTotalBytes": 2097152,
+    "excludedNames": [
+      "calls.jsonl",
+      "memoria.db",
+      "projects.jsonl",
+      "state.json"
+    ],
+    "excludedExtensions": [
+      ".db",
+      ".err",
+      ".exit",
+      ".log",
+      ".sqlite"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "projeto-h-eval.json",
+      "sha256": "b57385b472bacf27aa90f155a87f2f0f7631cd59a839bd266f1fb3f8e07230d5",
+      "bytes": 7645,
+      "benchmark": "projeto-h-eval",
+      "protocolVersion": "e12",
+      "nowMs": 1797854400000,
+      "seed": null,
+      "command": "bun bench/projeto-h-eval.ts --json",
+      "projectionHash": "16b7053aaf53128940f925bda3dd519b08c5f6a5f0c3cd3bab46cc53765be1f4",
+      "sourceRevision": {
+        "baseCommit": "e328e89a5c37f2a8be78ec1a3cceeb04a2b8f2be",
+        "baseDescription": "v0.8 E10 checkpoint (e328e89)",
+        "worktreeState": "uncommitted-v0.9",
+        "artifactCommit": null,
+        "note": "Artefatos gerados no worktree v0.9 (E-SPAWN/E11–E14) sobre a base e328e89, sem commit próprio; nenhum commit é reivindicado para estes baselines."
+      },
+      "comparability": {
+        "family": "v0.9-synthetic-deterministic",
+        "scope": "baseline congelado determinístico/offline da suíte v0.9 (E12/E13/E14) em cenários sintéticos controlados",
+        "comparableWith": [
+          "mesmo benchmark, mesma protocolVersion, mesmos cenários sintéticos (nowMs/seed fixos) e mesma métrica/gate deste baseline"
+        ],
+        "notComparableWith": [
+          "baseline congelado E10 do alias-recall (fixture 28/28) — família E10 separada, benchmark e fixture distintos",
+          "baselines históricos/live (ex.: alias-recall E9 em cópia do banco real) — dados não sintéticos, fora desta família",
+          "outros benchmarks v0.9 (projeto-h-eval, synthetic-specializations, synthetic-strategies-attention) entre si — cenários, protocolos e métricas distintos"
+        ],
+        "requires": [
+          "mesmo benchmark",
+          "mesma protocolVersion",
+          "mesmos cenários sintéticos (nowMs/seed fixos)",
+          "mesma métrica/gate"
+        ],
+        "noCognitiveGainClaim": true,
+        "syntheticData": true,
+        "offline": true,
+        "live": false,
+        "historical": false
+      },
+      "limits": [
+        "Cenários sintéticos escritos pelo autor da avaliação; não representam a distribuição real de falhas em produção nem histórico real.",
+        "Observador determinístico sem LLM/rede; a avaliação não mede qualidade semântica das mensagens nem desempenho do modelo.",
+        "Trabalho/retrabalho poupado é simulação counterfactual com pesos pré-registrados aplicados apenas a verdadeiros positivos; não há alegação de efeito causal em agentes reais nem de 'ganho cognitivo'.",
+        "Custo da supervisão é proxy determinístico local (tokens estimados e bytes da renderização/payload); latência de parede não é medida (latencyMs=null) e fica fora do hash.",
+        "Métricas positivas não generalizam para produção; falsos positivos e negativos observados são reportados explicitamente.",
+        "Cobertura limitada aos tipos exercitados pelos cenários (stagnation, unproductive_repetition, repeated_error, thrash, scope_deviation, resource_pressure); stale_evidence, attention_signal e blocked_work não são avaliados aqui.",
+        "O baseline sem supervisão tem precisão indefinida (null, 0/0) e recall 0 por definição; taxas de falso positivo/negativo usam TN por cenário negativo sem alerta.",
+        "O custo do baseline é zero por definição (nenhuma observação nem renderização executada).",
+        "Baseline congelado v0.9 (família v0.9-synthetic-deterministic): não comparável ao baseline E10 do alias-recall nem a medições históricas/live; dados sintéticos, sem alegação de ganho cognitivo."
+      ]
+    },
+    {
+      "path": "synthetic-specializations.json",
+      "sha256": "4032b6004f039225c326e93717cf68c33a8deb083846aaf91af3f789a3b0adfc",
+      "bytes": 6832,
+      "benchmark": "synthetic-specializations",
+      "protocolVersion": "1.0",
+      "nowMs": 1797854400000,
+      "seed": "seed-42",
+      "command": "bun bench/synthetic-specializations.ts --json",
+      "projectionHash": "a458cb053a494bf34c690001b8f794072262a07f7b0833d27740eff19b4866e3",
+      "sourceRevision": {
+        "baseCommit": "e328e89a5c37f2a8be78ec1a3cceeb04a2b8f2be",
+        "baseDescription": "v0.8 E10 checkpoint (e328e89)",
+        "worktreeState": "uncommitted-v0.9",
+        "artifactCommit": null,
+        "note": "Artefatos gerados no worktree v0.9 (E-SPAWN/E11–E14) sobre a base e328e89, sem commit próprio; nenhum commit é reivindicado para estes baselines."
+      },
+      "comparability": {
+        "family": "v0.9-synthetic-deterministic",
+        "scope": "baseline congelado determinístico/offline da suíte v0.9 (E12/E13/E14) em cenários sintéticos controlados",
+        "comparableWith": [
+          "mesmo benchmark, mesma protocolVersion, mesmos cenários sintéticos (nowMs/seed fixos) e mesma métrica/gate deste baseline"
+        ],
+        "notComparableWith": [
+          "baseline congelado E10 do alias-recall (fixture 28/28) — família E10 separada, benchmark e fixture distintos",
+          "baselines históricos/live (ex.: alias-recall E9 em cópia do banco real) — dados não sintéticos, fora desta família",
+          "outros benchmarks v0.9 (projeto-h-eval, synthetic-specializations, synthetic-strategies-attention) entre si — cenários, protocolos e métricas distintos"
+        ],
+        "requires": [
+          "mesmo benchmark",
+          "mesma protocolVersion",
+          "mesmos cenários sintéticos (nowMs/seed fixos)",
+          "mesma métrica/gate"
+        ],
+        "noCognitiveGainClaim": true,
+        "syntheticData": true,
+        "offline": true,
+        "live": false,
+        "historical": false
+      },
+      "limits": [
+        "Cenário sintético controlado em Store(':memory:') com relógio fixo; não representa sessões reais, produção ou OpenCode.",
+        "Sem LLM, rede ou escrita no estado oficial (~/.memd); llmCalls=0, networkCalls=0.",
+        "Dado sintético não é prova/evidência real (evidence=false, isProof=false); não há alegação de ganho cognitivo.",
+        "Métricas de tokens, isolamento e separação de prova valem apenas para os cenários pré-registrados deste benchmark.",
+        "Baseline congelado v0.9 (família v0.9-synthetic-deterministic): não comparável ao baseline E10 do alias-recall nem a medições históricas/live; dados sintéticos, sem alegação de ganho cognitivo."
+      ]
+    },
+    {
+      "path": "synthetic-strategies-attention.json",
+      "sha256": "915945bde042c727921030ef170b5495e26a881053948ddb412b3b9461a81533",
+      "bytes": 10649,
+      "benchmark": "synthetic-strategies-attention",
+      "protocolVersion": "1.0",
+      "nowMs": 1797854400000,
+      "seed": 42,
+      "command": "bun bench/synthetic-strategies-attention.ts --json",
+      "projectionHash": "9958aeb7b09ca5d932e01aec35678d506e88fb9321b3df099fbbb548066ddae3",
+      "sourceRevision": {
+        "baseCommit": "e328e89a5c37f2a8be78ec1a3cceeb04a2b8f2be",
+        "baseDescription": "v0.8 E10 checkpoint (e328e89)",
+        "worktreeState": "uncommitted-v0.9",
+        "artifactCommit": null,
+        "note": "Artefatos gerados no worktree v0.9 (E-SPAWN/E11–E14) sobre a base e328e89, sem commit próprio; nenhum commit é reivindicado para estes baselines."
+      },
+      "comparability": {
+        "family": "v0.9-synthetic-deterministic",
+        "scope": "baseline congelado determinístico/offline da suíte v0.9 (E12/E13/E14) em cenários sintéticos controlados",
+        "comparableWith": [
+          "mesmo benchmark, mesma protocolVersion, mesmos cenários sintéticos (nowMs/seed fixos) e mesma métrica/gate deste baseline"
+        ],
+        "notComparableWith": [
+          "baseline congelado E10 do alias-recall (fixture 28/28) — família E10 separada, benchmark e fixture distintos",
+          "baselines históricos/live (ex.: alias-recall E9 em cópia do banco real) — dados não sintéticos, fora desta família",
+          "outros benchmarks v0.9 (projeto-h-eval, synthetic-specializations, synthetic-strategies-attention) entre si — cenários, protocolos e métricas distintos"
+        ],
+        "requires": [
+          "mesmo benchmark",
+          "mesma protocolVersion",
+          "mesmos cenários sintéticos (nowMs/seed fixos)",
+          "mesma métrica/gate"
+        ],
+        "noCognitiveGainClaim": true,
+        "syntheticData": true,
+        "offline": true,
+        "live": false,
+        "historical": false
+      },
+      "limits": [
+        "Cenários sintéticos controlados em bancos em memória; não representam sessões reais, produção ou OpenCode.",
+        "Não mede ganho cognitivo, qualidade de decisão em LLM real nem efeito causal; mede apenas invariantes determinísticos pré-registrados.",
+        "Sem chamadas LLM ou rede (llmCalls=0, networkCalls=0); latência de parede não é medida nem usada como gate.",
+        "Pesos de atenção, neural e RL permanecem inalterados; neural e RL ficam desativados nestes cenários.",
+        "IDs aleatórios, timestamps internos e caminhos temporários não são emitidos; o hash cobre apenas valores observados normalizados.",
+        "Dados sintéticos em Store(':memory:') e diretório git temporário isolado; nenhum banco real (~/.memd) é lido ou escrito.",
+        "Violações de invariantes são reportadas honestamente (passed=false, exit!=0); resultado verde não comprova melhoria em produção.",
+        "Baseline congelado v0.9 (família v0.9-synthetic-deterministic): não comparável ao baseline E10 do alias-recall nem a medições históricas/live; dados sintéticos, sem alegação de ganho cognitivo."
+      ]
+    }
+  ]
+}

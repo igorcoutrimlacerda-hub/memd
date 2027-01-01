@@ -1,0 +1,65 @@
+{
+  "benchmark": "continuity-opencode",
+  "live": true,
+  "model": "deepseek/deepseek-flash",
+  "passed": true,
+  "maxCostUsd": 0.2,
+  "spentUsd": 0.007323,
+  "gates": [
+    {
+      "name": "with_continuity_measured",
+      "value": 1,
+      "threshold": 1,
+      "op": "==",
+      "passed": true
+    },
+    {
+      "name": "cost_within_cap",
+      "value": 0.007323,
+      "threshold": 0.2,
+      "op": "<=",
+      "passed": true
+    }
+  ],
+  "deltas": null,
+  "results": [
+    {
+      "mode": "with_continuity",
+      "agent": "software-engineer",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 34580,
+      "steps": 14,
+      "toolEvents": 18,
+      "tokens": {
+        "input": 25499,
+        "output": 3718,
+        "cacheRead": 123776,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.007323,
+      "sessionID": "ses_d8332e2d9ffeZ1fFVQIy2e3uah",
+      "acceptance": {
+        "criteria": {
+          "module_export": true,
+          "total_cents": true,
+          "item_count": true,
+          "integer_cents": true,
+          "tests_exit0": true
+        },
+        "score": 1,
+        "passed": true,
+        "testsExitCode": 0
+      },
+      "seed": {
+        "mode": "with_continuity",
+        "projectID": "prj_3bb83fe71b1bfd94bc980b90",
+        "planID": "plan_592c72f80060462db568",
+        "workID": "step:plan_592c72f80060462db568:step_0e1a7d66289c4d90bc22",
+        "suspended": true,
+        "snapshotVersion": 7
+      },
+      "errors": []
+    }
+  ]
+}

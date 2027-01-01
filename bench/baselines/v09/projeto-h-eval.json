@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "identity": "v09:projeto-h-eval",
+  "family": "v0.9-synthetic-deterministic",
+  "benchmark": "projeto-h-eval",
+  "protocolVersion": "e12",
+  "nowMs": 1797854400000,
+  "seed": null,
+  "command": "bun bench/projeto-h-eval.ts --json",
+  "sourceRevision": {
+    "baseCommit": "e328e89a5c37f2a8be78ec1a3cceeb04a2b8f2be",
+    "baseDescription": "v0.8 E10 checkpoint (e328e89)",
+    "worktreeState": "uncommitted-v0.9",
+    "artifactCommit": null,
+    "note": "Artefatos gerados no worktree v0.9 (E-SPAWN/E11–E14) sobre a base e328e89, sem commit próprio; nenhum commit é reivindicado para estes baselines."
+  },
+  "comparability": {
+    "family": "v0.9-synthetic-deterministic",
+    "scope": "baseline congelado determinístico/offline da suíte v0.9 (E12/E13/E14) em cenários sintéticos controlados",
+    "comparableWith": [
+      "mesmo benchmark, mesma protocolVersion, mesmos cenários sintéticos (nowMs/seed fixos) e mesma métrica/gate deste baseline"
+    ],
+    "notComparableWith": [
+      "baseline congelado E10 do alias-recall (fixture 28/28) — família E10 separada, benchmark e fixture distintos",
+      "baselines históricos/live (ex.: alias-recall E9 em cópia do banco real) — dados não sintéticos, fora desta família",
+      "outros benchmarks v0.9 (projeto-h-eval, synthetic-specializations, synthetic-strategies-attention) entre si — cenários, protocolos e métricas distintos"
+    ],
+    "requires": [
+      "mesmo benchmark",
+      "mesma protocolVersion",
+      "mesmos cenários sintéticos (nowMs/seed fixos)",
+      "mesma métrica/gate"
+    ],
+    "noCognitiveGainClaim": true,
+    "syntheticData": true,
+    "offline": true,
+    "live": false,
+    "historical": false
+  },
+  "limits": [
+    "Cenários sintéticos escritos pelo autor da avaliação; não representam a distribuição real de falhas em produção nem histórico real.",
+    "Observador determinístico sem LLM/rede; a avaliação não mede qualidade semântica das mensagens nem desempenho do modelo.",
+    "Trabalho/retrabalho poupado é simulação counterfactual com pesos pré-registrados aplicados apenas a verdadeiros positivos; não há alegação de efeito causal em agentes reais nem de 'ganho cognitivo'.",
+    "Custo da supervisão é proxy determinístico local (tokens estimados e bytes da renderização/payload); latência de parede não é medida (latencyMs=null) e fica fora do hash.",
+    "Métricas positivas não generalizam para produção; falsos positivos e negativos observados são reportados explicitamente.",
+    "Cobertura limitada aos tipos exercitados pelos cenários (stagnation, unproductive_repetition, repeated_error, thrash, scope_deviation, resource_pressure); stale_evidence, attention_signal e blocked_work não são avaliados aqui.",
+    "O baseline sem supervisão tem precisão indefinida (null, 0/0) e recall 0 por definição; taxas de falso positivo/negativo usam TN por cenário negativo sem alerta.",
+    "O custo do baseline é zero por definição (nenhuma observação nem renderização executada).",
+    "Baseline congelado v0.9 (família v0.9-synthetic-deterministic): não comparável ao baseline E10 do alias-recall nem a medições históricas/live; dados sintéticos, sem alegação de ganho cognitivo."
+  ],
+  "projection": {
+    "benchmark": "projeto-h-eval",
+    "protocolVersion": "e12",
+    "nowMs": 1797854400000,
+    "seed": null,
+    "seedPolicy": "sem PRNG; cenários sintéticos pré-registrados e relógio fixo (EVAL_NOW_MS)",
+    "reportHash": "5dc48514470871c398e940b13cdf5f982e4737b6",
+    "reportManifest": "projeto-h-eval:ac3a88c0efce373882fd13ea",
+    "metrics": {
+      "scenarios": 7,
+      "scenarioIds": [
+        "stagnation_real",
+        "repetition_thrash",
+        "scope_deviation",
+        "resource_pressure",
+        "healthy_verified_control",
+        "self_declaration_only",
+        "inactive_run_control"
+      ],
+      "baseline": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "tn": 2,
+        "precision": null,
+        "recall": 0,
+        "falsePositiveRate": 0,
+        "falseNegativeRate": 1,
+        "positiveScenarios": 5,
+        "negativeScenarios": 2,
+        "detectedPositiveScenarios": 0,
+        "falsePositiveScenarios": 0,
+        "trueNegativeScenarios": 2
+      },
+      "supervised": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "precision": 1,
+        "recall": 1,
+        "falsePositiveRate": 0,
+        "falseNegativeRate": 0,
+        "positiveScenarios": 5,
+        "negativeScenarios": 2,
+        "detectedPositiveScenarios": 5,
+        "falsePositiveScenarios": 0,
+        "trueNegativeScenarios": 2
+      },
+      "comparison": {
+        "tpDelta": 7,
+        "fpDelta": 0,
+        "fnDelta": -7,
+        "tnDelta": 0,
+        "precisionBaseline": null,
+        "precisionSupervised": 1,
+        "precisionDelta": null,
+        "recallBaseline": 0,
+        "recallSupervised": 1,
+        "recallDelta": 1,
+        "falsePositiveRateBaseline": 0,
+        "falsePositiveRateSupervised": 0,
+        "falsePositiveRateDelta": 0,
+        "falseNegativeRateBaseline": 1,
+        "falseNegativeRateSupervised": 0,
+        "falseNegativeRateDelta": -1,
+        "observedFalseNegatives": [],
+        "observedFalsePositives": []
+      },
+      "cost": {
+        "baseline": {
+          "observationCalls": 0,
+          "renderTokens": 0,
+          "renderBytes": 0,
+          "observationTokensEstimate": 0,
+          "observationBytes": 0,
+          "alerts": 0,
+          "recommendations": 0,
+          "llmCalls": 0,
+          "auxTokens": 0,
+          "costUsd": 0,
+          "latencyMs": null
+        },
+        "supervised": {
+          "observationCalls": 7,
+          "renderTokens": 758,
+          "renderBytes": 3181,
+          "observationTokensEstimate": 10519,
+          "observationBytes": 42469,
+          "alerts": 7,
+          "recommendations": 8,
+          "llmCalls": 0,
+          "auxTokens": 0,
+          "costUsd": 0,
+          "latencyMs": null
+        },
+        "delta": {
+          "observationCalls": 7,
+          "renderTokens": 758,
+          "renderBytes": 3181,
+          "observationTokensEstimate": 10519,
+          "observationBytes": 42469,
+          "alerts": 7,
+          "recommendations": 8,
+          "llmCalls": 0,
+          "auxTokens": 0,
+          "costUsd": 0,
+          "latencyMs": null
+        },
+        "overheadTokensPerCorrectAlert": 108.286,
+        "simulatedTokensSavedOverRenderTokens": 10.686
+      },
+      "work": {
+        "baseline": {
+          "attemptsAvoided": 0,
+          "tokensSaved": 0,
+          "minutesSaved": 0,
+          "reworkReduced": 0
+        },
+        "supervised": {
+          "attemptsAvoided": 7,
+          "tokensSaved": 8100,
+          "minutesSaved": 57,
+          "reworkReduced": 6
+        },
+        "delta": {
+          "attemptsAvoided": 7,
+          "tokensSaved": 8100,
+          "minutesSaved": 57,
+          "reworkReduced": 6
+        },
+        "unrealizedFromFalseNegatives": {
+          "attemptsAvoided": 0,
+          "tokensSaved": 0,
+          "minutesSaved": 0,
+          "reworkReduced": 0
+        },
+        "netTokensAfterSupervisionCost": 7342,
+        "simulated": true,
+        "counterfactual": true
+      },
+      "scenarioInvariants": {
+        "total": 7,
+        "passed": 7
+      }
+    },
+    "gates": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "failedNames": [],
+      "allPassed": true
+    },
+    "passed": true,
+    "reproducible": true
+  },
+  "hash": "16b7053aaf53128940f925bda3dd519b08c5f6a5f0c3cd3bab46cc53765be1f4"
+}

@@ -1,0 +1,485 @@
+{
+  "benchmark": "p2-06-opencode",
+  "mode": "live",
+  "live": true,
+  "passed": true,
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "modelIsFree": true,
+  "groups": [
+    "A",
+    "B",
+    "C"
+  ],
+  "tasks": [
+    "cart"
+  ],
+  "repetitions": 1,
+  "order": "rotate",
+  "plannedRuns": 3,
+  "plannedOrder": [
+    {
+      "taskID": "cart",
+      "repetition": 1,
+      "group": "A",
+      "position": 1
+    },
+    {
+      "taskID": "cart",
+      "repetition": 1,
+      "group": "B",
+      "position": 2
+    },
+    {
+      "taskID": "cart",
+      "repetition": 1,
+      "group": "C",
+      "position": 3
+    }
+  ],
+  "timeoutMs": 240000,
+  "maxCostUsd": 0,
+  "safetyCostPerRunUsd": 0,
+  "spentUsd": 0,
+  "version": {
+    "memd": "0.3.0",
+    "protocol": "P2-06 A-E"
+  },
+  "neural": {
+    "modelPath": "/Users/igorcoutrimlacerda/.memd/models/attention-nn.json",
+    "recommendedWeight": 7,
+    "exists": true
+  },
+  "config": {
+    "agent": "software-engineer",
+    "pluginMemd": true,
+    "attentionDeterministic": true,
+    "groupConfigs": {
+      "A": {
+        "agent": "software-engineer",
+        "pluginMemd": true,
+        "attentionDeterministic": true,
+        "seededState": false,
+        "notes": false,
+        "planCheckpoint": false,
+        "focusSuspended": false,
+        "snapshot": false,
+        "strategies": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        }
+      },
+      "B": {
+        "agent": "software-engineer",
+        "pluginMemd": true,
+        "attentionDeterministic": true,
+        "seededState": true,
+        "notes": true,
+        "planCheckpoint": true,
+        "focusSuspended": true,
+        "snapshot": true,
+        "strategies": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        }
+      },
+      "C": {
+        "agent": "software-engineer",
+        "pluginMemd": true,
+        "attentionDeterministic": true,
+        "seededState": true,
+        "notes": true,
+        "planCheckpoint": true,
+        "focusSuspended": true,
+        "snapshot": true,
+        "strategies": true,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        }
+      }
+    },
+    "criteria": {
+      "cart": [
+        "module_export",
+        "total_cents",
+        "item_count",
+        "integer_cents",
+        "tests_exit0"
+      ]
+    }
+  },
+  "gates": [
+    {
+      "name": "all_runs_measured",
+      "passed": true,
+      "detail": "runs=3/3"
+    },
+    {
+      "name": "no_timeouts",
+      "passed": true,
+      "detail": "timeouts=0"
+    },
+    {
+      "name": "cost_within_cap",
+      "passed": true,
+      "detail": "spentUsd=0 maxCostUsd=0"
+    }
+  ],
+  "gainGates": "deferred_to_protocol_analysis (ver docs/PROTOCOLO-P2-06.md)",
+  "summary": {
+    "A": {
+      "n": 1,
+      "fullApprovals": 0,
+      "fullApprovalRate": 0,
+      "avgPartialScore": 0.2,
+      "incorrectClaims": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "total": 0
+      },
+      "avgTokens": {
+        "input": 0,
+        "output": 0,
+        "total": 0
+      },
+      "durationMs": 1218,
+      "avgDurationMs": 1218,
+      "costUsd": 0,
+      "costPerApprovedUsd": null,
+      "withoutApproval": true,
+      "avgSteps": 0
+    },
+    "B": {
+      "n": 1,
+      "fullApprovals": 0,
+      "fullApprovalRate": 0,
+      "avgPartialScore": 0.2,
+      "incorrectClaims": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "total": 0
+      },
+      "avgTokens": {
+        "input": 0,
+        "output": 0,
+        "total": 0
+      },
+      "durationMs": 855,
+      "avgDurationMs": 855,
+      "costUsd": 0,
+      "costPerApprovedUsd": null,
+      "withoutApproval": true,
+      "avgSteps": 0
+    },
+    "C": {
+      "n": 1,
+      "fullApprovals": 0,
+      "fullApprovalRate": 0,
+      "avgPartialScore": 0.2,
+      "incorrectClaims": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "total": 0
+      },
+      "avgTokens": {
+        "input": 0,
+        "output": 0,
+        "total": 0
+      },
+      "durationMs": 863,
+      "avgDurationMs": 863,
+      "costUsd": 0,
+      "costPerApprovedUsd": null,
+      "withoutApproval": true,
+      "avgSteps": 0
+    }
+  },
+  "pairDeltas": {
+    "definitions": [
+      {
+        "pair": "B-A",
+        "from": "A",
+        "to": "B"
+      },
+      {
+        "pair": "C-B",
+        "from": "B",
+        "to": "C"
+      },
+      {
+        "pair": "D-C",
+        "from": "C",
+        "to": "D"
+      },
+      {
+        "pair": "E-D",
+        "from": "D",
+        "to": "E"
+      }
+    ],
+    "records": [
+      {
+        "taskID": "cart",
+        "repetition": 1,
+        "pair": "B-A",
+        "from": "A",
+        "to": "B",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": 0,
+        "durationMsDelta": -363,
+        "costUsdDelta": 0
+      },
+      {
+        "taskID": "cart",
+        "repetition": 1,
+        "pair": "C-B",
+        "from": "B",
+        "to": "C",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": 0,
+        "durationMsDelta": 8,
+        "costUsdDelta": 0
+      }
+    ],
+    "summary": [
+      {
+        "pair": "B-A",
+        "from": "A",
+        "to": "B",
+        "n": 1,
+        "fullApprovalDelta": {
+          "mean": 0,
+          "std": 0
+        },
+        "scoreDelta": {
+          "mean": 0,
+          "std": 0
+        },
+        "tokensDelta": {
+          "mean": 0,
+          "std": 0
+        },
+        "durationMsDelta": {
+          "mean": -363,
+          "std": 0
+        },
+        "costUsdDelta": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      {
+        "pair": "C-B",
+        "from": "B",
+        "to": "C",
+        "n": 1,
+        "fullApprovalDelta": {
+          "mean": 0,
+          "std": 0
+        },
+        "scoreDelta": {
+          "mean": 0,
+          "std": 0
+        },
+        "tokensDelta": {
+          "mean": 0,
+          "std": 0
+        },
+        "durationMsDelta": {
+          "mean": 8,
+          "std": 0
+        },
+        "costUsdDelta": {
+          "mean": 0,
+          "std": 0
+        }
+      }
+    ]
+  },
+  "runs": [
+    {
+      "taskID": "cart",
+      "group": "A",
+      "repetition": 1,
+      "position": 1,
+      "agent": "software-engineer",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "exitCode": 1,
+      "timedOut": false,
+      "durationMs": 1218,
+      "steps": 0,
+      "toolEvents": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0
+      },
+      "costUsd": 0,
+      "sessionID": "ses_d80ae7d45ffeZzGddxZp2w4TX2",
+      "assistantText": "",
+      "errors": [
+        "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
+      ],
+      "acceptance": {
+        "passed": false,
+        "score": 0.2,
+        "criteria": {
+          "module_export": false,
+          "total_cents": false,
+          "item_count": false,
+          "integer_cents": false,
+          "tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "smoke ok",
+        "apiError": "not implemented"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "A",
+        "seeded": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        }
+      }
+    },
+    {
+      "taskID": "cart",
+      "group": "B",
+      "repetition": 1,
+      "position": 2,
+      "agent": "software-engineer",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "exitCode": 1,
+      "timedOut": false,
+      "durationMs": 855,
+      "steps": 0,
+      "toolEvents": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0
+      },
+      "costUsd": 0,
+      "sessionID": "ses_d80ae74a1ffeuf6dqgFEzYCpGY",
+      "assistantText": "",
+      "errors": [
+        "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
+      ],
+      "acceptance": {
+        "passed": false,
+        "score": 0.2,
+        "criteria": {
+          "module_export": false,
+          "total_cents": false,
+          "item_count": false,
+          "integer_cents": false,
+          "tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "smoke ok",
+        "apiError": "not implemented"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "B",
+        "seeded": true,
+        "projectID": "prj_b362ceed35f6c4ad3c78cce9",
+        "notes": 3,
+        "planID": "plan_35291a414f4240ba9893",
+        "workID": "step:plan_35291a414f4240ba9893:step_90c3efa81a90454fb68c",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        }
+      }
+    },
+    {
+      "taskID": "cart",
+      "group": "C",
+      "repetition": 1,
+      "position": 3,
+      "agent": "software-engineer",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "exitCode": 1,
+      "timedOut": false,
+      "durationMs": 863,
+      "steps": 0,
+      "toolEvents": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0
+      },
+      "costUsd": 0,
+      "sessionID": "ses_d80ae6d7dffeIZhiQAu84Aq1gj",
+      "assistantText": "",
+      "errors": [
+        "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
+      ],
+      "acceptance": {
+        "passed": false,
+        "score": 0.2,
+        "criteria": {
+          "module_export": false,
+          "total_cents": false,
+          "item_count": false,
+          "integer_cents": false,
+          "tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "smoke ok",
+        "apiError": "not implemented"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "C",
+        "seeded": true,
+        "projectID": "prj_1ae3f4881e0985a61d7a3999",
+        "notes": 3,
+        "planID": "plan_b2e19aa939104c15b2b3",
+        "workID": "step:plan_b2e19aa939104c15b2b3:step_dfeb731d62dc4896a390",
+        "strategyID": "strat_b489ea989b7249d08a73",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        }
+      }
+    }
+  ]
+}

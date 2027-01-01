@@ -1,0 +1,107 @@
+{
+  "benchmark": "a15-e002",
+  "version": "0.5.0",
+  "deterministic": true,
+  "live": false,
+  "llm": false,
+  "hypotheses": [
+    "H02",
+    "H03",
+    "H04"
+  ],
+  "gates": [
+    {
+      "id": "mission_a_extraction",
+      "description": "Extração determinística da Missão A atinge precisão/recall ≥ 0,80 contra o oráculo do fixture (com ruído real e armadilha sem gatilho)",
+      "passed": true,
+      "detail": "extracted=6 truePositives=5 oracle=5 precision=0.833333 recall=1.000000 trapProposals=0"
+    },
+    {
+      "id": "extraction_provenance",
+      "description": "Toda nota salva tem evidência literal (evidence/evidence_type/evidence_slot); nenhuma nota sem evidência",
+      "passed": true,
+      "detail": "notes=16 notesWithoutEvidence=0 provenanceOk=true"
+    },
+    {
+      "id": "whiteboard_preserved",
+      "description": "Whiteboard (H03) recupera conteúdo e versão idênticos após fechar/reabrir o DB (sem perda/duplicação)",
+      "passed": true,
+      "detail": "version=2 preserved=true integrity=true"
+    },
+    {
+      "id": "whiteboard_conflict_preserved",
+      "description": "Whiteboard preserva o aprendizado da Missão A e a anotação conflitante/alternativa (nenhuma sobrescrita)",
+      "passed": true,
+      "detail": "learningPresent=true conflictPresent=true"
+    },
+    {
+      "id": "selection_focus_beats_baseline",
+      "description": "Seleção por foco (searchNotes + orçamento) entrega os itens relevantes e supera a baseline sem foco no orçamento",
+      "passed": true,
+      "detail": "focusPrecision=1.000000 focusRecall=1.000000 baselinePrecision=0.000000 baselineRecall=0.000000"
+    },
+    {
+      "id": "selection_budget_respected",
+      "description": "Seleção por foco e baseline respeitam o orçamento de tokens configurado",
+      "passed": true,
+      "detail": "budgetTokens=100 focusTokens=66 baselineTokens=89"
+    },
+    {
+      "id": "control_leakage_zero",
+      "description": "Controle sem conhecimento da Missão A retorna 0 itens relevantes e leakageCount=0 para os termos proibidos",
+      "passed": true,
+      "detail": "controlHits=0 controlRelevantHits=0 controlBoardPresent=false leakageCount=0"
+    },
+    {
+      "id": "uao_candidate_not_note",
+      "description": "Candidato UAO (HYPOTHESIS) fica em knowledge_json e não cria/altera notes (H02/segurança)",
+      "passed": true,
+      "detail": "applied=true candidates=1 notesBefore=16 notesAfter=16 notesTouched=0 knowledgeEpistemic=HYPOTHESIS"
+    },
+    {
+      "id": "offline_no_llm",
+      "description": "Configuração isolada mantém LLM/RAG/embeddings/guia desligados (nenhuma rede/LLM no cenário)",
+      "passed": true,
+      "detail": "llm=false rag=false embeddings=off guide=off"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "total": 9,
+    "ok": true
+  },
+  "metrics": {
+    "extractionPrecision": 0.833333,
+    "extractionRecall": 1,
+    "extractionProvenanceOk": true,
+    "whiteboardPreserved": true,
+    "whiteboardIntegrity": true,
+    "conflictsPreserved": true,
+    "selectionPrecision": 1,
+    "selectionRecall": 1,
+    "baselinePrecision": 0,
+    "baselineRecall": 0,
+    "budgetRespected": true,
+    "leakageCount": 0,
+    "notesNotAutopromoted": true,
+    "notesTouched": 0,
+    "selectedTokenEstimate": 66,
+    "selectionBudgetTokens": 100
+  },
+  "knownGaps": [
+    "RECOVER não é emitido nesta fase.",
+    "Não há rota de suspensão de foco.",
+    "ADAPT não grava estratégias.",
+    "`apply` UAO não autentica evidência contra tool_evidence/git/verifyStepAcceptance.",
+    "SV11–SV14 não verificados nesta fase.",
+    "Oráculo finito: as afirmações úteis esperadas são um oráculo determinístico de casos finitos, não avaliação abrangente de qualidade/arquitetura.",
+    "Extração limitada a padrões determinísticos de alta precisão (deterministicProposals); não há Memory Agent autônomo.",
+    "Foco é seleção determinística (searchNotes FTS + orçamento de tokens), sem Focus Agent autônomo; whiteboard é preservação estruturada."
+  ],
+  "limitations": [
+    "Offline valida mecanismo (extração verificada, whiteboard, foco/orçamento, isolamento, ausência de vazamento), não benefício cognitivo; sem alegação de ganho.",
+    "B3–B5 são aproximações parciais/reduzidas; B6 é N/A.",
+    "IDs internos gerados pelo memd e caminhos/timestamps temporários não são reportados; detalhes dos portões usam apenas contagens/booleanos estáveis.",
+    "Execução 100% offline (sem rede/LLM) em diretórios temporários removidos ao final; nunca toca ~/.memd."
+  ]
+}

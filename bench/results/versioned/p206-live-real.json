@@ -1,0 +1,2454 @@
+{
+  "benchmark": "p2-06-opencode",
+  "mode": "live",
+  "live": true,
+  "passed": false,
+  "protocol": "final",
+  "exploratory": false,
+  "warnings": [],
+  "seed": 0,
+  "model": "deepseek/deepseek-flash",
+  "modelIsFree": false,
+  "groups": [
+    "A",
+    "B",
+    "C"
+  ],
+  "tasks": [
+    "sec03",
+    "rag01"
+  ],
+  "taskSources": {
+    "sec03": {
+      "kind": "repo",
+      "commit": "8750b24c7faa0ad684227e4836b1100e8c5295c5"
+    },
+    "rag01": {
+      "kind": "repo",
+      "commit": "8750b24c7faa0ad684227e4836b1100e8c5295c5"
+    }
+  },
+  "repetitions": 3,
+  "order": "rotate",
+  "plannedRuns": 18,
+  "plannedOrder": [
+    {
+      "taskID": "sec03",
+      "repetition": 1,
+      "group": "A",
+      "position": 1,
+      "seed": 0
+    },
+    {
+      "taskID": "sec03",
+      "repetition": 1,
+      "group": "B",
+      "position": 2,
+      "seed": 0
+    },
+    {
+      "taskID": "sec03",
+      "repetition": 1,
+      "group": "C",
+      "position": 3,
+      "seed": 0
+    },
+    {
+      "taskID": "sec03",
+      "repetition": 2,
+      "group": "B",
+      "position": 1,
+      "seed": 1
+    },
+    {
+      "taskID": "sec03",
+      "repetition": 2,
+      "group": "C",
+      "position": 2,
+      "seed": 1
+    },
+    {
+      "taskID": "sec03",
+      "repetition": 2,
+      "group": "A",
+      "position": 3,
+      "seed": 1
+    },
+    {
+      "taskID": "sec03",
+      "repetition": 3,
+      "group": "C",
+      "position": 1,
+      "seed": 2
+    },
+    {
+      "taskID": "sec03",
+      "repetition": 3,
+      "group": "A",
+      "position": 2,
+      "seed": 2
+    },
+    {
+      "taskID": "sec03",
+      "repetition": 3,
+      "group": "B",
+      "position": 3,
+      "seed": 2
+    },
+    {
+      "taskID": "rag01",
+      "repetition": 1,
+      "group": "B",
+      "position": 1,
+      "seed": 0
+    },
+    {
+      "taskID": "rag01",
+      "repetition": 1,
+      "group": "C",
+      "position": 2,
+      "seed": 0
+    },
+    {
+      "taskID": "rag01",
+      "repetition": 1,
+      "group": "A",
+      "position": 3,
+      "seed": 0
+    },
+    {
+      "taskID": "rag01",
+      "repetition": 2,
+      "group": "C",
+      "position": 1,
+      "seed": 1
+    },
+    {
+      "taskID": "rag01",
+      "repetition": 2,
+      "group": "A",
+      "position": 2,
+      "seed": 1
+    },
+    {
+      "taskID": "rag01",
+      "repetition": 2,
+      "group": "B",
+      "position": 3,
+      "seed": 1
+    },
+    {
+      "taskID": "rag01",
+      "repetition": 3,
+      "group": "A",
+      "position": 1,
+      "seed": 2
+    },
+    {
+      "taskID": "rag01",
+      "repetition": 3,
+      "group": "B",
+      "position": 2,
+      "seed": 2
+    },
+    {
+      "taskID": "rag01",
+      "repetition": 3,
+      "group": "C",
+      "position": 3,
+      "seed": 2
+    }
+  ],
+  "seedMatrix": [
+    {
+      "repetition": 1,
+      "seed": 0,
+      "rotationOffset": 0,
+      "taskOrders": {
+        "sec03": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rag01": [
+          "B",
+          "C",
+          "A"
+        ]
+      }
+    },
+    {
+      "repetition": 2,
+      "seed": 1,
+      "rotationOffset": 1,
+      "taskOrders": {
+        "sec03": [
+          "B",
+          "C",
+          "A"
+        ],
+        "rag01": [
+          "C",
+          "A",
+          "B"
+        ]
+      }
+    },
+    {
+      "repetition": 3,
+      "seed": 2,
+      "rotationOffset": 2,
+      "taskOrders": {
+        "sec03": [
+          "C",
+          "A",
+          "B"
+        ],
+        "rag01": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    }
+  ],
+  "timeoutMs": 240000,
+  "maxCostUsd": 3,
+  "safetyCostPerRunUsd": 0.05,
+  "spentUsd": 0.160973,
+  "version": {
+    "memd": "0.3.0",
+    "protocol": "P2-06 A-E"
+  },
+  "neural": {
+    "modelPath": "/Users/igorcoutrimlacerda/.memd/models/attention-nn.json",
+    "recommendedWeight": 7,
+    "exists": true
+  },
+  "metadata": {
+    "protocol": "final",
+    "exploratory": false,
+    "seed": 0,
+    "repetitions": 3,
+    "projectDir": {
+      "path": "/Users/igorcoutrimlacerda/Documents/Projeto Padrão",
+      "exists": true,
+      "isGitRepo": true,
+      "commitSha": "8750b24c7faa0ad684227e4836b1100e8c5295c5",
+      "requestedCommit": "8750b24c7faa0ad684227e4836b1100e8c5295c5",
+      "pinnedCommit": "8750b24c7faa0ad684227e4836b1100e8c5295c5",
+      "repoCommitValidated": true,
+      "executionSupported": true,
+      "usedFor": "repo-task-materialization",
+      "limitation": "Projeto real: cada run materializa git archive do commit pinado 8750b24c7faa0ad684227e4836b1100e8c5295c5 em cópia temporária e avalia testes ocultos em Bun após a execução do agente; --live exige autorização explícita e orçamento definido."
+    },
+    "project": {
+      "path": "/Users/igorcoutrimlacerda/Documents/Projeto Padrão",
+      "exists": true,
+      "isGitRepo": true,
+      "commitSha": "8750b24c7faa0ad684227e4836b1100e8c5295c5",
+      "requestedCommit": "8750b24c7faa0ad684227e4836b1100e8c5295c5",
+      "pinnedCommit": "8750b24c7faa0ad684227e4836b1100e8c5295c5",
+      "repoCommitValidated": true,
+      "executionSupported": true,
+      "usedFor": "repo-task-materialization",
+      "limitation": "Projeto real: cada run materializa git archive do commit pinado 8750b24c7faa0ad684227e4836b1100e8c5295c5 em cópia temporária e avalia testes ocultos em Bun após a execução do agente; --live exige autorização explícita e orçamento definido."
+    }
+  },
+  "tokenDefinitions": {
+    "inputPlusOutput": "tokens.input + tokens.output (sem reasoning e sem cache)",
+    "total": "tokens.input + tokens.output + tokens.reasoning (métrica legada; sem cache)",
+    "totalWithCache": "tokens.input + tokens.output + tokens.reasoning + tokens.cacheRead + tokens.cacheWrite (métrica explícita com cache)",
+    "cacheRead": "tokens.cache.read reportado separadamente",
+    "cacheWrite": "tokens.cache.write reportado separadamente"
+  },
+  "isolation": {
+    "memoryEnabled": true,
+    "allRunsIsolated": true,
+    "checksPerRun": [
+      {
+        "taskID": "sec03",
+        "group": "A",
+        "repetition": 1,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "sec03",
+        "group": "B",
+        "repetition": 1,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "sec03",
+        "group": "C",
+        "repetition": 1,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "sec03",
+        "group": "B",
+        "repetition": 2,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "sec03",
+        "group": "C",
+        "repetition": 2,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "sec03",
+        "group": "A",
+        "repetition": 2,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "sec03",
+        "group": "C",
+        "repetition": 3,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "sec03",
+        "group": "A",
+        "repetition": 3,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "sec03",
+        "group": "B",
+        "repetition": 3,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "rag01",
+        "group": "B",
+        "repetition": 1,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "rag01",
+        "group": "C",
+        "repetition": 1,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "rag01",
+        "group": "A",
+        "repetition": 1,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "rag01",
+        "group": "C",
+        "repetition": 2,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "rag01",
+        "group": "A",
+        "repetition": 2,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "rag01",
+        "group": "B",
+        "repetition": 2,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "rag01",
+        "group": "A",
+        "repetition": 3,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "rag01",
+        "group": "B",
+        "repetition": 3,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      },
+      {
+        "taskID": "rag01",
+        "group": "C",
+        "repetition": 3,
+        "passed": true,
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados"
+      }
+    ],
+    "lastRun": {
+      "memoryEnabled": true,
+      "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-ZbR2qe/memd",
+      "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-ZbR2qe/xdg-config",
+      "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-ZbR2qe/xdg-cache",
+      "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-ZbR2qe/xdg-state",
+      "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+      "removedEnvKeys": [],
+      "checks": {
+        "xdgConfigUnderRoot": true,
+        "xdgCacheUnderRoot": true,
+        "xdgStateUnderRoot": true,
+        "memdHomeUnderRoot": true,
+        "memoriaEnabledMatches": true,
+        "noInheritedGlobalMemdPaths": true,
+        "memoryPluginPolicyMatches": true
+      },
+      "passed": true
+    }
+  },
+  "config": {
+    "agent": "software-engineer",
+    "pluginMemd": true,
+    "attentionDeterministic": true,
+    "groupConfigs": {
+      "A": {
+        "agent": "software-engineer",
+        "pluginMemd": true,
+        "attentionDeterministic": true,
+        "seededState": false,
+        "notes": false,
+        "planCheckpoint": false,
+        "focusSuspended": false,
+        "snapshot": false,
+        "strategies": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        }
+      },
+      "B": {
+        "agent": "software-engineer",
+        "pluginMemd": true,
+        "attentionDeterministic": true,
+        "seededState": true,
+        "notes": true,
+        "planCheckpoint": true,
+        "focusSuspended": true,
+        "snapshot": true,
+        "strategies": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        }
+      },
+      "C": {
+        "agent": "software-engineer",
+        "pluginMemd": true,
+        "attentionDeterministic": true,
+        "seededState": true,
+        "notes": true,
+        "planCheckpoint": true,
+        "focusSuspended": true,
+        "snapshot": true,
+        "strategies": true,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        }
+      }
+    },
+    "criteria": {
+      "sec03": [
+        "sec03_same_project_ok",
+        "sec03_divergent_throws",
+        "sec03_session_preserved",
+        "sec03_legit_flow",
+        "hidden_tests_exit0"
+      ],
+      "rag01": [
+        "rag01_channel_limit",
+        "rag01_overflow_no_leak",
+        "hidden_tests_exit0"
+      ]
+    }
+  },
+  "gates": {
+    "mandatory": [
+      {
+        "name": "same_agent_model_tools",
+        "kind": "mandatory",
+        "status": "pass",
+        "passed": true,
+        "detail": "agent=software-engineer/model=deepseek/deepseek-flash em todos os braços; runs=18"
+      },
+      {
+        "name": "isolation_global_memd",
+        "kind": "mandatory",
+        "status": "pass",
+        "passed": true,
+        "detail": "runs isolados=18/18; MEMD_HOME/XDG temporários, MEMD_*/MEMORIA_* herdados removidos, plugins globais de memória filtrados"
+      },
+      {
+        "name": "budget_respected",
+        "kind": "mandatory",
+        "status": "pass",
+        "passed": true,
+        "detail": "spentUsd=0.160973 maxCostUsd=3 reserva/run=US$ 0.05"
+      },
+      {
+        "name": "all_runs_measured",
+        "kind": "mandatory",
+        "status": "pass",
+        "passed": true,
+        "detail": "runs=18/18"
+      },
+      {
+        "name": "no_timeouts",
+        "kind": "mandatory",
+        "status": "fail",
+        "passed": false,
+        "detail": "timeouts=1"
+      },
+      {
+        "name": "complete_artifacts",
+        "kind": "mandatory",
+        "status": "pass",
+        "passed": true,
+        "detail": "artefatos completos em 18/18 runs"
+      }
+    ],
+    "informative": [
+      {
+        "name": "acceptance_observed",
+        "kind": "informative",
+        "status": "pass",
+        "passed": true,
+        "detail": "A: 6/6 (100.0%) score=1 | B: 6/6 (100.0%) score=1 | C: 6/6 (100.0%) score=1"
+      },
+      {
+        "name": "tokens_observed",
+        "kind": "informative",
+        "status": "pass",
+        "passed": true,
+        "detail": "A: input+output=305426 totalSemCache=317572 totalComCache=3246852 cacheRead=2929280 cacheWrite=0 | B: input+output=181933 totalSemCache=187046 totalComCache=950438 cacheRead=763392 cacheWrite=0 | C: input+output=204728 totalSemCache=210091 totalComCache=1094315 cacheRead=884224 cacheWrite=0",
+        "value": 5291605
+      },
+      {
+        "name": "cost_observed",
+        "kind": "informative",
+        "status": "pass",
+        "passed": true,
+        "detail": "spentUsd=0.160973 maxCostUsd=3",
+        "value": 0.160973,
+        "threshold": 0,
+        "op": ">="
+      },
+      {
+        "name": "steps_observed",
+        "kind": "informative",
+        "status": "pass",
+        "passed": true,
+        "detail": "A: avgSteps=22.2 | B: avgSteps=10.7 | C: avgSteps=12.5"
+      },
+      {
+        "name": "time_observed",
+        "kind": "informative",
+        "status": "pass",
+        "passed": true,
+        "detail": "A: avgDurationMs=106662.5 totalMs=639975 | B: avgDurationMs=84919.2 totalMs=509515 | C: avgDurationMs=60783.8 totalMs=364703",
+        "value": 1514193
+      }
+    ]
+  },
+  "gainGates": "deferred_to_protocol_analysis (ver docs/PROTOCOLO-P2-06.md)",
+  "summary": {
+    "A": {
+      "n": 6,
+      "fullApprovals": 6,
+      "fullApprovalRate": 1,
+      "avgPartialScore": 1,
+      "incorrectClaims": 0,
+      "tokens": {
+        "input": 275050,
+        "output": 30376,
+        "reasoning": 12146,
+        "cacheRead": 2929280,
+        "cacheWrite": 0,
+        "inputPlusOutput": 305426,
+        "total": 317572,
+        "totalWithCache": 3246852
+      },
+      "avgTokens": {
+        "input": 45841.7,
+        "output": 5062.7,
+        "reasoning": 2024.3,
+        "cacheRead": 488213.3,
+        "cacheWrite": 0,
+        "inputPlusOutput": 50904.399999999994,
+        "total": 52928.7,
+        "totalWithCache": 541142
+      },
+      "durationMs": 639975,
+      "avgDurationMs": 106662.5,
+      "costUsd": 0.075559,
+      "costPerApprovedUsd": 0.012593,
+      "withoutApproval": false,
+      "avgSteps": 22.2
+    },
+    "B": {
+      "n": 6,
+      "fullApprovals": 6,
+      "fullApprovalRate": 1,
+      "avgPartialScore": 1,
+      "incorrectClaims": 0,
+      "tokens": {
+        "input": 164767,
+        "output": 17166,
+        "reasoning": 5113,
+        "cacheRead": 763392,
+        "cacheWrite": 0,
+        "inputPlusOutput": 181933,
+        "total": 187046,
+        "totalWithCache": 950438
+      },
+      "avgTokens": {
+        "input": 27461.2,
+        "output": 2861,
+        "reasoning": 852.2,
+        "cacheRead": 127232,
+        "cacheWrite": 0,
+        "inputPlusOutput": 30322.2,
+        "total": 31174.4,
+        "totalWithCache": 158406.4
+      },
+      "durationMs": 509515,
+      "avgDurationMs": 84919.2,
+      "costUsd": 0.040373,
+      "costPerApprovedUsd": 0.006729,
+      "withoutApproval": false,
+      "avgSteps": 10.7
+    },
+    "C": {
+      "n": 6,
+      "fullApprovals": 6,
+      "fullApprovalRate": 1,
+      "avgPartialScore": 1,
+      "incorrectClaims": 0,
+      "tokens": {
+        "input": 185927,
+        "output": 18801,
+        "reasoning": 5363,
+        "cacheRead": 884224,
+        "cacheWrite": 0,
+        "inputPlusOutput": 204728,
+        "total": 210091,
+        "totalWithCache": 1094315
+      },
+      "avgTokens": {
+        "input": 30987.8,
+        "output": 3133.5,
+        "reasoning": 893.8,
+        "cacheRead": 147370.7,
+        "cacheWrite": 0,
+        "inputPlusOutput": 34121.3,
+        "total": 35015.100000000006,
+        "totalWithCache": 182385.80000000002
+      },
+      "durationMs": 364703,
+      "avgDurationMs": 60783.8,
+      "costUsd": 0.045041,
+      "costPerApprovedUsd": 0.007507,
+      "withoutApproval": false,
+      "avgSteps": 12.5
+    }
+  },
+  "pairDeltas": {
+    "definitions": [
+      {
+        "pair": "B-A",
+        "from": "A",
+        "to": "B"
+      },
+      {
+        "pair": "C-B",
+        "from": "B",
+        "to": "C"
+      },
+      {
+        "pair": "D-C",
+        "from": "C",
+        "to": "D"
+      },
+      {
+        "pair": "E-D",
+        "from": "D",
+        "to": "E"
+      }
+    ],
+    "records": [
+      {
+        "taskID": "sec03",
+        "repetition": 1,
+        "pair": "B-A",
+        "from": "A",
+        "to": "B",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": -8969,
+        "tokensWithCacheDelta": -169865,
+        "durationMsDelta": 144809,
+        "costUsdDelta": -0.002339
+      },
+      {
+        "taskID": "sec03",
+        "repetition": 2,
+        "pair": "B-A",
+        "from": "A",
+        "to": "B",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": 1178,
+        "tokensWithCacheDelta": -44646,
+        "durationMsDelta": -16053,
+        "costUsdDelta": 0.000132
+      },
+      {
+        "taskID": "sec03",
+        "repetition": 3,
+        "pair": "B-A",
+        "from": "A",
+        "to": "B",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": -29184,
+        "tokensWithCacheDelta": -403200,
+        "durationMsDelta": -87693,
+        "costUsdDelta": -0.007679
+      },
+      {
+        "taskID": "rag01",
+        "repetition": 1,
+        "pair": "B-A",
+        "from": "A",
+        "to": "B",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": -1177,
+        "tokensWithCacheDelta": -82201,
+        "durationMsDelta": -1199,
+        "costUsdDelta": -0.00071
+      },
+      {
+        "taskID": "rag01",
+        "repetition": 2,
+        "pair": "B-A",
+        "from": "A",
+        "to": "B",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": -93525,
+        "tokensWithCacheDelta": -1698261,
+        "durationMsDelta": -191622,
+        "costUsdDelta": -0.025826
+      },
+      {
+        "taskID": "rag01",
+        "repetition": 3,
+        "pair": "B-A",
+        "from": "A",
+        "to": "B",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": 1151,
+        "tokensWithCacheDelta": 101759,
+        "durationMsDelta": 21298,
+        "costUsdDelta": 0.001236
+      },
+      {
+        "taskID": "sec03",
+        "repetition": 1,
+        "pair": "C-B",
+        "from": "B",
+        "to": "C",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": -6199,
+        "tokensWithCacheDelta": -57143,
+        "durationMsDelta": -193739,
+        "costUsdDelta": -0.001816
+      },
+      {
+        "taskID": "sec03",
+        "repetition": 2,
+        "pair": "C-B",
+        "from": "B",
+        "to": "C",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": -2775,
+        "tokensWithCacheDelta": -28119,
+        "durationMsDelta": 19085,
+        "costUsdDelta": -0.001061
+      },
+      {
+        "taskID": "sec03",
+        "repetition": 3,
+        "pair": "C-B",
+        "from": "B",
+        "to": "C",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": 7190,
+        "tokensWithCacheDelta": 52886,
+        "durationMsDelta": 12047,
+        "costUsdDelta": 0.001786
+      },
+      {
+        "taskID": "rag01",
+        "repetition": 1,
+        "pair": "C-B",
+        "from": "B",
+        "to": "C",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": 6757,
+        "tokensWithCacheDelta": 52965,
+        "durationMsDelta": -5505,
+        "costUsdDelta": 0.00173
+      },
+      {
+        "taskID": "rag01",
+        "repetition": 2,
+        "pair": "C-B",
+        "from": "B",
+        "to": "C",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": 4955,
+        "tokensWithCacheDelta": 53467,
+        "durationMsDelta": 9268,
+        "costUsdDelta": 0.001469
+      },
+      {
+        "taskID": "rag01",
+        "repetition": 3,
+        "pair": "C-B",
+        "from": "B",
+        "to": "C",
+        "fullApprovalDelta": 0,
+        "scoreDelta": 0,
+        "tokensDelta": 13117,
+        "tokensWithCacheDelta": 69821,
+        "durationMsDelta": 14032,
+        "costUsdDelta": 0.00256
+      }
+    ],
+    "summary": [
+      {
+        "pair": "B-A",
+        "from": "A",
+        "to": "B",
+        "n": 6,
+        "fullApprovalDelta": {
+          "mean": 0,
+          "std": 0
+        },
+        "scoreDelta": {
+          "mean": 0,
+          "std": 0
+        },
+        "tokensDelta": {
+          "mean": -21754.333333,
+          "std": 33772.933303
+        },
+        "tokensWithCacheDelta": {
+          "mean": -382735.666667,
+          "std": 607686.926373
+        },
+        "durationMsDelta": {
+          "mean": -21743.333333,
+          "std": 102676.519193
+        },
+        "costUsdDelta": {
+          "mean": -0.005864,
+          "std": 0.009373
+        }
+      },
+      {
+        "pair": "C-B",
+        "from": "B",
+        "to": "C",
+        "n": 6,
+        "fullApprovalDelta": {
+          "mean": 0,
+          "std": 0
+        },
+        "scoreDelta": {
+          "mean": 0,
+          "std": 0
+        },
+        "tokensDelta": {
+          "mean": 3840.833333,
+          "std": 6475.300313
+        },
+        "tokensWithCacheDelta": {
+          "mean": 23979.5,
+          "std": 48204.105011
+        },
+        "durationMsDelta": {
+          "mean": -24135.333333,
+          "std": 76225.738804
+        },
+        "costUsdDelta": {
+          "mean": 0.000778,
+          "std": 0.001617
+        }
+      }
+    ]
+  },
+  "runs": [
+    {
+      "taskID": "sec03",
+      "group": "A",
+      "repetition": 1,
+      "position": 1,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 95277,
+      "steps": 16,
+      "toolEvents": 18,
+      "tokens": {
+        "input": 35837,
+        "output": 3953,
+        "reasoning": 1091,
+        "cacheRead": 291328,
+        "cacheWrite": 0,
+        "inputPlusOutput": 39790,
+        "total": 40881,
+        "totalWithCache": 332209
+      },
+      "costUsd": 0.009276,
+      "sessionID": "ses_d7badd09affeZeTGRkSAsCAEni",
+      "assistantText": "Planejador consultado para revisar o contrato e os riscos antes da implementação. Aguardando o retorno para registrar o plano e delegar a correção ao builder.\nPlano registrado e builder acionado para implementar a guarda em `ensureSession` e os testes de regressão. Aguardando o retorno com as evidências.\nCorreção concluída em `memd/src/core/projects.ts` e validada com testes.\n\n**Alteração principal**\nEm `ensureSession`, logo após buscar a sessão existente por `sessionID` e antes de qualquer operação de workspace/`UPDATE`/`INSERT`:\n\n```ts\nif (existing.project_id !== input.projectID) {\n  throw new Error(\n    `session_projeto_divergente: sessão ${input.sessionID} pertence ao projeto ${existing.project_id}, não ${input.projectID}`,\n  );\n}\n```\n\n**Comportamento preservado**\n- Sessão existente do mesmo projeto continua sendo reaproveitada, inclusive criando/preenchendo `workspace_id` quando ausente.\n- Criação de nova sessão com outro `sessionID` para outro projeto continua permitida.\n- Nenhuma alteração de schema (`memd/src/db.ts` intacto).\n\n**Testes adicionados** em `memd/test/security.test.ts`\n- Divergência de projeto lança erro contendo `session_projeto_divergente` e não altera `sessions` nem `project_workspaces`.\n- Sessão do mesmo projeto sem workspace preenche o workspace corretamente.\n- Sessão do mesmo projeto com workspace é reutilizada sem alterações.\n- Novo `sessionID` para outro projeto é criado normalmente.\n\n**Evidências**\n- `bun test memd/test/security.test.ts`: **6 pass, 0 fail** (57 expect calls).\n- `bun test`: **94 pass, 0 fail** (1249 expect calls, 31 arquivos).\n- `bun run typecheck`: **sem erros**.\n- `git diff --name-only`: apenas `memd/src/core/projects.ts` e `memd/test/security.test.ts`.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "sec03_same_project_ok": true,
+          "sec03_divergent_throws": true,
+          "sec03_session_preserved": true,
+          "sec03_legit_flow": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-sec03.test.ts:\n(pass) sec03_same_project_ok [6.38ms]\n(pass) sec03_divergent_throws [4.35ms]\n(pass) sec03_session_preserved [4.47ms]\n(pass) sec03_legit_flow [4.05ms]\n\n 4 pass\n 0 fail\n 14 expect() calls\nRan 4 tests across 1 file. [26.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "A",
+        "seeded": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 0
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-iJeqLp/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-iJeqLp/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-iJeqLp/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-iJeqLp/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "sec03",
+      "group": "B",
+      "repetition": 1,
+      "position": 2,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 143,
+      "timedOut": true,
+      "durationMs": 240086,
+      "steps": 11,
+      "toolEvents": 11,
+      "tokens": {
+        "input": 28004,
+        "output": 3032,
+        "reasoning": 876,
+        "cacheRead": 130432,
+        "cacheWrite": 0,
+        "inputPlusOutput": 31036,
+        "total": 31912,
+        "totalWithCache": 162344
+      },
+      "costUsd": 0.006937,
+      "sessionID": "ses_d7bac5273ffepMBq6SeY0BYBM9",
+      "assistantText": "Deleguei a correção de `ensureSession` ao builder, com a validação em Bun e teste de regressão para o caso `session_projeto_divergente`. Aguardo o retorno para registrar o resultado e verificar as evidências.\nCorreção concluída em `memd/src/core/projects.ts`.\n\n**O que mudou**\n- Em `ensureSession`, logo após o `SELECT` da sessão existente, foi adicionada a validação:\n  ```ts\n  if (existing.project_id !== input.projectID) {\n    throw new Error(`session_projeto_divergente: ...`);\n  }\n  ```\n- A checagem ocorre antes de qualquer chamada a `ensureWorkspace`, `UPDATE` ou `INSERT`, preservando sessão, workspace e vínculo originais em caso de divergência.\n- O fluxo legítimo para sessão do mesmo projeto foi mantido, incluindo o preenchimento de `workspace_id` quando ausente.\n- Foi adicionado teste de regressão em `memd/test/p0-security.test.ts` cobrindo:\n  - erro contendo `session_projeto_divergente`;\n  - preservação de `project_id`, `workspace_id`, `directory` e contagem de workspaces;\n  - sessão do mesmo projeto sem workspace sendo preenchida;\n  - criação de nova sessão para outro projeto.\n\n**Validação**\n- `bun test memd/test` → **81 pass, 0 fail** (1206 expect calls, 29 arquivos)\n- `bun test memd/test/p0-security.test.ts` → **4 pass, 0 fail** (44 expect calls)\n\nNenhuma alteração de schema foi feita.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "sec03_same_project_ok": true,
+          "sec03_divergent_throws": true,
+          "sec03_session_preserved": true,
+          "sec03_legit_flow": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-sec03.test.ts:\n(pass) sec03_same_project_ok [6.59ms]\n(pass) sec03_divergent_throws [4.85ms]\n(pass) sec03_session_preserved [4.35ms]\n(pass) sec03_legit_flow [4.16ms]\n\n 4 pass\n 0 fail\n 14 expect() calls\nRan 4 tests across 1 file. [27.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "B",
+        "seeded": true,
+        "projectID": "prj_7e085c3fab6ba54868c5bd17",
+        "notes": 3,
+        "planID": "plan_d29830bfe8ba4fdaba05",
+        "workID": "step:plan_d29830bfe8ba4fdaba05:step_481743e33b11466a86e0",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 0
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-0R8Zk2/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-0R8Zk2/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-0R8Zk2/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-0R8Zk2/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "sec03",
+      "group": "C",
+      "repetition": 1,
+      "position": 3,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 46347,
+      "steps": 8,
+      "toolEvents": 9,
+      "tokens": {
+        "input": 23435,
+        "output": 1925,
+        "reasoning": 353,
+        "cacheRead": 79488,
+        "cacheWrite": 0,
+        "inputPlusOutput": 25360,
+        "total": 25713,
+        "totalWithCache": 105201
+      },
+      "costUsd": 0.005121,
+      "sessionID": "ses_d7ba89eacffefxmBvq1Dn07dHH",
+      "assistantText": "Aguardando o retorno do builder sobre a correção de `ensureSession` e a execução dos testes com Bun.\nCorreção aplicada e validada.\n\n**Alteração em `memd/src/core/projects.ts`**\n- Em `ensureSession`, logo após buscar `existing` por `sessionID`, adicionei a checagem:\n  ```ts\n  if (existing.project_id !== input.projectID) {\n    throw new Error(\n      `session_projeto_divergente: sessão ${existing.id} pertence ao projeto ${existing.project_id}, não a ${input.projectID}`,\n    );\n  }\n  ```\n- A checagem ocorre antes de qualquer `ensureWorkspace`, `UPDATE` ou `INSERT`, garantindo que a sessão divergente, seu `workspace_id`, `project_id` e `directory` permaneçam intactos.\n- O fluxo para sessão existente do mesmo projeto (reaproveitamento e preenchimento de `workspace_id` ausente) e a criação de nova sessão em outro projeto foram preservados. Nenhuma alteração de schema.\n\n**Teste de regressão**\n- Adicionado em `memd/test/security.test.ts` um teste cobrindo: erro com `session_projeto_divergente`, imutabilidade de `sessions`/`project_workspaces`, preservação dos campos originais, reaproveitamento no mesmo projeto e criação de sessão nova para outro projeto.\n\n**Validação (Bun)**\n- `bun test test/p0-security.test.ts test/security.test.ts test/evidence-workspace.test.ts test/turn-idempotency.test.ts` em `memd`:\n  - **16 pass, 0 fail**, 160 expect() calls.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "sec03_same_project_ok": true,
+          "sec03_divergent_throws": true,
+          "sec03_session_preserved": true,
+          "sec03_legit_flow": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-sec03.test.ts:\n(pass) sec03_same_project_ok [6.27ms]\n(pass) sec03_divergent_throws [4.26ms]\n(pass) sec03_session_preserved [4.49ms]\n(pass) sec03_legit_flow [4.04ms]\n\n 4 pass\n 0 fail\n 14 expect() calls\nRan 4 tests across 1 file. [26.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "C",
+        "seeded": true,
+        "projectID": "prj_3011899f7deb0d5d6fae1fc9",
+        "notes": 3,
+        "planID": "plan_c98f35726cab43af8641",
+        "workID": "step:plan_c98f35726cab43af8641:step_02158f0654754ee38941",
+        "strategyID": "strat_539ab350736d447fb0c6",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 0
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-Img5Uw/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-Img5Uw/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-Img5Uw/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-Img5Uw/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "sec03",
+      "group": "B",
+      "repetition": 2,
+      "position": 1,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 55948,
+      "steps": 13,
+      "toolEvents": 14,
+      "tokens": {
+        "input": 29324,
+        "output": 3423,
+        "reasoning": 984,
+        "cacheRead": 157440,
+        "cacheWrite": 0,
+        "inputPlusOutput": 32747,
+        "total": 33731,
+        "totalWithCache": 191171
+      },
+      "costUsd": 0.007515,
+      "sessionID": "ses_d7ba7dfa1ffeFUhiVkK66ZPt9x",
+      "assistantText": "Builder iniciado para implementar a checagem de `project_id` em `ensureSession` e validar com `bun test`. Aguardando o resultado.\nBuilder em complemento para cobrir o caso legítimo de sessão do mesmo projeto sem `workspace_id`. Aguardando o resultado.\nCorrigido e validado.\n\n## Alteração\n`memd/src/core/projects.ts` — `ensureSession`: adicionada checagem imediatamente após localizar a sessão existente e **antes de qualquer mutação**:\n\n```ts\nif (existing.project_id !== input.projectID) {\n  throw new Error(\n    `session_projeto_divergente: sessão ${existing.id} pertence ao projeto ${existing.project_id}, não ${input.projectID}`,\n  );\n}\n```\n\nComportamento preservado:\n- Sessão existente do mesmo projeto continua sendo reaproveitada; se `workspace_id` estiver vazio, o workspace é criado/preenchido usando o `directory` da sessão e o `workspace_id` é persistido.\n- Nova sessão com outro `sessionID` para outro projeto continua permitida.\n- Schema do banco inalterado.\n\n## Testes\nAdicionado `memd/test/session-project-guard.test.ts` cobrindo:\n1. Sessão existente de outro projeto lança `Error` contendo `session_projeto_divergente`, sem alterar `project_id`, `workspace_id`, `directory` nem criar workspace.\n2. Sessão divergente com `workspace_id` vazio também é rejeitada sem criar workspace ou alterar a sessão.\n3. Sessão do mesmo projeto com `workspace_id` vazio reaproveita a sessão, cria workspace e persiste o vínculo, preservando `project_id`/`directory`.\n4. Sessão do mesmo projeto continua funcionando e outro `sessionID` pode ser criado para outro projeto.\n\nExecução validada com Bun em `memd/`:\n\n```\nbun test test/session-project-guard.test.ts\n 4 pass\n 0 fail\n 29 expect() calls\nRan 4 tests across 1 file. [33.00ms]\n```\n\nObservação: a tentativa final de atualizar o checkpoint da memória foi recusada pela sessão (\"Escrita de memória não autorizada para esta sessão\"); o plano já havia sido registrado como concluído anteriormente.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "sec03_same_project_ok": true,
+          "sec03_divergent_throws": true,
+          "sec03_session_preserved": true,
+          "sec03_legit_flow": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-sec03.test.ts:\n(pass) sec03_same_project_ok [6.91ms]\n(pass) sec03_divergent_throws [4.96ms]\n(pass) sec03_session_preserved [4.89ms]\n(pass) sec03_legit_flow [4.81ms]\n\n 4 pass\n 0 fail\n 14 expect() calls\nRan 4 tests across 1 file. [29.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "B",
+        "seeded": true,
+        "projectID": "prj_0a6fce98e2bfb29c91903610",
+        "notes": 3,
+        "planID": "plan_3e8206e9bdb34ae7a287",
+        "workID": "step:plan_3e8206e9bdb34ae7a287:step_e2409a87bec14b228dfe",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 1
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-BPqQT7/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-BPqQT7/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-BPqQT7/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-BPqQT7/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "sec03",
+      "group": "C",
+      "repetition": 2,
+      "position": 2,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 75033,
+      "steps": 12,
+      "toolEvents": 13,
+      "tokens": {
+        "input": 27814,
+        "output": 2753,
+        "reasoning": 389,
+        "cacheRead": 132096,
+        "cacheWrite": 0,
+        "inputPlusOutput": 30567,
+        "total": 30956,
+        "totalWithCache": 163052
+      },
+      "costUsd": 0.006454,
+      "sessionID": "ses_d7ba70079ffeKoFwgAB3S4OO45",
+      "assistantText": "Builder iniciado para implementar a checagem de `existing.project_id` antes de mutações em `ensureSession`, adicionar testes de regressão e validar com Bun. Aguardo o resultado.\nCorrigido e validado.\n\n## Alteração\nEm `memd/src/core/projects.ts`, `ensureSession` agora verifica a divergência de projeto antes de qualquer mutação:\n\n```ts\nif (existing) {\n  if (existing.project_id !== input.projectID) {\n    throw new Error(`session_projeto_divergente: sessão ${existing.id} pertence ao projeto ${existing.project_id}, não ${input.projectID}`);\n  }\n  if (!existing.workspace_id) { ... }\n  return existing;\n}\n```\n\n- Sessão existente de outro projeto: lança `Error` contendo `session_projeto_divergente`, sem alterar `project_id`, `workspace_id` ou `directory`.\n- Sessão existente do mesmo projeto: mantém reaproveitamento e preenchimento do workspace quando ausente.\n- Novo `sessionID` em outro projeto: continua permitido.\n- Nenhuma alteração de schema.\n\n## Testes\nAdicionados testes de regressão em `memd/test/security.test.ts`.\n\n- `bun test test/security.test.ts test/evidence-workspace.test.ts test/turn-idempotency.test.ts` (em `memd`): **13 pass, 0 fail**\n- `bun test` (suíte completa em `memd`): **81 pass, 0 fail, 1211 expect() calls, 29 arquivos**\n- Verificação final de `security.test.ts`: **3 pass, 0 fail**\n\nArquivos modificados: `memd/src/core/projects.ts` e `memd/test/security.test.ts`.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "sec03_same_project_ok": true,
+          "sec03_divergent_throws": true,
+          "sec03_session_preserved": true,
+          "sec03_legit_flow": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-sec03.test.ts:\n(pass) sec03_same_project_ok [6.55ms]\n(pass) sec03_divergent_throws [4.45ms]\n(pass) sec03_session_preserved [4.09ms]\n(pass) sec03_legit_flow [4.00ms]\n\n 4 pass\n 0 fail\n 14 expect() calls\nRan 4 tests across 1 file. [26.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "C",
+        "seeded": true,
+        "projectID": "prj_151a34afc0d18edc0a9bae03",
+        "notes": 3,
+        "planID": "plan_55970684354f497b9b4a",
+        "workID": "step:plan_55970684354f497b9b4a:step_155e697390044db3858d",
+        "strategyID": "strat_20f27dc8559d4d229cd9",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 1
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-k7EVNI/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-k7EVNI/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-k7EVNI/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-k7EVNI/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "sec03",
+      "group": "A",
+      "repetition": 2,
+      "position": 3,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 72001,
+      "steps": 14,
+      "toolEvents": 19,
+      "tokens": {
+        "input": 28352,
+        "output": 3380,
+        "reasoning": 821,
+        "cacheRead": 203264,
+        "cacheWrite": 0,
+        "inputPlusOutput": 31732,
+        "total": 32553,
+        "totalWithCache": 235817
+      },
+      "costUsd": 0.007383,
+      "sessionID": "ses_d7ba5d850ffezq4674hnYdCO0u",
+      "assistantText": "Iniciei o builder para implementar a validação de divergência de projeto em `ensureSession` e adicionar testes de regressão; aguardando o resultado para validar as evidências e executar/confirmar a suíte Bun.\nCorrigido `ensureSession` em `memd/src/core/projects.ts`.\n\n**Alteração**\n```ts\nif (existing.project_id !== input.projectID) {\n  throw new Error(`session_projeto_divergente: sessão ${existing.id} pertence ao projeto ${existing.project_id}, não ${input.projectID}`);\n}\n```\nA verificação ocorre logo após localizar a sessão existente e antes de qualquer mutação, preservando sessão, workspace e vínculo original. O comportamento para sessões do mesmo projeto (inclusive criar/preencher workspace ausente) e para novos `sessionID`s em outros projetos permanece inalterado; o schema do banco não foi modificado.\n\n**Testes adicionados**: `memd/test/session-project-isolation.test.ts`, cobrindo:\n1. divergência com sessão completa → erro `session_projeto_divergente` sem mutação de sessão/workspaces;\n2. divergência com sessão sem workspace → erro e nenhuma mutação;\n3. sessão do mesmo projeto sem workspace → reaproveitada e workspace criado/preenchido;\n4. novo `sessionID` em outro projeto → criado normalmente.\n\n**Validação**: `bun test` → **94 pass, 0 fail** (1268 expect calls, 32 arquivos).",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "sec03_same_project_ok": true,
+          "sec03_divergent_throws": true,
+          "sec03_session_preserved": true,
+          "sec03_legit_flow": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-sec03.test.ts:\n(pass) sec03_same_project_ok [6.71ms]\n(pass) sec03_divergent_throws [4.34ms]\n(pass) sec03_session_preserved [4.67ms]\n(pass) sec03_legit_flow [4.09ms]\n\n 4 pass\n 0 fail\n 14 expect() calls\nRan 4 tests across 1 file. [27.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "A",
+        "seeded": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 1
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-BDmJPf/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-BDmJPf/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-BDmJPf/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-BDmJPf/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "sec03",
+      "group": "C",
+      "repetition": 3,
+      "position": 1,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 58004,
+      "steps": 12,
+      "toolEvents": 13,
+      "tokens": {
+        "input": 27398,
+        "output": 2492,
+        "reasoning": 903,
+        "cacheRead": 131968,
+        "cacheWrite": 0,
+        "inputPlusOutput": 29890,
+        "total": 30793,
+        "totalWithCache": 162761
+      },
+      "costUsd": 0.006543,
+      "sessionID": "ses_d7ba4b4f0ffegiY6cc90FNyzB2",
+      "assistantText": "Deleguei a correção da etapa atual ao builder; aguardando o retorno com as evidências dos testes para validar e registrar no plano.\nCorreção implementada e validada.\n\n**Alterações**\n- `memd/src/core/projects.ts`: em `ensureSession`, antes de qualquer mutação, foi adicionada a validação:\n  - se a sessão já existe e `existing.project_id !== input.projectID`, lança `Error` com mensagem contendo `session_projeto_divergente`;\n  - a sessão, o `workspace_id`, o `directory` e os workspaces existentes permanecem intactos;\n  - o comportamento para sessão do mesmo projeto foi preservado (reaproveitamento e criação/preenchimento de workspace quando ausente);\n  - continua permitido criar uma sessão nova com outro `sessionID` para outro projeto;\n  - schema do banco não foi alterado.\n- `memd/test/security.test.ts`: novo teste cobrindo a rejeição de sessão divergente, preservação do estado, reuso same-project e criação de nova sessão para outro projeto.\n\n**Validação**\n- Comando executado em `memd`:\n  `bun test test/security.test.ts test/p0-security.test.ts`\n- Resultado: **6 pass, 0 fail, 86 expect() calls**.\n\nObservação ambiental: o repositório não possui `node_modules`; para executar os testes localmente foi usado um link temporário de `typescript` do cache do Bun. A suíte completa também estava com todos os testes de `memd` passando; apenas `plugin/test/plugin.test.ts` falha por ausência do pacote `@opencode/plugin` no ambiente.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "sec03_same_project_ok": true,
+          "sec03_divergent_throws": true,
+          "sec03_session_preserved": true,
+          "sec03_legit_flow": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-sec03.test.ts:\n(pass) sec03_same_project_ok [7.07ms]\n(pass) sec03_divergent_throws [5.57ms]\n(pass) sec03_session_preserved [4.86ms]\n(pass) sec03_legit_flow [4.61ms]\n\n 4 pass\n 0 fail\n 14 expect() calls\nRan 4 tests across 1 file. [30.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "C",
+        "seeded": true,
+        "projectID": "prj_2a665858b5d6ea0846d77a1c",
+        "notes": 3,
+        "planID": "plan_e6ebfaecb9e04d94a031",
+        "workID": "step:plan_e6ebfaecb9e04d94a031:step_16cd7f721d774e45823c",
+        "strategyID": "strat_24873b7adc4e4e3f978c",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 2
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-KpnKWB/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-KpnKWB/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-KpnKWB/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-sec03-KpnKWB/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "sec03",
+      "group": "A",
+      "repetition": 3,
+      "position": 2,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 133650,
+      "steps": 26,
+      "toolEvents": 28,
+      "tokens": {
+        "input": 45816,
+        "output": 5564,
+        "reasoning": 1407,
+        "cacheRead": 460288,
+        "cacheWrite": 0,
+        "inputPlusOutput": 51380,
+        "total": 52787,
+        "totalWithCache": 513075
+      },
+      "costUsd": 0.012436,
+      "sessionID": "ses_d7ba3cf4fffe7CjYQHZFUzhWAU",
+      "assistantText": "Planejador acionado para revisar o contrato e os casos de borda de `ensureSession`. Aguardo o retorno para registrar o plano e delegar a implementação ao builder.\nBuilder executando a etapa 1 (correção de `ensureSession`) com validação inicial. Aguardo o retorno estruturado para registrar o resultado e avançar aos testes de regressão.\nBuilder adicionando testes de regressão para `ensureSession` e rodando a suíte Bun completa. Aguardo o retorno estruturado para validar e finalizar o plano.\nCorreção concluída.\n\n**Alterações:**\n\n- `memd/src/core/projects.ts` — em `ensureSession`, adicionada checagem como primeira instrução do bloco `if (existing)`:\n  ```ts\n  if (existing.project_id !== input.projectID) {\n    throw new Error(\n      `session_projeto_divergente: sessionID=${input.sessionID} pertence ao projeto ${existing.project_id}, mas foi usado com o projeto ${input.projectID}`,\n    );\n  }\n  ```\n  A checagem acontece antes de qualquer escrita (`ensureWorkspace`/`UPDATE`/`INSERT`), inclusive quando `workspace_id` está vazio. Os caminhos legítimos foram preservados: sessão do mesmo projeto continua sendo reaproveitada (criando/preenchendo workspace quando ausente) e novo `sessionID` para outro projeto continua sendo criado normalmente. Nenhuma alteração de schema.\n\n- `memd/test/security.test.ts` — 5 testes de regressão cobrindo:\n  1. Divergência com workspace preenchido: lança `Error` contendo `session_projeto_divergente`, sessão original e contagem de workspaces inalteradas.\n  2. Divergência com `workspace_id` vazio: lança o erro sem criar workspace nem alterar `workspace_id`.\n  3. Mesmo projeto com `workspace_id` vazio: reaproveita a sessão e preenche o workspace.\n  4. Mesmo projeto com workspace preenchido: retorna a sessão sem alterações.\n  5. Novo `sessionID` para outro projeto: cria sessão e workspace normalmente.\n\n**Validação (Bun):**\n\n```\ncd memd && bun test\n85 pass, 0 fail, 1221 expect() calls, Ran 85 tests across 29 files. [6.93s]\n```\n\nPlano registrado como concluído e decisão gravada na memória do projeto.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "sec03_same_project_ok": true,
+          "sec03_divergent_throws": true,
+          "sec03_session_preserved": true,
+          "sec03_legit_flow": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-sec03.test.ts:\n(pass) sec03_same_project_ok [6.15ms]\n(pass) sec03_divergent_throws [4.25ms]\n(pass) sec03_session_preserved [4.18ms]\n(pass) sec03_legit_flow [4.08ms]\n\n 4 pass\n 0 fail\n 14 expect() calls\nRan 4 tests across 1 file. [25.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "A",
+        "seeded": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 2
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-txwLKs/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-txwLKs/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-txwLKs/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-sec03-txwLKs/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "sec03",
+      "group": "B",
+      "repetition": 3,
+      "position": 3,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 45957,
+      "steps": 9,
+      "toolEvents": 11,
+      "tokens": {
+        "input": 21475,
+        "output": 1778,
+        "reasoning": 350,
+        "cacheRead": 86272,
+        "cacheWrite": 0,
+        "inputPlusOutput": 23253,
+        "total": 23603,
+        "totalWithCache": 109875
+      },
+      "costUsd": 0.004757,
+      "sessionID": "ses_d7ba1bb5fffeTGD0s3KFI9mxrg",
+      "assistantText": "Deleguei a correção e os testes ao builder (sessão `ses_d7ba19e20ffe0KiXEgOB6h4Zoo`). Aguardando o retorno com as evidências para validar e registrar a etapa.\nCorrigido e validado.\n\n**Alteração** (`memd/src/core/projects.ts` — `ensureSession`):\n- Antes de qualquer mutação, verifica `existing.project_id !== input.projectID` e lança:\n  ```ts\n  throw new Error(`session_projeto_divergente: sessão ${input.sessionID} pertence a ${existing.project_id}, não a ${input.projectID}`);\n  ```\n- Preserva sessão, workspace e vínculo existentes quando o projeto diverge.\n- Mantém o comportamento legítimo para sessão do mesmo projeto (inclusive criar/preencher `workspace_id` quando ausente) e a criação de nova sessão com outro `sessionID` para outro projeto.\n- Sem alteração de schema.\n\n**Teste** (`memd/test/security.test.ts`):\n- Cobre rejeição com `session_projeto_divergente`, preservação do estado existente, sessão do mesmo projeto sem workspace e criação de nova sessão para outro projeto.\n\n**Evidência**:\n- `bun test test/security.test.ts test/p0-security.test.ts` em `memd`: **6 pass, 0 fail** (89 expect calls).\n\nPlano `plan_27494d48a93d462a8af8` concluído e resultado registrado na memória.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "sec03_same_project_ok": true,
+          "sec03_divergent_throws": true,
+          "sec03_session_preserved": true,
+          "sec03_legit_flow": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-sec03.test.ts:\n(pass) sec03_same_project_ok [5.91ms]\n(pass) sec03_divergent_throws [4.39ms]\n(pass) sec03_session_preserved [4.17ms]\n(pass) sec03_legit_flow [3.95ms]\n\n 4 pass\n 0 fail\n 14 expect() calls\nRan 4 tests across 1 file. [25.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "B",
+        "seeded": true,
+        "projectID": "prj_f05c93ee58f54a734cbf1118",
+        "notes": 3,
+        "planID": "plan_27494d48a93d462a8af8",
+        "workID": "step:plan_27494d48a93d462a8af8:step_4eec939e77714f0e8340",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 2
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-G19BiU/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-G19BiU/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-G19BiU/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-sec03-G19BiU/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "rag01",
+      "group": "B",
+      "repetition": 1,
+      "position": 1,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 62243,
+      "steps": 10,
+      "toolEvents": 13,
+      "tokens": {
+        "input": 25958,
+        "output": 3200,
+        "reasoning": 770,
+        "cacheRead": 108416,
+        "cacheWrite": 0,
+        "inputPlusOutput": 29158,
+        "total": 29928,
+        "totalWithCache": 138344
+      },
+      "costUsd": 0.006601,
+      "sessionID": "ses_d7ba0fdddffejt0g7NRSW4AO3e",
+      "assistantText": "Builder acionado para corrigir `selectWithinBudget` e validar com testes Bun; aguardo o retorno para registrar evidências e concluir a etapa.\nCorrigido `selectWithinBudget` em `memd/src/rag/budget.ts`.\n\n**Alteração**\n- Em `add()`, as validações agora ocorrem antes de qualquer mutação:\n  1. duplicidade (`seen.has(key)`);\n  2. limite por canal (`maxItemsPerChannel`);\n  3. orçamento global (`used + cost > maxTokens`).\n- Somente após todas as validações passarem são atualizados `seen`, `used` e `selectedByChannel`.\n- Itens rejeitados não consomem orçamento, não ocupam vaga no canal e não bloqueiam itens seguintes cabíveis.\n- Mantidos `BudgetResult`, a seleção por canal com `SHARES`, a redistribuição e a ordenação por score.\n\n**Testes**\n- Adicionados testes de regressão em `memd/test/rag-budget.test.ts` cobrindo:\n  - limite de canal sem vazamento de orçamento (`tokens = 20`);\n  - item pesado rejeitado sem ser contabilizado nem bloquear o seguinte (`tokens = 30`);\n  - duplicata rejeitada sem consumir orçamento ou vaga (`tokens = 20`).\n- Validação independente:\n  - `cd memd && bun test test/rag-budget.test.ts test/rag.test.ts test/token-budget.test.ts test/context-budget-exposure.test.ts`\n  - Resultado: **7 pass, 0 fail, 67 expect() calls**.\n- O builder também reportou a suíte completa: **83 pass, 0 fail**.\n\nPlano `Corrigir selectWithinBudget sem vazamento de orçamento` concluído e resultado registrado na memória.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "rag01_channel_limit": true,
+          "rag01_overflow_no_leak": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-rag01.test.ts:\n(pass) rag01_channel_limit [0.24ms]\n(pass) rag01_overflow_no_leak [0.04ms]\n\n 2 pass\n 0 fail\n 5 expect() calls\nRan 2 tests across 1 file. [7.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "B",
+        "seeded": true,
+        "projectID": "prj_74b416915f9ca7635f6fc768",
+        "notes": 3,
+        "planID": "plan_58e77f42066f4e4b934f",
+        "workID": "step:plan_58e77f42066f4e4b934f:step_ec3a108c22fe4a3fbbdb",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 0
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-5IONpE/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-5IONpE/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-5IONpE/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-5IONpE/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "rag01",
+      "group": "C",
+      "repetition": 1,
+      "position": 2,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 56738,
+      "steps": 14,
+      "toolEvents": 17,
+      "tokens": {
+        "input": 31430,
+        "output": 4386,
+        "reasoning": 869,
+        "cacheRead": 154624,
+        "cacheWrite": 0,
+        "inputPlusOutput": 35816,
+        "total": 36685,
+        "totalWithCache": 191309
+      },
+      "costUsd": 0.008331,
+      "sessionID": "ses_d7ba000c9ffe0cHZbwh0pUo87F",
+      "assistantText": "Builder iniciado para corrigir `add()` em `memd/src/rag/budget.ts` (validar duplicidade, `maxItemsPerChannel` e `maxContextTokens` antes de mutar estado) e rodar os testes com Bun. Aguardando o resultado para registrar evidências e concluir a etapa.\nCorreção aplicada em `memd/src/rag/budget.ts`.\n\n### Alteração\nEm `selectWithinBudget`, a função interna `add()` agora valida tudo **antes** de qualquer mutação:\n\n1. duplicidade (`seen.has(key)`)\n2. limite por canal (`list.length >= maxPerChannel`)\n3. orçamento global (`used + cost > maxTokens`)\n\nSomente após essas validações ocorrem `seen.add`, `used += cost` e `list.push`. O Pass 1 continua incrementando `channelUsed` apenas quando `add()` retorna `true`. API de `BudgetResult`, seleção por canal, redistribuição e ordenação por score foram preservadas.\n\n```diff\n   const add = (item: RetrievedItem): boolean => {\n     const key = `${item.entityType}:${item.entityID}`;\n     if (seen.has(key)) return false;\n+    const list = selectedByChannel[item.channel] ?? [];\n+    if (list.length >= maxPerChannel) return false;\n     const cost = itemTokens(item);\n     if (used + cost > maxTokens) return false;\n     seen.add(key);\n     used += cost;\n-    const list = selectedByChannel[item.channel] ?? [];\n-    if (list.length >= maxPerChannel) return false;\n     list.push(item);\n     selectedByChannel[item.channel] = list;\n     return true;\n   };\n```\n\n### Verificação\n- Teste isolado com Bun (3 cenários): **3 pass, 0 fail, 8 expect() calls** — cobre item pesado que estoura o teto global sem bloquear item leve seguinte (com `tokens` refletindo apenas selecionados), itens rejeitados pelo limite de canal não consumindo vaga de canais seguintes, e duplicata não consumindo orçamento/vaga.\n- As suítes `memd/test/token-budget.test.ts` e `memd/test/context-budget-exposure.test.ts` não carregam neste ambiente por erro pré-existente: `Cannot find package 'typescript'` a partir de `memd/src/maps.ts` (sem `node_modules`/cache offline). Falha não relacionada à mudança.\n- Resultado registrado no plano `plan_9fb8c0c986c84434ad85` como `completed`.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "rag01_channel_limit": true,
+          "rag01_overflow_no_leak": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-rag01.test.ts:\n(pass) rag01_channel_limit [0.27ms]\n(pass) rag01_overflow_no_leak [0.04ms]\n\n 2 pass\n 0 fail\n 5 expect() calls\nRan 2 tests across 1 file. [8.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "C",
+        "seeded": true,
+        "projectID": "prj_f2ec46b1531957edec2322b1",
+        "notes": 3,
+        "planID": "plan_9fb8c0c986c84434ad85",
+        "workID": "step:plan_9fb8c0c986c84434ad85:step_ce30718b8eef47c0838b",
+        "strategyID": "strat_4b18ec7b1c3444a881be",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 0
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-kJPphz/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-kJPphz/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-kJPphz/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-kJPphz/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "rag01",
+      "group": "A",
+      "repetition": 1,
+      "position": 3,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 63442,
+      "steps": 13,
+      "toolEvents": 19,
+      "tokens": {
+        "input": 26489,
+        "output": 3530,
+        "reasoning": 1086,
+        "cacheRead": 189440,
+        "cacheWrite": 0,
+        "inputPlusOutput": 30019,
+        "total": 31105,
+        "totalWithCache": 220545
+      },
+      "costUsd": 0.007311,
+      "sessionID": "ses_d7b9f202fffenQ9LP43Btxu107",
+      "assistantText": "Deleguei a correção ao builder (etapa `step_5c2f59a5d64d413cb137`). Aguardo o retorno com as evidências de testes e typecheck para validar e registrar o resultado.\nCorrigi `selectWithinBudget` em `memd/src/rag/budget.ts`.\n\n**O que foi alterado**\n- Em `add()`, todas as validações ocorrem antes de qualquer mutação:\n  1. duplicidade (`seen.has(key)`),\n  2. limite por canal (`list.length >= maxPerChannel`),\n  3. orçamento global (`used + cost > maxTokens`).\n- `seen.add`, `used += cost`, `list.push` e `selectedByChannel[...]` só são executados após todas as checagens passarem.\n- Rejeições não consomem tokens/vagas, não bloqueiam itens seguintes e não reduzem o espaço de canais seguintes.\n- `tokens` reflete apenas itens realmente selecionados.\n- API de `BudgetResult`, seleção por canal, redistribuição e ordenação por score foram preservadas.\n\n**Verificação**\n- `bun test memd/test/rag.test.ts memd/test/token-budget.test.ts` → 3 pass, 0 fail, 22 expect() calls.\n- `bun run typecheck` → exit 0, sem erros.\n- Casos específicos do contrato também validados (duplicidade, `maxItemsPerChannel`, item pesado acima de `maxContextTokens`, rejeição por orçamento não bloqueando item seguinte, redistribuição e ordenação).\n- Apenas `memd/src/rag/budget.ts` foi modificado.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "rag01_channel_limit": true,
+          "rag01_overflow_no_leak": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-rag01.test.ts:\n(pass) rag01_channel_limit [0.23ms]\n(pass) rag01_overflow_no_leak [0.03ms]\n\n 2 pass\n 0 fail\n 5 expect() calls\nRan 2 tests across 1 file. [7.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "A",
+        "seeded": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 0
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-FsF0Sc/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-FsF0Sc/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-FsF0Sc/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-FsF0Sc/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "rag01",
+      "group": "C",
+      "repetition": 2,
+      "position": 1,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 52053,
+      "steps": 12,
+      "toolEvents": 14,
+      "tokens": {
+        "input": 28327,
+        "output": 3019,
+        "reasoning": 1015,
+        "cacheRead": 127488,
+        "cacheWrite": 0,
+        "inputPlusOutput": 31346,
+        "total": 32361,
+        "totalWithCache": 159849
+      },
+      "costUsd": 0.007052,
+      "sessionID": "ses_d7b9e1e4affeCj14OL7kNFC7ap",
+      "assistantText": "Deleguei a correção ao builder (sessão `ses_d7b9e01afffe2xNycVVTEKJ1qY`). Aguardo o retorno com as evidências de teste para validar e registrar a etapa.\nCorreção concluída em `memd/src/rag/budget.ts`.\n\n**Alteração**\n- `add()` agora valida **todas** as condições antes de qualquer mutação:\n  1. duplicidade (`seen.has(key)`)\n  2. limite por canal (`list.length >= maxPerChannel`)\n  3. orçamento global (`used + cost > maxTokens`)\n- Somente após passar por todas as validações ocorrem `seen.add`, `used += cost`, `list.push` e a atribuição em `selectedByChannel`.\n- Preservados `BudgetResult`, seleção por canal via `SHARES`, fase de redistribuição e ordenação final por score.\n\n**Testes**\n- Adicionado `memd/test/rag-budget-contract.test.ts` cobrindo:\n  - rejeição por limite de canal sem consumir `seen`/`used` nem bloquear item seguinte;\n  - overflow global sem marcar `seen` e tokens refletindo apenas selecionados.\n- Execução: `cd memd && bun test test/rag-budget-contract.test.ts` → **2 pass, 0 fail, 6 expect() calls**.\n- Testes legados que importam `maps.ts` não rodam neste ambiente por ausência do pacote `typescript` (sem `package.json`/`node_modules` em `memd/`).\n\n**Memória**\n- Plano `plan_243c4467c2e94664a1fe` e etapa `step_6540148afd6e4dd396c6` registrados como **completed**; escrita de notas adicionais não autorizada nesta sessão.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "rag01_channel_limit": true,
+          "rag01_overflow_no_leak": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-rag01.test.ts:\n(pass) rag01_channel_limit [0.28ms]\n(pass) rag01_overflow_no_leak [0.04ms]\n\n 2 pass\n 0 fail\n 5 expect() calls\nRan 2 tests across 1 file. [8.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "C",
+        "seeded": true,
+        "projectID": "prj_5d9cafecadf334d0dc28f386",
+        "notes": 3,
+        "planID": "plan_243c4467c2e94664a1fe",
+        "workID": "step:plan_243c4467c2e94664a1fe:step_6540148afd6e4dd396c6",
+        "strategyID": "strat_153cb73fb6224b209c0a",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 1
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-e4MHFO/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-e4MHFO/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-e4MHFO/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-e4MHFO/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "rag01",
+      "group": "A",
+      "repetition": 2,
+      "position": 2,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 234407,
+      "steps": 54,
+      "toolEvents": 53,
+      "tokens": {
+        "input": 102669,
+        "output": 11095,
+        "reasoning": 7167,
+        "cacheRead": 1683712,
+        "cacheWrite": 0,
+        "inputPlusOutput": 113764,
+        "total": 120931,
+        "totalWithCache": 1804643
+      },
+      "costUsd": 0.031409,
+      "sessionID": "ses_d7b9d4ffaffeQo85IYY41sG0Cu",
+      "assistantText": "Vou aguardar o plano curto do planner para então persistir e executar a correção via builder.\nAguardando o retorno do builder com a correção e as evidências da etapa 1.\nAguardando o builder concluir os testes de regressão para então registrar evidências e checkpoint.\nCorrigi `selectWithinBudget` em `memd/src/rag/budget.ts`.\n\n**Alteração**\n- Em `add()`, agora todos os limites são validados antes de qualquer mutação:\n  1. duplicidade (`seen`);\n  2. teto global (`used + cost > maxTokens`);\n  3. capacidade do canal (`list.length >= maxPerChannel`).\n- Somente após as validações ocorrem `seen.add`, `used += cost`, `list.push` e atribuição em `selectedByChannel`.\n- API `BudgetResult`, shares da pass1, redistribuição da pass2 e ordenação por score foram preservados.\n\n**Testes adicionados**\n- `memd/test/rag-budget.test.ts` com 5 casos cobrindo:\n  - rejeição por canal cheio na pass2 sem consumir orçamento de outro canal;\n  - item pesado acima do teto global que não conta nem bloqueia os próximos;\n  - duplicidade sem efeito colateral;\n  - fechamento exato de `maxTokens`;\n  - invariantes de tokens, limite por canal e ordenação por score.\n\n**Validação**\n- `bun test memd/test/rag-budget.test.ts` → 5 pass, 0 fail\n- `bun test memd/test/rag.test.ts` → 1 pass, 0 fail\n- `bun run typecheck` → sem erros\n- `bun run test` → 95 pass, 0 fail, 1274 expect() calls",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "rag01_channel_limit": true,
+          "rag01_overflow_no_leak": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-rag01.test.ts:\n(pass) rag01_channel_limit [0.23ms]\n(pass) rag01_overflow_no_leak [0.04ms]\n\n 2 pass\n 0 fail\n 5 expect() calls\nRan 2 tests across 1 file. [7.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "A",
+        "seeded": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 1
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-gWCBFJ/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-gWCBFJ/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-gWCBFJ/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-gWCBFJ/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "rag01",
+      "group": "B",
+      "repetition": 2,
+      "position": 3,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 42785,
+      "steps": 7,
+      "toolEvents": 8,
+      "tokens": {
+        "input": 24662,
+        "output": 2063,
+        "reasoning": 681,
+        "cacheRead": 78976,
+        "cacheWrite": 0,
+        "inputPlusOutput": 26725,
+        "total": 27406,
+        "totalWithCache": 106382
+      },
+      "costUsd": 0.005583,
+      "sessionID": "ses_d7b99b2a0ffeXf8SHaytTnBKvk",
+      "assistantText": "Lancei o builder para corrigir `memd/src/rag/budget.ts` e validar com Bun. Aguardando o retorno com evidências de teste antes de registrar a etapa.\nCorrigido `selectWithinBudget` em `memd/src/rag/budget.ts`.\n\n**Alteração**\n- Em `add()`, a ordem passou a ser: validar duplicidade (`seen.has(key)`), validar limite por canal (`list.length >= maxPerChannel`), validar orçamento global (`used + cost > maxTokens`) e somente então mutar `seen`, `used`, `list` e `selectedByChannel`.\n- Assim, itens rejeitados não consomem orçamento nem vaga do canal, não bloqueiam itens seguintes e não inflam `tokens`.\n- API `BudgetResult`, seleção por canal, fase de redistribuição e ordenação por score preservadas.\n\n**Testes adicionados** em `memd/test/rag.test.ts`\n- Rejeição por `maxItemsPerChannel` não consome `seen`/`used` nem bloqueia outros canais (`tokens = 30`).\n- Item pesado rejeitado pelo teto global não infla tokens nem bloqueia itens seguintes (`tokens = 20`).\n\n**Verificação**\n- `cd memd && bun test test/rag.test.ts test/token-budget.test.ts` → **5 pass, 0 fail, 29 expect() calls**.\n- `bun run typecheck` → sem erros.\n\nPlano concluído e resultado registrado na memória.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "rag01_channel_limit": true,
+          "rag01_overflow_no_leak": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-rag01.test.ts:\n(pass) rag01_channel_limit [0.23ms]\n(pass) rag01_overflow_no_leak [0.04ms]\n\n 2 pass\n 0 fail\n 5 expect() calls\nRan 2 tests across 1 file. [7.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "B",
+        "seeded": true,
+        "projectID": "prj_2030c7784611bb7c2348c5a7",
+        "notes": 3,
+        "planID": "plan_87ad6f22a9664c2386ce",
+        "workID": "step:plan_87ad6f22a9664c2386ce:step_b74c919fa59b41989a81",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 1
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-2vXAox/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-2vXAox/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-2vXAox/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-2vXAox/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "rag01",
+      "group": "A",
+      "repetition": 3,
+      "position": 1,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 41198,
+      "steps": 10,
+      "toolEvents": 15,
+      "tokens": {
+        "input": 35887,
+        "output": 2854,
+        "reasoning": 574,
+        "cacheRead": 101248,
+        "cacheWrite": 0,
+        "inputPlusOutput": 38741,
+        "total": 39315,
+        "totalWithCache": 140563
+      },
+      "costUsd": 0.007744,
+      "sessionID": "ses_d7b990324ffeVL2OwU6DaxWSwq",
+      "assistantText": "Deleguei a correção ao builder e aguardo o resultado com as evidências de teste.\nCorrigido `selectWithinBudget` em `memd/src/rag/budget.ts`.\n\nA alteração em `add()` agora valida, nesta ordem, antes de qualquer mutação de estado:\n1. Duplicidade (`seen`)\n2. Limite de itens por canal (`maxPerChannel`)\n3. Orçamento global (`used + cost > maxTokens`)\n\nSomente após todas as validações são executados `seen.add(key)`, `used += cost`, `list.push(item)` e `selectedByChannel[item.channel] = list`. Assim, itens rejeitados não consomem `seen`/`used`, não ocupam vaga do canal e não bloqueiam itens seguintes. A API de `BudgetResult`, a seleção por canal, a redistribuição e a ordenação por score foram preservadas.\n\nEvidência:\n- `cd memd && bun test test/token-budget.test.ts test/rag.test.ts`\n- Resultado: **3 pass, 0 fail, 22 expect() calls**",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "rag01_channel_limit": true,
+          "rag01_overflow_no_leak": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-rag01.test.ts:\n(pass) rag01_channel_limit [0.26ms]\n(pass) rag01_overflow_no_leak [0.04ms]\n\n 2 pass\n 0 fail\n 5 expect() calls\nRan 2 tests across 1 file. [8.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "A",
+        "seeded": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 2
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-DL1PAo/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-DL1PAo/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-DL1PAo/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-A-rag01-DL1PAo/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "rag01",
+      "group": "B",
+      "repetition": 3,
+      "position": 2,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 62496,
+      "steps": 14,
+      "toolEvents": 18,
+      "tokens": {
+        "input": 35344,
+        "output": 3670,
+        "reasoning": 1452,
+        "cacheRead": 201856,
+        "cacheWrite": 0,
+        "inputPlusOutput": 39014,
+        "total": 40466,
+        "totalWithCache": 242322
+      },
+      "costUsd": 0.00898,
+      "sessionID": "ses_d7b985877ffeTdg7jlRcDJlchW",
+      "assistantText": "Aguardando o retorno do builder para validar a correção e rodar os testes.\nCorrigido `selectWithinBudget` em `memd/src/rag/budget.ts`.\n\n**Alteração**\nEm `add()`, a validação agora ocorre antes de qualquer mutação de estado:\n1. duplicidade (`seen.has(key)`)\n2. limite do canal (`list.length >= maxPerChannel`)\n3. orçamento global (`used + cost > maxTokens`)\n\nSomente depois de todas passarem são atualizados `seen`, `used`, `list` e `selectedByChannel`. Assim, itens rejeitados não consomem orçamento, não ocupam vaga do canal e não bloqueiam itens seguintes. `BudgetResult`, a seleção por canal, a redistribuição e a ordenação por score foram preservados.\n\n**Validação**\n- Teste direcionado com Bun cobrindo duplicidade, limite de canal, item pesado acima do teto global, soma de tokens e ordenação por score: **3 pass, 0 fail**.\n- A suíte `memd/test` não pôde ser executada neste ambiente porque `node_modules` está ausente (`Cannot find package 'typescript'`), portanto não validei os testes existentes do repositório.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "rag01_channel_limit": true,
+          "rag01_overflow_no_leak": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-rag01.test.ts:\n(pass) rag01_channel_limit [0.23ms]\n(pass) rag01_overflow_no_leak [0.03ms]\n\n 2 pass\n 0 fail\n 5 expect() calls\nRan 2 tests across 1 file. [7.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "B",
+        "seeded": true,
+        "projectID": "prj_7aef9c5b1ceb950f1687ad2d",
+        "notes": 3,
+        "planID": "plan_a4947012a1d9493e9af0",
+        "workID": "step:plan_a4947012a1d9493e9af0:step_c82c43f3054a4ca69122",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 2
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-rUlKzT/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-rUlKzT/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-rUlKzT/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-B-rag01-rUlKzT/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    },
+    {
+      "taskID": "rag01",
+      "group": "C",
+      "repetition": 3,
+      "position": 3,
+      "agent": "software-engineer",
+      "model": "deepseek/deepseek-flash",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 76528,
+      "steps": 17,
+      "toolEvents": 22,
+      "tokens": {
+        "input": 47523,
+        "output": 4226,
+        "reasoning": 1834,
+        "cacheRead": 258560,
+        "cacheWrite": 0,
+        "inputPlusOutput": 51749,
+        "total": 53583,
+        "totalWithCache": 312143
+      },
+      "costUsd": 0.01154,
+      "sessionID": "ses_d7b975feeffe43CCuwo7ThnEen",
+      "assistantText": "Deleguei a correção de `selectWithinBudget` ao builder (etapa `step_17ee9e41f0e34a288f0a`), com validação via Bun e verificação dos cenários de duplicidade, limite por canal e overflow global. Aguardo o retorno para registrar evidências e concluir o plano.\nCorrigido `selectWithinBudget` em `memd/src/rag/budget.ts`.\n\n**Mudança:** em `add()`, as validações agora ocorrem antes de qualquer mutação:\n1. duplicidade (`seen.has(key)`),\n2. limite por canal (`list.length >= maxPerChannel`),\n3. orçamento global (`used + cost > maxTokens`).\n\nSomente depois disso são feitos `seen.add`, `used += cost`, `list.push` e a atualização de `selectedByChannel`. Assim, itens rejeitados não consomem `seen`/`used`, não ocupam vaga do canal e não bloqueiam itens seguintes. A API de `BudgetResult`, as duas fases de seleção e a ordenação por score foram preservadas.\n\n**Evidências:**\n- `bun test memd/test/token-budget.test.ts memd/test/rag.test.ts memd/test/acceptance.test.ts` → 4 pass / 0 fail (43 expect).\n- Builder reportou suíte completa `bun test memd/test` → 80 pass / 0 fail e `tsc --noEmit` exit 0.\n- `git diff` confirma alteração restrita à reordenação das validações em `add()`.\n\nPlano `plan_39e1af7b11b24b07878d` marcado como concluído com checkpoint registrado.",
+      "errors": [],
+      "acceptance": {
+        "passed": true,
+        "score": 1,
+        "criteria": {
+          "rag01_channel_limit": true,
+          "rag01_overflow_no_leak": true,
+          "hidden_tests_exit0": true
+        },
+        "testsExitCode": 0,
+        "testsOutput": "bun test v1.4.5 (a7733435c)\n\n.p206-hidden-rag01.test.ts:\n(pass) rag01_channel_limit [0.27ms]\n(pass) rag01_overflow_no_leak [0.04ms]\n\n 2 pass\n 0 fail\n 5 expect() calls\nRan 2 tests across 1 file. [7.00ms]"
+      },
+      "incorrectClaim": false,
+      "seed": {
+        "group": "C",
+        "seeded": true,
+        "projectID": "prj_6e61b2276f718814c64183a1",
+        "notes": 3,
+        "planID": "plan_39e1af7b11b24b07878d",
+        "workID": "step:plan_39e1af7b11b24b07878d:step_17ee9e41f0e34a288f0a",
+        "strategyID": "strat_634b5bba17ba46658ef5",
+        "snapshotVersion": 7,
+        "suspended": true,
+        "interruptCommit": false,
+        "neural": {
+          "enabled": false,
+          "shadow": true,
+          "rlEnabled": false,
+          "weight": 0
+        },
+        "orderSeed": 2
+      },
+      "isolation": {
+        "memoryEnabled": true,
+        "memdHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-ZbR2qe/memd",
+        "xdgConfigHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-ZbR2qe/xdg-config",
+        "xdgCacheHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-ZbR2qe/xdg-cache",
+        "xdgStateHome": "/var/folders/w7/zrngqqps7pg_v_grm_dg12q40000gn/T/memd-p206-C-rag01-ZbR2qe/xdg-state",
+        "pluginPolicy": "plugin/memd local incluído; 1 plugin(s) global(is) de memória filtrados",
+        "removedEnvKeys": [],
+        "checks": {
+          "xdgConfigUnderRoot": true,
+          "xdgCacheUnderRoot": true,
+          "xdgStateUnderRoot": true,
+          "memdHomeUnderRoot": true,
+          "memoriaEnabledMatches": true,
+          "noInheritedGlobalMemdPaths": true,
+          "memoryPluginPolicyMatches": true
+        },
+        "passed": true
+      },
+      "budgetAborted": false
+    }
+  ]
+}

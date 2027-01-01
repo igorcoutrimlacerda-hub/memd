@@ -1,0 +1,692 @@
+{
+  "benchmark": "attention-nn",
+  "synthetic": true,
+  "passed": true,
+  "generatedAt": 1797390799218,
+  "sourceDir": "/Users/igorcoutrimlacerda/Documents/Projeto Padrão/bench/results/attention-synth-combined",
+  "modelPath": "/Users/igorcoutrimlacerda/Documents/Projeto Padrão/bench/results/attention-synth-combined/model.json",
+  "dataset": {
+    "projects": 7968,
+    "rawLines": 7968,
+    "parseErrors": 0,
+    "trainProjects": 5608,
+    "validationProjects": 1166,
+    "holdoutProjects": 1194,
+    "counterfactualExamples": 90000,
+    "counterfactualStates": 150612,
+    "armsPerState": 4.14,
+    "holdoutExamples": 50000
+  },
+  "audit": {
+    "domains": {
+      "devtools_infra": 663,
+      "ciencia_dados": 663,
+      "acessibilidade_ong": 663,
+      "agro_ambiente": 663,
+      "fintech": 666,
+      "saude": 666,
+      "educacao": 666,
+      "comercio": 666,
+      "logistica": 663,
+      "setor_publico": 663,
+      "industria_iot": 663,
+      "midia_jogos": 663
+    },
+    "stacks": {
+      "php": 795,
+      "ruby": 795,
+      "mobile_flutter": 796,
+      "typescript_node": 799,
+      "c_cpp": 795,
+      "python": 797,
+      "go": 797,
+      "rust": 801,
+      "java_kotlin": 798,
+      "dotnet": 795
+    },
+    "scenarios": {
+      "incidente_critico": 1329,
+      "migracao_dados": 1329,
+      "refatoracao_risco": 1326,
+      "entrega_prazo": 1326,
+      "produto_novo": 1329,
+      "manutencao_legada": 1329
+    },
+    "topologies": {
+      "diamante": 1591,
+      "independente": 1596,
+      "cadeia": 1596,
+      "fan_out": 1593,
+      "fan_in": 1592
+    },
+    "taskKinds": {
+      "refactor": 4432,
+      "dependency_upgrade": 2864,
+      "performance": 3540,
+      "test": 6299,
+      "accessibility": 2971,
+      "observability": 4530,
+      "data_migration": 4068,
+      "bug": 3145,
+      "infra": 3512,
+      "feature": 4085,
+      "security": 3276,
+      "docs": 5049
+    },
+    "missingRequiredKindProjects": 19,
+    "criticalTaskRate": 0.1568,
+    "duplicateTaskTitleRatio": 0.1013,
+    "maxShares": {
+      "domain": 0.0836,
+      "stack": 0.1005,
+      "taskKind": 0.1319
+    },
+    "domainsPresent": 12,
+    "stacksPresent": 10
+  },
+  "training": {
+    "epochs": 20,
+    "hidden": 24,
+    "trainBrier": 0.00003,
+    "trainLoss": 0.60368,
+    "holdoutBrier": 0.00002
+  },
+  "neuralFactor": {
+    "recommendedWeight": 7,
+    "weightGrid": [
+      {
+        "weight": 0,
+        "completionRate": 0.4846,
+        "avgUtility": 2.591,
+        "productivityRate": 0.7262
+      },
+      {
+        "weight": 0.25,
+        "completionRate": 0.4846,
+        "avgUtility": 2.591,
+        "productivityRate": 0.7271
+      },
+      {
+        "weight": 0.5,
+        "completionRate": 0.4852,
+        "avgUtility": 2.595,
+        "productivityRate": 0.7275
+      },
+      {
+        "weight": 0.75,
+        "completionRate": 0.4861,
+        "avgUtility": 2.6,
+        "productivityRate": 0.7281
+      },
+      {
+        "weight": 1,
+        "completionRate": 0.4864,
+        "avgUtility": 2.602,
+        "productivityRate": 0.7279
+      },
+      {
+        "weight": 1.5,
+        "completionRate": 0.488,
+        "avgUtility": 2.611,
+        "productivityRate": 0.7286
+      },
+      {
+        "weight": 2,
+        "completionRate": 0.4887,
+        "avgUtility": 2.615,
+        "productivityRate": 0.7284
+      },
+      {
+        "weight": 2.5,
+        "completionRate": 0.4896,
+        "avgUtility": 2.62,
+        "productivityRate": 0.7289
+      },
+      {
+        "weight": 3.5,
+        "completionRate": 0.4905,
+        "avgUtility": 2.626,
+        "productivityRate": 0.7293
+      },
+      {
+        "weight": 5,
+        "completionRate": 0.4909,
+        "avgUtility": 2.628,
+        "productivityRate": 0.7291
+      },
+      {
+        "weight": 7,
+        "completionRate": 0.4916,
+        "avgUtility": 2.632,
+        "productivityRate": 0.7292
+      }
+    ],
+    "note": "peso calibrado na validação; avaliação final no holdout"
+  },
+  "policies": {
+    "deterministic": {
+      "projects": 1194,
+      "totalTasks": 7154,
+      "completedTasks": 3446,
+      "fullCompletions": 1,
+      "completionRate": 0.4817,
+      "fullCompletionRate": 0.0008,
+      "attempts": 16004,
+      "productiveAttempts": 11533,
+      "productivityRate": 0.7206,
+      "avgAttemptsPerProject": 13.404,
+      "avgUtility": 2.618,
+      "byDomain": {
+        "acessibilidade_ong": {
+          "projects": 110,
+          "completionRate": 0.462,
+          "utility": 2.446
+        },
+        "agro_ambiente": {
+          "projects": 117,
+          "completionRate": 0.5191,
+          "utility": 2.764
+        },
+        "ciencia_dados": {
+          "projects": 83,
+          "completionRate": 0.4675,
+          "utility": 2.506
+        },
+        "comercio": {
+          "projects": 78,
+          "completionRate": 0.4559,
+          "utility": 2.511
+        },
+        "devtools_infra": {
+          "projects": 102,
+          "completionRate": 0.5071,
+          "utility": 2.889
+        },
+        "educacao": {
+          "projects": 95,
+          "completionRate": 0.4857,
+          "utility": 2.6
+        },
+        "fintech": {
+          "projects": 94,
+          "completionRate": 0.4878,
+          "utility": 2.697
+        },
+        "industria_iot": {
+          "projects": 92,
+          "completionRate": 0.4443,
+          "utility": 2.533
+        },
+        "logistica": {
+          "projects": 103,
+          "completionRate": 0.4603,
+          "utility": 2.435
+        },
+        "midia_jogos": {
+          "projects": 129,
+          "completionRate": 0.4943,
+          "utility": 2.757
+        },
+        "saude": {
+          "projects": 101,
+          "completionRate": 0.4772,
+          "utility": 2.53
+        },
+        "setor_publico": {
+          "projects": 90,
+          "completionRate": 0.5048,
+          "utility": 2.661
+        }
+      },
+      "byStack": {
+        "c_cpp": {
+          "projects": 112,
+          "completionRate": 0.4779,
+          "utility": 2.712
+        },
+        "dotnet": {
+          "projects": 115,
+          "completionRate": 0.4819,
+          "utility": 2.514
+        },
+        "go": {
+          "projects": 125,
+          "completionRate": 0.4856,
+          "utility": 2.578
+        },
+        "java_kotlin": {
+          "projects": 121,
+          "completionRate": 0.4836,
+          "utility": 2.65
+        },
+        "mobile_flutter": {
+          "projects": 120,
+          "completionRate": 0.4809,
+          "utility": 2.57
+        },
+        "php": {
+          "projects": 113,
+          "completionRate": 0.4954,
+          "utility": 2.615
+        },
+        "python": {
+          "projects": 120,
+          "completionRate": 0.475,
+          "utility": 2.651
+        },
+        "ruby": {
+          "projects": 137,
+          "completionRate": 0.4719,
+          "utility": 2.603
+        },
+        "rust": {
+          "projects": 115,
+          "completionRate": 0.4854,
+          "utility": 2.756
+        },
+        "typescript_node": {
+          "projects": 116,
+          "completionRate": 0.4822,
+          "utility": 2.539
+        }
+      }
+    },
+    "neural": {
+      "projects": 1194,
+      "totalTasks": 7154,
+      "completedTasks": 3511,
+      "fullCompletions": 1,
+      "completionRate": 0.4908,
+      "fullCompletionRate": 0.0008,
+      "attempts": 16004,
+      "productiveAttempts": 11637,
+      "productivityRate": 0.7271,
+      "avgAttemptsPerProject": 13.404,
+      "avgUtility": 2.672,
+      "byDomain": {
+        "acessibilidade_ong": {
+          "projects": 110,
+          "completionRate": 0.4651,
+          "utility": 2.464
+        },
+        "agro_ambiente": {
+          "projects": 117,
+          "completionRate": 0.5337,
+          "utility": 2.849
+        },
+        "ciencia_dados": {
+          "projects": 83,
+          "completionRate": 0.4736,
+          "utility": 2.542
+        },
+        "comercio": {
+          "projects": 78,
+          "completionRate": 0.4811,
+          "utility": 2.664
+        },
+        "devtools_infra": {
+          "projects": 102,
+          "completionRate": 0.5086,
+          "utility": 2.899
+        },
+        "educacao": {
+          "projects": 95,
+          "completionRate": 0.4929,
+          "utility": 2.642
+        },
+        "fintech": {
+          "projects": 94,
+          "completionRate": 0.493,
+          "utility": 2.729
+        },
+        "industria_iot": {
+          "projects": 92,
+          "completionRate": 0.4563,
+          "utility": 2.609
+        },
+        "logistica": {
+          "projects": 103,
+          "completionRate": 0.4735,
+          "utility": 2.512
+        },
+        "midia_jogos": {
+          "projects": 129,
+          "completionRate": 0.4981,
+          "utility": 2.781
+        },
+        "saude": {
+          "projects": 101,
+          "completionRate": 0.489,
+          "utility": 2.6
+        },
+        "setor_publico": {
+          "projects": 90,
+          "completionRate": 0.5144,
+          "utility": 2.717
+        }
+      },
+      "byStack": {
+        "c_cpp": {
+          "projects": 112,
+          "completionRate": 0.4936,
+          "utility": 2.811
+        },
+        "dotnet": {
+          "projects": 115,
+          "completionRate": 0.4804,
+          "utility": 2.505
+        },
+        "go": {
+          "projects": 125,
+          "completionRate": 0.4979,
+          "utility": 2.65
+        },
+        "java_kotlin": {
+          "projects": 121,
+          "completionRate": 0.4986,
+          "utility": 2.74
+        },
+        "mobile_flutter": {
+          "projects": 120,
+          "completionRate": 0.4979,
+          "utility": 2.67
+        },
+        "php": {
+          "projects": 113,
+          "completionRate": 0.4939,
+          "utility": 2.606
+        },
+        "python": {
+          "projects": 120,
+          "completionRate": 0.479,
+          "utility": 2.676
+        },
+        "ruby": {
+          "projects": 137,
+          "completionRate": 0.4814,
+          "utility": 2.662
+        },
+        "rust": {
+          "projects": 115,
+          "completionRate": 0.4937,
+          "utility": 2.808
+        },
+        "typescript_node": {
+          "projects": 116,
+          "completionRate": 0.4926,
+          "utility": 2.6
+        }
+      }
+    },
+    "oracle": {
+      "projects": 1194,
+      "totalTasks": 7154,
+      "completedTasks": 3533,
+      "fullCompletions": 1,
+      "completionRate": 0.4938,
+      "fullCompletionRate": 0.0008,
+      "attempts": 16004,
+      "productiveAttempts": 11644,
+      "productivityRate": 0.7276,
+      "avgAttemptsPerProject": 13.404,
+      "avgUtility": 2.691,
+      "byDomain": {
+        "acessibilidade_ong": {
+          "projects": 110,
+          "completionRate": 0.4682,
+          "utility": 2.482
+        },
+        "agro_ambiente": {
+          "projects": 117,
+          "completionRate": 0.5337,
+          "utility": 2.849
+        },
+        "ciencia_dados": {
+          "projects": 83,
+          "completionRate": 0.4817,
+          "utility": 2.59
+        },
+        "comercio": {
+          "projects": 78,
+          "completionRate": 0.4853,
+          "utility": 2.69
+        },
+        "devtools_infra": {
+          "projects": 102,
+          "completionRate": 0.5133,
+          "utility": 2.929
+        },
+        "educacao": {
+          "projects": 95,
+          "completionRate": 0.4946,
+          "utility": 2.653
+        },
+        "fintech": {
+          "projects": 94,
+          "completionRate": 0.4895,
+          "utility": 2.707
+        },
+        "industria_iot": {
+          "projects": 92,
+          "completionRate": 0.4614,
+          "utility": 2.641
+        },
+        "logistica": {
+          "projects": 103,
+          "completionRate": 0.4752,
+          "utility": 2.522
+        },
+        "midia_jogos": {
+          "projects": 129,
+          "completionRate": 0.5044,
+          "utility": 2.819
+        },
+        "saude": {
+          "projects": 101,
+          "completionRate": 0.4924,
+          "utility": 2.62
+        },
+        "setor_publico": {
+          "projects": 90,
+          "completionRate": 0.5163,
+          "utility": 2.728
+        }
+      },
+      "byStack": {
+        "c_cpp": {
+          "projects": 112,
+          "completionRate": 0.4922,
+          "utility": 2.802
+        },
+        "dotnet": {
+          "projects": 115,
+          "completionRate": 0.4834,
+          "utility": 2.522
+        },
+        "go": {
+          "projects": 125,
+          "completionRate": 0.4993,
+          "utility": 2.658
+        },
+        "java_kotlin": {
+          "projects": 121,
+          "completionRate": 0.5014,
+          "utility": 2.757
+        },
+        "mobile_flutter": {
+          "projects": 120,
+          "completionRate": 0.5035,
+          "utility": 2.704
+        },
+        "php": {
+          "projects": 113,
+          "completionRate": 0.5,
+          "utility": 2.641
+        },
+        "python": {
+          "projects": 120,
+          "completionRate": 0.4804,
+          "utility": 2.685
+        },
+        "ruby": {
+          "projects": 137,
+          "completionRate": 0.4874,
+          "utility": 2.698
+        },
+        "rust": {
+          "projects": 115,
+          "completionRate": 0.4965,
+          "utility": 2.826
+        },
+        "typescript_node": {
+          "projects": 116,
+          "completionRate": 0.4955,
+          "utility": 2.617
+        }
+      }
+    }
+  },
+  "deltas": {
+    "completionRate": 0.0091,
+    "utility": 0.054,
+    "productivityRate": 0.0065,
+    "attempts": 0,
+    "oracleCompletionGain": 0.0121,
+    "oracleGainCaptured": 0.752
+  },
+  "gates": [
+    {
+      "name": "projects_loaded",
+      "value": 7968,
+      "threshold": 20,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "train_projects",
+      "value": 5608,
+      "threshold": 1,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "validation_projects",
+      "value": 1166,
+      "threshold": 1,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "holdout_projects",
+      "value": 1194,
+      "threshold": 1,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "counterfactual_examples",
+      "value": 90000,
+      "threshold": 500,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "domain_coverage",
+      "value": 12,
+      "threshold": 10,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "stack_coverage",
+      "value": 10,
+      "threshold": 8,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "bias_max_domain_share",
+      "value": 0.0836,
+      "threshold": 0.2,
+      "op": "<=",
+      "passed": true
+    },
+    {
+      "name": "bias_max_stack_share",
+      "value": 0.1005,
+      "threshold": 0.25,
+      "op": "<=",
+      "passed": true
+    },
+    {
+      "name": "bias_max_task_kind_share",
+      "value": 0.1319,
+      "threshold": 0.35,
+      "op": "<=",
+      "passed": true
+    },
+    {
+      "name": "bias_duplicate_task_title_ratio",
+      "value": 0.1013,
+      "threshold": 0.15,
+      "op": "<=",
+      "passed": true
+    },
+    {
+      "name": "bias_missing_required_kinds_rate",
+      "value": 0.002384538152610442,
+      "threshold": 0.5,
+      "op": "<=",
+      "passed": true
+    },
+    {
+      "name": "bias_critical_task_rate",
+      "value": 0.1568,
+      "threshold": 0.25,
+      "op": "<=",
+      "passed": true
+    },
+    {
+      "name": "neural_weight_selected",
+      "value": 7,
+      "threshold": 0.05,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "holdout_brier",
+      "value": 0.00001502596630265804,
+      "threshold": 0.25,
+      "op": "<=",
+      "passed": true
+    },
+    {
+      "name": "neural_beats_deterministic_completion",
+      "value": 0.009099999999999997,
+      "threshold": 0.005,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "neural_beats_deterministic_utility",
+      "value": 0.05400000000000027,
+      "threshold": 0.03,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "neural_productivity_not_worse",
+      "value": 0.7271,
+      "threshold": 0.7206,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "neural_captures_oracle_gain",
+      "value": 0.752,
+      "threshold": 0.5,
+      "op": ">=",
+      "passed": true
+    }
+  ]
+}

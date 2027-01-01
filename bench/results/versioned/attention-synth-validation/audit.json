@@ -1,0 +1,130 @@
+{
+  "generatedAt": 1797431785818,
+  "suite": "validation",
+  "projects": 91,
+  "tasks": 1790,
+  "criticalTaskRate": 0.0486,
+  "missingRequiredKindProjects": 0,
+  "domains": {
+    "acessibilidade_ong": 7,
+    "fintech": 8,
+    "setor_publico": 8,
+    "industria_iot": 8,
+    "saude": 8,
+    "midia_jogos": 8,
+    "agro_ambiente": 7,
+    "educacao": 8,
+    "comercio": 8,
+    "ciencia_dados": 7,
+    "logistica": 8,
+    "devtools_infra": 6
+  },
+  "stacks": {
+    "typescript_node": 9,
+    "dotnet": 9,
+    "c_cpp": 10,
+    "python": 9,
+    "php": 9,
+    "go": 9,
+    "rust": 10,
+    "mobile_flutter": 9,
+    "java_kotlin": 9,
+    "ruby": 8
+  },
+  "scenarios": {
+    "validacao_equipe_distribuida": 15,
+    "validacao_manutencao_legada": 16,
+    "validacao_legado_sem_testes": 15,
+    "validacao_migracao_critica": 16,
+    "validacao_incidente_producao": 14,
+    "validacao_produto_regulado": 15
+  },
+  "topologies": {
+    "independente": 19,
+    "cadeia": 19,
+    "fan_out": 18,
+    "fan_in": 17,
+    "diamante": 18
+  },
+  "taskKinds": {
+    "observability": 198,
+    "feature": 134,
+    "security": 182,
+    "docs": 224,
+    "test": 253,
+    "performance": 132,
+    "refactor": 152,
+    "bug": 92,
+    "infra": 103,
+    "data_migration": 98,
+    "dependency_upgrade": 125,
+    "accessibility": 97
+  },
+  "shares": {
+    "domains": {
+      "comercio": 0.0879,
+      "educacao": 0.0879,
+      "fintech": 0.0879,
+      "industria_iot": 0.0879,
+      "logistica": 0.0879,
+      "midia_jogos": 0.0879,
+      "saude": 0.0879,
+      "setor_publico": 0.0879,
+      "acessibilidade_ong": 0.0769,
+      "agro_ambiente": 0.0769,
+      "ciencia_dados": 0.0769,
+      "devtools_infra": 0.0659
+    },
+    "stacks": {
+      "c_cpp": 0.1099,
+      "rust": 0.1099,
+      "dotnet": 0.0989,
+      "go": 0.0989,
+      "java_kotlin": 0.0989,
+      "mobile_flutter": 0.0989,
+      "php": 0.0989,
+      "python": 0.0989,
+      "typescript_node": 0.0989,
+      "ruby": 0.0879
+    },
+    "scenarios": {
+      "validacao_manutencao_legada": 0.1758,
+      "validacao_migracao_critica": 0.1758,
+      "validacao_equipe_distribuida": 0.1648,
+      "validacao_legado_sem_testes": 0.1648,
+      "validacao_produto_regulado": 0.1648,
+      "validacao_incidente_producao": 0.1538
+    },
+    "topologies": {
+      "cadeia": 0.2088,
+      "independente": 0.2088,
+      "diamante": 0.1978,
+      "fan_out": 0.1978,
+      "fan_in": 0.1868
+    },
+    "taskKinds": {
+      "test": 0.1413,
+      "docs": 0.1251,
+      "observability": 0.1106,
+      "security": 0.1017,
+      "refactor": 0.0849,
+      "feature": 0.0749,
+      "performance": 0.0737,
+      "dependency_upgrade": 0.0698,
+      "infra": 0.0575,
+      "data_migration": 0.0547,
+      "accessibility": 0.0542,
+      "bug": 0.0514
+    }
+  },
+  "biasControls": {
+    "stratifiedManifest": true,
+    "domains": 12,
+    "stacks": 10,
+    "scenarios": 6,
+    "topologies": 5,
+    "taskKinds": 12,
+    "contextLatinHypercube": true,
+    "domainAndStackNotUsedByOutcomeSimulator": true
+  }
+}

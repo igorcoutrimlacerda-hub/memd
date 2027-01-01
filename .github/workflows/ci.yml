@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    env:
+      DEEPSEEK_API_KEY: ""
+      MEMD_HOME: ${{ runner.temp }}/memd-home
+      XDG_CONFIG_HOME: ${{ runner.temp }}/xdg-config
+      XDG_DATA_HOME: ${{ runner.temp }}/xdg-data
+      XDG_CACHE_HOME: ${{ runner.temp }}/xdg-cache
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Install dependencies (offline lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Test memd
+        run: bun test memd/test
+
+      - name: Test plugin
+        run: bun test plugin/test
+
+      - name: Benchmarks determinísticos (offline, sem rede/LLM)
+        run: bun run bench:ci
+
+      - name: Artefatos versionados (manifesto/sha256/segredos, offline)
+        run: bun run bench:artifacts:check
+
+  test-windows:
+    # Experimental/non-blocking: os testes usam hooks `#!/bin/sh` e `chmod`,
+    # que não são executados nativamente no Windows.
+    name: Test (windows-latest, experimental)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    env:
+      DEEPSEEK_API_KEY: ""
+      MEMD_HOME: ${{ runner.temp }}/memd-home
+      XDG_CONFIG_HOME: ${{ runner.temp }}/xdg-config
+      XDG_DATA_HOME: ${{ runner.temp }}/xdg-data
+      XDG_CACHE_HOME: ${{ runner.temp }}/xdg-cache
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Install dependencies (offline lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Test memd
+        run: bun test memd/test
+
+      - name: Test plugin
+        run: bun test plugin/test
+
+      - name: Benchmarks determinísticos (offline, sem rede/LLM)
+        run: bun run bench:ci
+
+      - name: Artefatos versionados (manifesto/sha256/segredos, offline)
+        run: bun run bench:artifacts:check

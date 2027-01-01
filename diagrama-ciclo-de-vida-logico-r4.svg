@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1240" viewBox="0 0 1800 1240">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrowDashed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .title { font-family: Helvetica, Arial, sans-serif; font-size: 36px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: Helvetica, Arial, sans-serif; font-size: 18px; fill: #475569; }
+      .box-title { font-family: Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .box-title-small { font-family: Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .body { font-family: Helvetica, Arial, sans-serif; font-size: 14px; fill: #334155; }
+      .body-small { font-family: Helvetica, Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .mono { font-family: Menlo, Monaco, monospace; font-size: 13px; fill: #0f172a; }
+      .badge-text { font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #0f172a; }
+      .section-label { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0f766e; letter-spacing: 0.05em; }
+      .section-label-blue { font-family: Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1d4ed8; letter-spacing: 0.05em; }
+      .legend-text { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .label-text { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1240" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="60" y="66" class="title">Ciclo de vida lógico — execução, memória e retomada</text>
+  <text x="60" y="100" class="subtitle">OpenCode personalizado de Igor · visão lógica da auditoria R4 · sem execução nova de testes/benchmarks</text>
+
+  <!-- Lane labels -->
+  <text x="70" y="155" class="section-label-blue">CICLO DE EXECUÇÃO E PLANO</text>
+  <text x="1730" y="155" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#2563eb">fluxo →</text>
+  <text x="70" y="675" class="section-label">CICLO DE MEMÓRIA E ATENÇÃO</text>
+  <text x="1730" y="675" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f766e">fluxo ←</text>
+
+  <!-- Top lane arrows -->
+  <g stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)">
+    <line x1="280" y1="305" x2="308" y2="305"/>
+    <line x1="520" y1="305" x2="548" y2="305"/>
+    <line x1="760" y1="305" x2="788" y2="305"/>
+    <line x1="1000" y1="305" x2="1028" y2="305"/>
+    <line x1="1240" y1="305" x2="1268" y2="305"/>
+    <line x1="1480" y1="305" x2="1508" y2="305"/>
+  </g>
+
+  <!-- Top lane boxes -->
+  <!-- 1 -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="180" width="210" height="250" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="86" y="218" class="box-title">1. Entrada</text>
+    <text x="86" y="252" class="body">papel + problema</text>
+    <text x="86" y="278" class="body">gate Step 0 / UPS v2.0</text>
+    <text x="86" y="304" class="body">objetivo e critérios</text>
+    <rect x="86" y="382" width="118" height="26" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="145" y="399" text-anchor="middle" class="badge-text">INSPEÇÃO</text>
+  </g>
+  <!-- 2 -->
+  <g filter="url(#shadow)">
+    <rect x="310" y="180" width="210" height="250" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="326" y="218" class="box-title">2. Plano</text>
+    <text x="326" y="252" class="body">dependências · etapas</text>
+    <text x="326" y="278" class="body">doneWhen · checkpoints</text>
+    <text x="326" y="304" class="body">memory_plan</text>
+    <rect x="326" y="382" width="118" height="26" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="385" y="399" text-anchor="middle" class="badge-text">INSPEÇÃO</text>
+  </g>
+  <!-- 3 -->
+  <g filter="url(#shadow)">
+    <rect x="550" y="180" width="210" height="250" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="566" y="218" class="box-title">3. Roteamento</text>
+    <text x="566" y="252" class="body">gate de escopo</text>
+    <text x="566" y="278" class="body">worker → projeto-h</text>
+    <text x="566" y="304" class="body">→ builder</text>
+    <rect x="566" y="382" width="118" height="26" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="625" y="399" text-anchor="middle" class="badge-text">INSPEÇÃO</text>
+  </g>
+  <!-- 4 -->
+  <g filter="url(#shadow)">
+    <rect x="790" y="180" width="210" height="250" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="806" y="218" class="box-title">4. Execução</text>
+    <text x="806" y="252" class="body">E-SPAWN fail-closed</text>
+    <text x="806" y="278" class="body">rota nativa subagent</text>
+    <text x="806" y="304" class="body">83 aceites / 6 recusas</text>
+    <rect x="806" y="382" width="178" height="26" rx="8" fill="#ffedd5" stroke="#fdba74"/>
+    <text x="895" y="399" text-anchor="middle" class="badge-text">OBSERVADO + INSPEÇÃO</text>
+  </g>
+  <!-- 5 -->
+  <g filter="url(#shadow)">
+    <rect x="1030" y="180" width="210" height="250" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="1046" y="218" class="box-title">5. Evidência</text>
+    <text x="1046" y="252" class="body">filesChanged · tests</text>
+    <text x="1046" y="278" class="body">evidence / slots</text>
+    <text x="1046" y="304" class="body">sem evidência ≠ completed</text>
+    <rect x="1046" y="382" width="118" height="26" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="1105" y="399" text-anchor="middle" class="badge-text">INSPEÇÃO</text>
+  </g>
+  <!-- 6 -->
+  <g filter="url(#shadow)">
+    <rect x="1270" y="180" width="210" height="250" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="1286" y="218" class="box-title">6. Registro</text>
+    <text x="1286" y="252" class="body">record_result</text>
+    <text x="1286" y="278" class="body">verificação independente</text>
+    <text x="1286" y="304" class="body">UAO apply SV01–SV10</text>
+    <rect x="1286" y="382" width="178" height="26" rx="8" fill="#ede9fe" stroke="#c4b5fd"/>
+    <text x="1375" y="399" text-anchor="middle" class="badge-text">INSPEÇÃO + HISTÓRICO</text>
+  </g>
+  <!-- 7 -->
+  <g filter="url(#shadow)">
+    <rect x="1510" y="180" width="210" height="250" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="1526" y="218" class="box-title">7. Checkpoint</text>
+    <text x="1526" y="252" class="body">estado persistido</text>
+    <text x="1526" y="278" class="body">snapshot / retomada</text>
+    <text x="1526" y="304" class="body">ledger: 7 pendentes</text>
+    <rect x="1526" y="382" width="118" height="26" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="1585" y="399" text-anchor="middle" class="badge-text">INSPEÇÃO</text>
+  </g>
+
+  <!-- Bottom lane arrows (right to left) -->
+  <g stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowTeal)">
+    <line x1="1510" y1="825" x2="1482" y2="825"/>
+    <line x1="1270" y1="825" x2="1242" y2="825"/>
+    <line x1="1030" y1="825" x2="1002" y2="825"/>
+    <line x1="790" y1="825" x2="762" y2="825"/>
+    <line x1="550" y1="825" x2="522" y2="825"/>
+    <line x1="310" y1="825" x2="282" y2="825"/>
+  </g>
+
+  <!-- Bottom lane boxes, right-to-left -->
+  <!-- B1 Captura -->
+  <g filter="url(#shadow)">
+    <rect x="1510" y="700" width="210" height="250" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <text x="1526" y="738" class="box-title">Captura</text>
+    <text x="1526" y="772" class="body">sessão · tool output</text>
+    <text x="1526" y="798" class="body">resultado / evidência</text>
+    <text x="1526" y="824" class="body">checkpoint</text>
+    <rect x="1526" y="902" width="118" height="26" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+    <text x="1585" y="919" text-anchor="middle" class="badge-text">INSPEÇÃO</text>
+  </g>
+  <!-- B2 Extração -->
+  <g filter="url(#shadow)">
+    <rect x="1270" y="700" width="210" height="250" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <text x="1286" y="738" class="box-title">Extração</text>
+    <text x="1286" y="772" class="body">aux LLM (DeepSeek)</text>
+    <text x="1286" y="798" class="body">classificação inicial</text>
+    <text x="1286" y="824" class="body">embeddings hash 512</text>
+    <rect x="1286" y="902" width="156" height="26" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+    <text x="1364" y="919" text-anchor="middle" class="badge-text">CONFIG + INSPEÇÃO</text>
+  </g>
+  <!-- B3 Verificação -->
+  <g filter="url(#shadow)">
+    <rect x="1030" y="700" width="210" height="250" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <text x="1046" y="738" class="box-title">Verificação</text>
+    <text x="1046" y="772" class="body">nota válida × hipótese</text>
+    <text x="1046" y="798" class="body">status · stale/contradição</text>
+    <text x="1046" y="824" class="body">SEC-06 pendente</text>
+    <rect x="1046" y="902" width="178" height="26" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="1135" y="919" text-anchor="middle" class="badge-text">INSPEÇÃO + HISTÓRICO</text>
+  </g>
+  <!-- B4 Armazenamento -->
+  <g filter="url(#shadow)">
+    <rect x="790" y="700" width="210" height="250" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <text x="806" y="738" class="box-title">Armazenamento</text>
+    <text x="806" y="772" class="body">notas · hipóteses</text>
+    <text x="806" y="798" class="body">slots · episódios · tasks</text>
+    <text x="806" y="824" class="body">296 notas / 88 hipóteses</text>
+    <rect x="806" y="902" width="178" height="26" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+    <text x="895" y="919" text-anchor="middle" class="badge-text">OBSERVADO + INSPEÇÃO</text>
+  </g>
+  <!-- B5 Recuperação -->
+  <g filter="url(#shadow)">
+    <rect x="550" y="700" width="210" height="250" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <text x="566" y="738" class="box-title">Recuperação</text>
+    <text x="566" y="772" class="body">Multi-RAG + política AFM</text>
+    <text x="566" y="798" class="body">canais · orçamento</text>
+    <text x="566" y="824" class="body">neural shadow; RL off</text>
+    <rect x="566" y="902" width="156" height="26" rx="8" fill="#ccfbf1" stroke="#5eead4"/>
+    <text x="644" y="919" text-anchor="middle" class="badge-text">CONFIG + INSPEÇÃO</text>
+  </g>
+  <!-- B6 Injeção + ACK -->
+  <g filter="url(#shadow)">
+    <rect x="310" y="700" width="210" height="250" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <text x="326" y="738" class="box-title">Injeção + ACK</text>
+    <text x="326" y="772" class="body">estável / dinâmico</text>
+    <text x="326" y="798" class="body">ACK · compactação</text>
+    <text x="326" y="824" class="body">prompt do turno</text>
+    <rect x="326" y="902" width="178" height="26" rx="8" fill="#ffedd5" stroke="#fdba74"/>
+    <text x="415" y="919" text-anchor="middle" class="badge-text">OBSERVADO + INSPEÇÃO</text>
+  </g>
+  <!-- B7 Uso e feedback -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="700" width="210" height="250" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <text x="86" y="738" class="box-title">Uso e feedback</text>
+    <text x="86" y="772" class="body">declared/inferred/unknown</text>
+    <text x="86" y="798" class="body">revalidação · contradição</text>
+    <text x="86" y="824" class="body">esquecimento / supersessão</text>
+    <rect x="86" y="902" width="178" height="26" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="175" y="919" text-anchor="middle" class="badge-text">INSPEÇÃO + HISTÓRICO</text>
+  </g>
+
+  <!-- Cross-lane arrows -->
+  <!-- Left: bottom B7 -> top 1 (up) -->
+  <line x1="175" y1="700" x2="175" y2="438" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="30" y="548" width="290" height="40" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="175" y="573" text-anchor="middle" class="label-text">retomada / próximo ciclo</text>
+
+  <!-- Middle: bottom B5 -> top 3 (up, dashed) -->
+  <line x1="655" y1="700" x2="655" y2="438" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="9 7" marker-end="url(#arrowDashed)"/>
+  <rect x="510" y="548" width="290" height="40" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="655" y="573" text-anchor="middle" class="label-text">contexto recuperado + foco</text>
+
+  <!-- Right: top 7 -> bottom Captura (down) -->
+  <line x1="1615" y1="430" x2="1615" y2="692" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1460" y="548" width="310" height="40" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="1615" y="573" text-anchor="middle" class="label-text">evidência / estado → captura</text>
+
+  <!-- Legend and notes -->
+  <rect x="60" y="985" width="1680" height="210" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="88" y="1020" class="box-title-small">Legenda e limites</text>
+  <text x="350" y="1020" class="body-small">Rótulos usados na R4; o diagrama é lógico e não representa uma execução nova.</text>
+
+  <g>
+    <rect x="88" y="1038" width="168" height="34" rx="10" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="172" y="1060" text-anchor="middle" class="legend-text">OBSERVADO</text>
+
+    <rect x="272" y="1038" width="136" height="34" rx="10" fill="#ccfbf1" stroke="#5eead4"/>
+    <text x="340" y="1060" text-anchor="middle" class="legend-text">CONFIG</text>
+
+    <rect x="424" y="1038" width="160" height="34" rx="10" fill="#ede9fe" stroke="#c4b5fd"/>
+    <text x="504" y="1060" text-anchor="middle" class="legend-text">INSPEÇÃO</text>
+
+    <rect x="600" y="1038" width="160" height="34" rx="10" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="680" y="1060" text-anchor="middle" class="legend-text">HISTÓRICO</text>
+
+    <rect x="776" y="1038" width="190" height="34" rx="10" fill="#dcfce7" stroke="#86efac"/>
+    <text x="871" y="1060" text-anchor="middle" class="legend-text">REPRODUZIDO*</text>
+
+    <rect x="982" y="1038" width="170" height="34" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+    <text x="1067" y="1060" text-anchor="middle" class="legend-text">SIMULAÇÃO</text>
+
+    <rect x="1168" y="1038" width="150" height="34" rx="10" fill="#fee2e2" stroke="#fca5a5"/>
+    <text x="1243" y="1060" text-anchor="middle" class="legend-text">UNKNOWN</text>
+  </g>
+
+  <text x="88" y="1110" class="body-small">* REPRODUZIDO = arquivo com execução registrada; NÃO é execução nova da R4. Nenhum teste ou benchmark foi executado nesta rodada.</text>
+  <text x="88" y="1136" class="body-small">Limites: sem log ponta a ponta de verificação real; A15 é offline; apply UAO não autentica evidência; memory_candidates ficam em knowledge_json.</text>
+  <text x="88" y="1162" class="body-small">Worktree sujo: E-SPAWN/E11–E16 sem commit. Privacidade: sem conteúdo de memória, IDs reais, prompts ou credenciais.</text>
+  <text x="1730" y="1200" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">R4 — 2026-12-22</text>
+</svg>

@@ -1,0 +1,112 @@
+{
+  "benchmark": "a15-e001",
+  "version": "0.5.0",
+  "deterministic": true,
+  "live": false,
+  "llm": false,
+  "hypotheses": [
+    "H01",
+    "H03"
+  ],
+  "gates": [
+    {
+      "id": "session1_setup",
+      "description": "Sessão 1 cria plano com 2 etapas (1 concluída, 1 pendente), checkpoint e missão vinculada com 2 critérios/2 itens e budget 5/5",
+      "passed": true,
+      "detail": "steps=2 concluida=1 pendente=1 criterios=2 checklist=2 stateVersion=0 budget=5/5"
+    },
+    {
+      "id": "uao_apply_state",
+      "description": "Apply UAO válido persiste EV1, C1 PASS, I1 DONE, erro anterior (MC1 FACT) em knowledge, foco/nextAction e pending C2",
+      "passed": true,
+      "detail": "applied=true replayed=false stateVersion=1 C1=PASS I1=DONE knowledge=FACT pending=1 memoryCandidates=1"
+    },
+    {
+      "id": "cycle_continue",
+      "description": "Ciclo 1 recomenda CONTINUE com C2 pendente e etapa 2 pronta, incrementando state_version 1→2",
+      "passed": true,
+      "detail": "cycleNumber=1 recommendation=CONTINUE stateVersion=2"
+    },
+    {
+      "id": "checkpoint_created",
+      "description": "Checkpoint cognitivo E001_SESSION1 persiste workDone/lastError/nextAction na state_version 2",
+      "passed": true,
+      "detail": "kind=E001_SESSION1 stateVersion=2 payloadFields=3"
+    },
+    {
+      "id": "restart_persistence",
+      "description": "Reabrir o mesmo DB preserva missão ATIVE, state_version, ciclos, checkpoint (hash) e hash chain",
+      "passed": true,
+      "detail": "state=ACTIVE stateVersion=2 cycles=1 checkpointHashStable=true"
+    },
+    {
+      "id": "plan_checkpoint_recovered",
+      "description": "Checkpoint do plano (texto determinístico + etapa 1 concluída/etapa 2 pendente) é recuperado após restart",
+      "passed": true,
+      "detail": "checkpointMatches=true steps=2 concluida=1 pendente=1"
+    },
+    {
+      "id": "continuity_recovered",
+      "description": "Sessão 2 reconstrói os 8 itens obrigatórios (identidade, missão, restrições, trabalho, erro, próxima ação, evidência, state_version)",
+      "passed": true,
+      "detail": "recovered=8/8 missing=0"
+    },
+    {
+      "id": "control_without_state_fails",
+      "description": "Controle sem estado externo (DB vazio) não reconstrói a continuidade da missão",
+      "passed": true,
+      "detail": "recovered=0/8 ok=false"
+    },
+    {
+      "id": "stale_state_rejected",
+      "description": "Apply com expectedStateVersion obsoleto é rejeitado como stale_state sem mutar state_version",
+      "passed": true,
+      "detail": "code=stale_state status=409 stateVersion=2"
+    },
+    {
+      "id": "halt_terminal_blocks_mutation",
+      "description": "HALT PARTIAL é terminal e bloqueia novo ciclo/apply com mission_halted",
+      "passed": true,
+      "detail": "state=HALTED outcome=PARTIAL cycle=mission_halted apply=mission_halted"
+    },
+    {
+      "id": "notes_untouched",
+      "description": "Cenário completo não cria nem altera notes (candidatos UAO ficam em knowledge_json)",
+      "passed": true,
+      "detail": "notesBefore=0 notesAfter=0 notesTouched=0"
+    },
+    {
+      "id": "event_chain_verified",
+      "description": "Hash chain dos eventos cognitivos permanece íntegra após restart, stale, HALT e tentativas bloqueadas",
+      "passed": true,
+      "detail": "ok=true checked=14"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "total": 12,
+    "ok": true
+  },
+  "metrics": {
+    "continuityItemsRecovered": 8,
+    "continuityItemsRequired": 8,
+    "controlFails": true,
+    "staleRejected": true,
+    "haltBlocksMutation": true,
+    "notesTouched": 0,
+    "stateVersionAfterRestart": 2,
+    "eventChainOk": true,
+    "planCheckpointRecovered": true,
+    "cyclesRecovered": 1
+  },
+  "knownGaps": [
+    "Reconstrução exercitada em processo único com DB reaberto; cenário live (novo processo/agente) é opcional e fora desta etapa offline.",
+    "Whiteboard (H03) não é exercitado neste cenário; apenas estado externo de missão/plano/checkpoint.",
+    "Tempo/CPU/memória não são medidos nesta etapa; o foco é mecanismo e invariantes determinísticas."
+  ],
+  "limitations": [
+    "Sem alegação de ganho cognitivo: mede apenas se o estado persistido permite reconstruir os 8 itens obrigatórios e se o controle sem estado falha.",
+    "IDs internos gerados pelo memd não são reportados; detalhes dos portões usam apenas contagens/booleanos estáveis.",
+    "Execução 100% offline (sem rede/LLM) em diretório temporário removido ao final; nunca toca ~/.memd."
+  ]
+}

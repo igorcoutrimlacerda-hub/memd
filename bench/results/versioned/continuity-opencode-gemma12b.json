@@ -1,0 +1,67 @@
+{
+  "benchmark": "continuity-opencode",
+  "live": true,
+  "model": "ollama/gemma4:12b",
+  "passed": false,
+  "maxCostUsd": 0.3,
+  "spentUsd": 0,
+  "gates": [
+    {
+      "name": "with_continuity_measured",
+      "value": 0,
+      "threshold": 1,
+      "op": "==",
+      "passed": false
+    },
+    {
+      "name": "cost_within_cap",
+      "value": 0,
+      "threshold": 0.3,
+      "op": "<=",
+      "passed": true
+    }
+  ],
+  "deltas": null,
+  "results": [
+    {
+      "mode": "with_continuity",
+      "agent": "software-engineer",
+      "exitCode": 1,
+      "timedOut": false,
+      "durationMs": 401,
+      "steps": 0,
+      "toolEvents": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "costUsd": 0,
+      "sessionID": "ses_d8336e7a8ffemOJ6EDnVvuqj71",
+      "acceptance": {
+        "criteria": {
+          "module_export": true,
+          "total_cents": false,
+          "item_count": false,
+          "integer_cents": false,
+          "tests_exit0": true
+        },
+        "score": 0.4,
+        "passed": false,
+        "testsExitCode": 0
+      },
+      "seed": {
+        "mode": "with_continuity",
+        "projectID": "prj_39f855d3f380795ccec368b4",
+        "planID": "plan_71b4c406da7a4f54b080",
+        "workID": "step:plan_71b4c406da7a4f54b080:step_b715902fab7d4e16ade3",
+        "suspended": true,
+        "snapshotVersion": 7
+      },
+      "errors": [
+        "Unsupported package for ollama/gemma4:12b: "
+      ]
+    }
+  ]
+}

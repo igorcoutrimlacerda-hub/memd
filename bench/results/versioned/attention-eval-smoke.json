@@ -1,0 +1,466 @@
+{
+  "benchmark": "attention-eval-only",
+  "synthetic": true,
+  "generatedAt": 1797431900628,
+  "evalDir": "/Users/igorcoutrimlacerda/Documents/Projeto Padrão/bench/results/attention-synth-validation",
+  "seeds": 2,
+  "models": [
+    {
+      "label": "original",
+      "path": "/Users/igorcoutrimlacerda/.memd/models/attention-nn.json",
+      "weight": 7,
+      "metadata": {
+        "trainedAt": 1797390798629,
+        "trainProjects": 5608,
+        "validationProjects": 1166,
+        "holdoutProjects": 1194,
+        "trainExamples": 90000,
+        "epochs": 20,
+        "hidden": 24,
+        "trainBrier": 0.00003,
+        "trainLoss": 0.60368,
+        "sourceDir": "/Users/igorcoutrimlacerda/Documents/Projeto Padrão/bench/results/attention-synth-combined"
+      },
+      "featuresMatchAfm": true
+    }
+  ],
+  "dataset": {
+    "projects": 91,
+    "tasks": 1790,
+    "rawLines": 91,
+    "parseErrors": 0,
+    "scenarioFamilies": 6,
+    "topologies": 5
+  },
+  "audit": {
+    "domains": {
+      "acessibilidade_ong": 7,
+      "fintech": 8,
+      "setor_publico": 8,
+      "industria_iot": 8,
+      "saude": 8,
+      "midia_jogos": 8,
+      "agro_ambiente": 7,
+      "educacao": 8,
+      "comercio": 8,
+      "ciencia_dados": 7,
+      "logistica": 8,
+      "devtools_infra": 6
+    },
+    "stacks": {
+      "typescript_node": 9,
+      "dotnet": 9,
+      "c_cpp": 10,
+      "python": 9,
+      "php": 9,
+      "go": 9,
+      "rust": 10,
+      "mobile_flutter": 9,
+      "java_kotlin": 9,
+      "ruby": 8
+    },
+    "scenarios": {
+      "validacao_equipe_distribuida": 15,
+      "validacao_manutencao_legada": 16,
+      "validacao_legado_sem_testes": 15,
+      "validacao_migracao_critica": 16,
+      "validacao_incidente_producao": 14,
+      "validacao_produto_regulado": 15
+    },
+    "topologies": {
+      "independente": 19,
+      "cadeia": 19,
+      "fan_out": 18,
+      "fan_in": 17,
+      "diamante": 18
+    },
+    "taskKinds": {
+      "observability": 198,
+      "feature": 134,
+      "security": 182,
+      "docs": 224,
+      "test": 253,
+      "performance": 132,
+      "refactor": 152,
+      "bug": 92,
+      "infra": 103,
+      "data_migration": 98,
+      "dependency_upgrade": 125,
+      "accessibility": 97
+    },
+    "missingRequiredKindProjects": 0,
+    "criticalTaskRate": 0.0486,
+    "duplicateTaskTitleRatio": 0.019,
+    "maxShares": {
+      "domain": 0.0879,
+      "stack": 0.1099,
+      "taskKind": 0.1413
+    },
+    "domainsPresent": 12,
+    "stacksPresent": 10
+  },
+  "auditsExtra": {
+    "topology": {
+      "distribution": {
+        "independente": 19,
+        "cadeia": 19,
+        "fan_out": 18,
+        "fan_in": 17,
+        "diamante": 18
+      },
+      "maxShare": 0.2088,
+      "topologiesPresent": 5
+    },
+    "difficulty": {
+      "deterministic": {
+        "completionRate": 0.4754,
+        "fullCompletionRate": 0,
+        "avgUtility": 8.488,
+        "productivityRate": 0.6458,
+        "avgAttemptsPerProject": 43.198
+      },
+      "oracleMyopic": {
+        "completionRate": 0.4939,
+        "fullCompletionRate": 0,
+        "avgUtility": 8.85,
+        "productivityRate": 0.6578,
+        "avgAttemptsPerProject": 43.198
+      },
+      "deltaCompletionRate": 0.0185,
+      "deltaUtility": 0.362,
+      "fractionProjectsWithoutFullCompletionDeterministic": 1,
+      "note": "oracle é myopic=trueProbability por passo; delta mede a dificuldade/lacuna de decisão"
+    },
+    "ambiguity": {
+      "threshold": 0.1,
+      "states": 3931,
+      "statesWithChoice": 3168,
+      "ambiguousStates": 929,
+      "ambiguousFraction": 0.2932,
+      "meanMargin": 0.3153,
+      "note": "fração de estados com >=2 tarefas disponíveis e margem top1-top2 do score determinístico abaixo do limiar"
+    },
+    "futureConsequence": {
+      "comparison": "myopic_trueProbability (oracle) vs deterministic",
+      "deltaCompletionRate": 0.0185,
+      "deltaUtility": 0.362,
+      "deltaProductivityRate": 0.012,
+      "deltaAttemptsPerProject": 0,
+      "note": "oracle é pontuação míope por trueProbability (probabilidade verdadeira no passo), não busca exaustiva/planejamento de consequência futura"
+    },
+    "leakageIndependence": {
+      "featuresUsed": [
+        "importance",
+        "urgency",
+        "impact",
+        "unblock",
+        "effort",
+        "progress",
+        "confidence",
+        "wait",
+        "switchCost",
+        "learning"
+      ],
+      "featureCount": 10,
+      "featuresAreOnlyAfmFactors": true,
+      "weightsDefaultVsTrueCosine": 0.8329,
+      "defaultWeights": {
+        "importance": 1,
+        "urgency": 0.8,
+        "impact": 0.7,
+        "unblock": 0.8,
+        "effort": -0.4,
+        "progress": 0.6,
+        "confidence": 0.6,
+        "wait": 0.5,
+        "switchCost": -0.7,
+        "learning": 0.4
+      },
+      "trueLinearWeights": {
+        "importance": 0.3,
+        "urgency": 2.2,
+        "impact": 1.15,
+        "unblock": 2.4,
+        "effort": -0.4,
+        "progress": 0.18,
+        "confidence": 1,
+        "wait": 0.3,
+        "switchCost": -1.8,
+        "learning": 0.6
+      },
+      "note": "as features são apenas os 10 fatores observáveis do AFM (sem domínio/stack/tipo/ID); o simulador aplica termos não lineares além dos pesos lineares TRUE_WEIGHTS; a validação usa famílias validacao_* independentes"
+    }
+  },
+  "policies": {
+    "det": {
+      "seeds": 2,
+      "perSeed": [
+        {
+          "completionRate": 0.4754,
+          "fullCompletionRate": 0,
+          "avgUtility": 8.488,
+          "productivityRate": 0.6484,
+          "avgAttemptsPerProject": 43.198
+        },
+        {
+          "completionRate": 0.4754,
+          "fullCompletionRate": 0,
+          "avgUtility": 8.488,
+          "productivityRate": 0.6431,
+          "avgAttemptsPerProject": 43.198
+        }
+      ],
+      "mean": {
+        "completionRate": 0.4754,
+        "fullCompletionRate": 0,
+        "avgUtility": 8.488,
+        "productivityRate": 0.6458,
+        "avgAttemptsPerProject": 43.198
+      },
+      "std": {
+        "completionRate": 0,
+        "fullCompletionRate": 0,
+        "avgUtility": 0,
+        "productivityRate": 0.0026,
+        "avgAttemptsPerProject": 0
+      },
+      "byScenario": {
+        "validacao_equipe_distribuida": {
+          "projects": 15,
+          "completionRate": 0.4617,
+          "utility": 8.354,
+          "completionRateStd": 0.0116,
+          "utilityStd": 0.234
+        },
+        "validacao_incidente_producao": {
+          "projects": 14,
+          "completionRate": 0.5073,
+          "utility": 9.037,
+          "completionRateStd": 0.0128,
+          "utilityStd": 0.25
+        },
+        "validacao_legado_sem_testes": {
+          "projects": 15,
+          "completionRate": 0.4514,
+          "utility": 7.822,
+          "completionRateStd": 0.0174,
+          "utilityStd": 0.334
+        },
+        "validacao_manutencao_legada": {
+          "projects": 16,
+          "completionRate": 0.4661,
+          "utility": 8.18,
+          "completionRateStd": 0.0016,
+          "utilityStd": 0.031
+        },
+        "validacao_migracao_critica": {
+          "projects": 16,
+          "completionRate": 0.4767,
+          "utility": 8.682,
+          "completionRateStd": 0.0032,
+          "utilityStd": 0.063
+        },
+        "validacao_produto_regulado": {
+          "projects": 15,
+          "completionRate": 0.4916,
+          "utility": 8.895,
+          "completionRateStd": 0.0084,
+          "utilityStd": 0.167
+        }
+      }
+    },
+    "oracle": {
+      "seeds": 2,
+      "perSeed": [
+        {
+          "completionRate": 0.4916,
+          "fullCompletionRate": 0,
+          "avgUtility": 8.806,
+          "productivityRate": 0.6556,
+          "avgAttemptsPerProject": 43.198
+        },
+        {
+          "completionRate": 0.4961,
+          "fullCompletionRate": 0,
+          "avgUtility": 8.894,
+          "productivityRate": 0.6599,
+          "avgAttemptsPerProject": 43.198
+        }
+      ],
+      "mean": {
+        "completionRate": 0.4939,
+        "fullCompletionRate": 0,
+        "avgUtility": 8.85,
+        "productivityRate": 0.6578,
+        "avgAttemptsPerProject": 43.198
+      },
+      "std": {
+        "completionRate": 0.0023,
+        "fullCompletionRate": 0,
+        "avgUtility": 0.044,
+        "productivityRate": 0.0022,
+        "avgAttemptsPerProject": 0
+      },
+      "byScenario": {
+        "validacao_equipe_distribuida": {
+          "projects": 15,
+          "completionRate": 0.4817,
+          "utility": 8.753,
+          "completionRateStd": 0.0184,
+          "utilityStd": 0.366
+        },
+        "validacao_incidente_producao": {
+          "projects": 14,
+          "completionRate": 0.5421,
+          "utility": 9.715,
+          "completionRateStd": 0.0146,
+          "utilityStd": 0.285
+        },
+        "validacao_legado_sem_testes": {
+          "projects": 15,
+          "completionRate": 0.4739,
+          "utility": 8.256,
+          "completionRateStd": 0.0156,
+          "utilityStd": 0.3
+        },
+        "validacao_manutencao_legada": {
+          "projects": 16,
+          "completionRate": 0.4758,
+          "utility": 8.367,
+          "completionRateStd": 0.0016,
+          "utilityStd": 0.031
+        },
+        "validacao_migracao_critica": {
+          "projects": 16,
+          "completionRate": 0.4891,
+          "utility": 8.933,
+          "completionRateStd": 0.0062,
+          "utilityStd": 0.125
+        },
+        "validacao_produto_regulado": {
+          "projects": 15,
+          "completionRate": 0.505,
+          "utility": 9.162,
+          "completionRateStd": 0.0017,
+          "utilityStd": 0.034
+        }
+      }
+    },
+    "neural:original": {
+      "seeds": 2,
+      "perSeed": [
+        {
+          "completionRate": 0.4888,
+          "fullCompletionRate": 0,
+          "avgUtility": 8.751,
+          "productivityRate": 0.6556,
+          "avgAttemptsPerProject": 43.198
+        },
+        {
+          "completionRate": 0.4905,
+          "fullCompletionRate": 0,
+          "avgUtility": 8.784,
+          "productivityRate": 0.6591,
+          "avgAttemptsPerProject": 43.198
+        }
+      ],
+      "mean": {
+        "completionRate": 0.4897,
+        "fullCompletionRate": 0,
+        "avgUtility": 8.7675,
+        "productivityRate": 0.6573,
+        "avgAttemptsPerProject": 43.198
+      },
+      "std": {
+        "completionRate": 0.0008,
+        "fullCompletionRate": 0,
+        "avgUtility": 0.0165,
+        "productivityRate": 0.0018,
+        "avgAttemptsPerProject": 0
+      },
+      "byScenario": {
+        "validacao_equipe_distribuida": {
+          "projects": 15,
+          "completionRate": 0.48,
+          "utility": 8.72,
+          "completionRateStd": 0.01,
+          "utilityStd": 0.2
+        },
+        "validacao_incidente_producao": {
+          "projects": 14,
+          "completionRate": 0.5147,
+          "utility": 9.18,
+          "completionRateStd": 0.0165,
+          "utilityStd": 0.321
+        },
+        "validacao_legado_sem_testes": {
+          "projects": 15,
+          "completionRate": 0.4757,
+          "utility": 8.29,
+          "completionRateStd": 0.0174,
+          "utilityStd": 0.333
+        },
+        "validacao_manutencao_legada": {
+          "projects": 16,
+          "completionRate": 0.4758,
+          "utility": 8.367,
+          "completionRateStd": 0.0016,
+          "utilityStd": 0.031
+        },
+        "validacao_migracao_critica": {
+          "projects": 16,
+          "completionRate": 0.4953,
+          "utility": 9.058,
+          "completionRateStd": 0,
+          "utilityStd": 0
+        },
+        "validacao_produto_regulado": {
+          "projects": 15,
+          "completionRate": 0.4983,
+          "utility": 9.028,
+          "completionRateStd": 0.005,
+          "utilityStd": 0.1
+        }
+      },
+      "meta": {
+        "label": "original",
+        "modelPath": "/Users/igorcoutrimlacerda/.memd/models/attention-nn.json",
+        "weight": 7
+      }
+    }
+  },
+  "deltas": {
+    "vsDeterministic": {
+      "oracle": {
+        "completionRate": 0.0185,
+        "fullCompletionRate": 0,
+        "avgUtility": 0.362,
+        "productivityRate": 0.012,
+        "avgAttemptsPerProject": 0
+      },
+      "neural:original": {
+        "completionRate": 0.0143,
+        "fullCompletionRate": 0,
+        "avgUtility": 0.2795,
+        "productivityRate": 0.0115,
+        "avgAttemptsPerProject": 0
+      }
+    },
+    "vsOriginal": {
+      "det": {
+        "completionRate": -0.0143,
+        "fullCompletionRate": 0,
+        "avgUtility": -0.2795,
+        "productivityRate": -0.0115,
+        "avgAttemptsPerProject": 0
+      },
+      "oracle": {
+        "completionRate": 0.0042,
+        "fullCompletionRate": 0,
+        "avgUtility": 0.0825,
+        "productivityRate": 0.0005,
+        "avgAttemptsPerProject": 0
+      }
+    }
+  }
+}

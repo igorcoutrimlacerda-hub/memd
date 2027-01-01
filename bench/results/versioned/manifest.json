@@ -1,0 +1,807 @@
+{
+  "schema": 1,
+  "generatedBy": "scripts/versioned-results.ts --collect",
+  "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+  "policy": {
+    "maxFileBytes": 262144,
+    "maxTotalBytes": 2097152,
+    "excludedNames": [
+      "calls.jsonl",
+      "projects.jsonl",
+      "state.json"
+    ],
+    "excludedExtensions": [
+      ".err",
+      ".exit"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "a15-e001.json",
+      "sha256": "06b7a3bb823f2e60330d360e5d3406d41665cdb388f437d79c68e3c0a441cfd5",
+      "bytes": 4565,
+      "kind": "report",
+      "sourceKind": "deterministic",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/a15-e001.ts --json --out-report=bench/results/a15-e001.json",
+      "args": {
+        "json": true,
+        "out": "bench/results/a15-e001.json"
+      },
+      "date": null,
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/a15-e001.json"
+    },
+    {
+      "path": "a15-e002.json",
+      "sha256": "226e8a0d17263289fff83c8dd45c2348846322e1cb471184aad69a105d5477b4",
+      "bytes": 4602,
+      "kind": "report",
+      "sourceKind": "deterministic",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/a15-e002.ts --json --out-report=bench/results/a15-e002.json",
+      "args": {
+        "json": true,
+        "out": "bench/results/a15-e002.json"
+      },
+      "date": null,
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/a15-e002.json"
+    },
+    {
+      "path": "a15-matrix.json",
+      "sha256": "95437a5a44741f35f4df7c52ff2034dfb11687d3495bc1280306f4b7454df3f1",
+      "bytes": 11045,
+      "kind": "report",
+      "sourceKind": "deterministic",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/a15-matrix.ts --json --out-report=bench/results/a15-matrix.json",
+      "args": {
+        "json": true,
+        "out": "bench/results/a15-matrix.json"
+      },
+      "date": null,
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/a15-matrix.json"
+    },
+    {
+      "path": "ablation/report.json",
+      "sha256": "974bc42a72a239dd9c117dda8c8a7eb77703bb1995b18e528feac8fc95ceb76d",
+      "bytes": 40733,
+      "kind": "report",
+      "sourceKind": "deterministic",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/ablation.ts --json --out=bench/results/versioned/ablation/report.json",
+      "args": {
+        "json": true,
+        "out": "bench/results/versioned/ablation/report.json"
+      },
+      "date": null,
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/ablation/report.json"
+    },
+    {
+      "path": "attention-eval-smoke.json",
+      "sha256": "47cdcc8000dd6275750159cd011a36a1c783d8b5caaf59ed7e8dd7f94b60e423",
+      "bytes": 12797,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --eval-only --eval-dir=bench/results/attention-synth-validation --models=original=~/.memd/models/attention-nn.json --seeds=2 --out-report=bench/results/attention-eval-smoke.json",
+      "args": {
+        "evalDir": "bench/results/attention-synth-validation",
+        "seeds": 2,
+        "models": [
+          "original"
+        ]
+      },
+      "date": "2026-12-16T14:38:20.628Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-eval-smoke.json"
+    },
+    {
+      "path": "attention-experiment/eval-validation.json",
+      "sha256": "690baf353a7d7531a688cfa4185026dc4b3d306cbfff82ca6c87c9076ea7a6e4",
+      "bytes": 22723,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --eval-only --eval-dir=bench/results/attention-synth-validation --models=original=~/.memd/models/attention-nn.json,new_only=bench/results/attention-experiment/new-only/model.json,old_plus_new=bench/results/attention-experiment/old-plus-new/model.json --seeds=5 --out-report=bench/results/attention-experiment/eval-validation.json",
+      "args": {
+        "evalDir": "bench/results/attention-synth-validation",
+        "seeds": 5,
+        "models": [
+          "original",
+          "new_only",
+          "old_plus_new"
+        ]
+      },
+      "date": "2026-12-16T14:39:22.766Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-experiment/eval-validation.json"
+    },
+    {
+      "path": "attention-experiment/new-only/model.json",
+      "sha256": "2832a4f2c42680829280c27bb2693681824e988234730fa28d15f7631f1fd090",
+      "bytes": 11012,
+      "kind": "model",
+      "sourceKind": "synthetic-llm",
+      "model": "attention-nn",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dirs=complex:bench/results/attention-synth-complex,adversarial:bench/results/attention-synth-adversarial,trajectory:bench/results/attention-synth-trajectory --out=bench/results/attention-experiment/new-only/model.json --epochs=20 --hidden=24",
+      "args": {
+        "dirs": [
+          "complex",
+          "adversarial",
+          "trajectory"
+        ],
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T14:39:09.487Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-experiment/new-only/model.json"
+    },
+    {
+      "path": "attention-experiment/new-only/report.json",
+      "sha256": "3e32d8ed3ad48615aa23ba75f0bf7e9423e9e9d1417363d49c96858e95b5752e",
+      "bytes": 17580,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dirs=complex:bench/results/attention-synth-complex,adversarial:bench/results/attention-synth-adversarial,trajectory:bench/results/attention-synth-trajectory --out=bench/results/attention-experiment/new-only/model.json --epochs=20 --hidden=24",
+      "args": {
+        "dirs": [
+          "complex",
+          "adversarial",
+          "trajectory"
+        ],
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T14:39:10.623Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-experiment/new-only/report.json"
+    },
+    {
+      "path": "attention-experiment/old-plus-new/model.json",
+      "sha256": "f66c3a340dc5e2aa4de5593e15af44c80ba0a0795f20d45934e2d5112654e79c",
+      "bytes": 10919,
+      "kind": "model",
+      "sourceKind": "synthetic-llm",
+      "model": "attention-nn",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dirs=old:bench/results/attention-synth-combined,complex:bench/results/attention-synth-complex,adversarial:bench/results/attention-synth-adversarial,trajectory:bench/results/attention-synth-trajectory --out=bench/results/attention-experiment/old-plus-new/model.json --epochs=20 --hidden=24",
+      "args": {
+        "dirs": [
+          "old",
+          "complex",
+          "adversarial",
+          "trajectory"
+        ],
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T14:39:17.415Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-experiment/old-plus-new/model.json"
+    },
+    {
+      "path": "attention-experiment/old-plus-new/report.json",
+      "sha256": "04485721ec78fd7e229feb36c2151997f865e3adee415a50fa116f51a0f4adb9",
+      "bytes": 18207,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dirs=old:bench/results/attention-synth-combined,complex:bench/results/attention-synth-complex,adversarial:bench/results/attention-synth-adversarial,trajectory:bench/results/attention-synth-trajectory --out=bench/results/attention-experiment/old-plus-new/model.json --epochs=20 --hidden=24",
+      "args": {
+        "dirs": [
+          "old",
+          "complex",
+          "adversarial",
+          "trajectory"
+        ],
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T14:39:19.121Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-experiment/old-plus-new/report.json"
+    },
+    {
+      "path": "attention-synth-adversarial/audit.json",
+      "sha256": "5b46b3c9d7b97e860fd663ad7b0d1c8681f2bc9124a01fd53bd088e33aa6cb25",
+      "bytes": 3187,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-data-gen.ts --suite=adversarial --dir=bench/results/attention-synth-adversarial",
+      "args": {
+        "suite": "adversarial",
+        "dir": "bench/results/attention-synth-adversarial"
+      },
+      "date": "2026-12-16T14:32:21.389Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-adversarial/audit.json"
+    },
+    {
+      "path": "attention-synth-combined/model.json",
+      "sha256": "b4fb451592ac53fa7aeca3c720f5b42a22541f2fcfb0dbfa6754772cb143dda0",
+      "bytes": 10942,
+      "kind": "model",
+      "sourceKind": "synthetic-llm",
+      "model": "attention-nn",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dir=bench/results/attention-synth-combined --epochs=20 --hidden=24",
+      "args": {
+        "dir": "bench/results/attention-synth-combined",
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T03:13:18.629Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-combined/model.json"
+    },
+    {
+      "path": "attention-synth-combined/report.json",
+      "sha256": "930488739a95795e1efa19f05d9d0000d25cb8b599fcaa4d6903b9270bf5fb0e",
+      "bytes": 16282,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dir=bench/results/attention-synth-combined --epochs=20 --hidden=24",
+      "args": {
+        "dir": "bench/results/attention-synth-combined",
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T03:13:19.218Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-combined/report.json"
+    },
+    {
+      "path": "attention-synth-complex/audit.json",
+      "sha256": "e37cbb562a19663048a825019d394a1586d4b6fea4dde8b9e5a2b42747c4a0ca",
+      "bytes": 3389,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-data-gen.ts --suite=complex --dir=bench/results/attention-synth-complex",
+      "args": {
+        "suite": "complex",
+        "dir": "bench/results/attention-synth-complex"
+      },
+      "date": "2026-12-16T14:29:36.263Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-complex/audit.json"
+    },
+    {
+      "path": "attention-synth-full/audit.json",
+      "sha256": "d5dba4cf42e94fbf4650451834fde064932f37380747cea64447cbcba14d234a",
+      "bytes": 2912,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-data-gen.ts --suite=default --dir=bench/results/attention-synth-full",
+      "args": {
+        "suite": "default",
+        "dir": "bench/results/attention-synth-full"
+      },
+      "date": "2026-12-16T02:49:16.662Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-full/audit.json"
+    },
+    {
+      "path": "attention-synth-full/model.json",
+      "sha256": "0a50123843e5b15245c1bb9eb15c9c64215234cb297883f0b937fec7f804c2b0",
+      "bytes": 10952,
+      "kind": "model",
+      "sourceKind": "synthetic-llm",
+      "model": "attention-nn",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dir=bench/results/attention-synth-full --epochs=20 --hidden=24",
+      "args": {
+        "dir": "bench/results/attention-synth-full",
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T02:49:44.285Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-full/model.json"
+    },
+    {
+      "path": "attention-synth-full/report.json",
+      "sha256": "ffa3ac44d972442aaab21937ecfd55608b4b8c9a8c7c202015aca531e02f31bc",
+      "bytes": 16247,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dir=bench/results/attention-synth-full --epochs=20 --hidden=24",
+      "args": {
+        "dir": "bench/results/attention-synth-full",
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T02:49:44.799Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-full/report.json"
+    },
+    {
+      "path": "attention-synth-pilot/audit.json",
+      "sha256": "7f2ef838d4668b956a60b16ead460e037ee7cdd7a4d92e95518a06d4170dbeeb",
+      "bytes": 2808,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-data-gen.ts --suite=default --dir=bench/results/attention-synth-pilot",
+      "args": {
+        "suite": "default",
+        "dir": "bench/results/attention-synth-pilot"
+      },
+      "date": "2026-12-16T02:07:10.551Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-pilot/audit.json"
+    },
+    {
+      "path": "attention-synth-pilot/model.json",
+      "sha256": "320566ab6149ca8400e8b18d378bda23c3ac15bff9e98fc9ef8c2c33881c6b19",
+      "bytes": 10821,
+      "kind": "model",
+      "sourceKind": "synthetic-llm",
+      "model": "attention-nn",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dir=bench/results/attention-synth-pilot --epochs=20 --hidden=24",
+      "args": {
+        "dir": "bench/results/attention-synth-pilot",
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T02:07:57.079Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-pilot/model.json"
+    },
+    {
+      "path": "attention-synth-pilot/report.json",
+      "sha256": "d8fb34e13a7d4fcb5121c93215dd6439643b3a67e339097bde5be065b840e066",
+      "bytes": 10800,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dir=bench/results/attention-synth-pilot --epochs=20 --hidden=24",
+      "args": {
+        "dir": "bench/results/attention-synth-pilot",
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T02:07:57.082Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-pilot/report.json"
+    },
+    {
+      "path": "attention-synth-pilot2/audit.json",
+      "sha256": "66bcfe75ce312a76df9e1e43b465dd9715ebbcd8e20529982c8f360c7619a1e3",
+      "bytes": 2808,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-data-gen.ts --suite=default --dir=bench/results/attention-synth-pilot2",
+      "args": {
+        "suite": "default",
+        "dir": "bench/results/attention-synth-pilot2"
+      },
+      "date": "2026-12-16T02:09:32.887Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-pilot2/audit.json"
+    },
+    {
+      "path": "attention-synth-pilot2/model.json",
+      "sha256": "0c9a38d1c4e4f2215804754e3d46e111713359b2d39a86ed53d46748b378f85a",
+      "bytes": 10881,
+      "kind": "model",
+      "sourceKind": "synthetic-llm",
+      "model": "attention-nn",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dir=bench/results/attention-synth-pilot2 --epochs=20 --hidden=24",
+      "args": {
+        "dir": "bench/results/attention-synth-pilot2",
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T02:10:49.497Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-pilot2/model.json"
+    },
+    {
+      "path": "attention-synth-pilot2/report.json",
+      "sha256": "845c80cb9f2073d3506d03e3beb62ed95e0c14e61fed20994638f4857b6d5721",
+      "bytes": 10893,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dir=bench/results/attention-synth-pilot2 --epochs=20 --hidden=24",
+      "args": {
+        "dir": "bench/results/attention-synth-pilot2",
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T02:10:49.503Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-pilot2/report.json"
+    },
+    {
+      "path": "attention-synth-rl/audit.json",
+      "sha256": "d24c9c1bdef97849e6b3039343eef7a623bd723b718e7445fd5eb654d4fab124",
+      "bytes": 2878,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-data-gen.ts --suite=default --dir=bench/results/attention-synth-rl",
+      "args": {
+        "suite": "default",
+        "dir": "bench/results/attention-synth-rl"
+      },
+      "date": "2026-12-16T03:13:09.773Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-rl/audit.json"
+    },
+    {
+      "path": "attention-synth-trajectory/audit.json",
+      "sha256": "4969b0248f5dd28ae784fa37c06e720451ad225b9d6eba44239d65d900d19a8f",
+      "bytes": 3028,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-data-gen.ts --suite=trajectory --dir=bench/results/attention-synth-trajectory",
+      "args": {
+        "suite": "trajectory",
+        "dir": "bench/results/attention-synth-trajectory"
+      },
+      "date": "2026-12-16T14:34:50.687Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-trajectory/audit.json"
+    },
+    {
+      "path": "attention-synth-validation/audit.json",
+      "sha256": "2d9d741f77963560e7b8a7bceff0c8d70e1cd9c077ecbc87e3b37ea96ef311f5",
+      "bytes": 3004,
+      "kind": "report",
+      "sourceKind": "synthetic-llm",
+      "model": null,
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-data-gen.ts --suite=validation --dir=bench/results/attention-synth-validation",
+      "args": {
+        "suite": "validation",
+        "dir": "bench/results/attention-synth-validation"
+      },
+      "date": "2026-12-16T14:36:25.818Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "bench/results/attention-synth-validation/audit.json"
+    },
+    {
+      "path": "continuity-opencode-free-cart.json",
+      "sha256": "095d82b47e41812215548f90fca0c56be20b6b50f9a786bc5cb5d29adb5bee92",
+      "bytes": 3598,
+      "kind": "report",
+      "sourceKind": "live",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/continuity-opencode.ts --live --max-cost-usd=0.2 --json",
+      "args": {
+        "live": true,
+        "maxCostUsd": 0.2
+      },
+      "date": null,
+      "budgetUsd": 0.2,
+      "spentUsd": 0,
+      "source": "bench/results/continuity-opencode-free-cart.json"
+    },
+    {
+      "path": "continuity-opencode-gemma12b.json",
+      "sha256": "1b59cdc8ec339e558f08c75689f01ac23ef59fc4b32d175b7b30fbc4528018d2",
+      "bytes": 1517,
+      "kind": "report",
+      "sourceKind": "live",
+      "model": "ollama/gemma4:12b",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/continuity-opencode.ts --live --max-cost-usd=0.3 --json",
+      "args": {
+        "live": true,
+        "maxCostUsd": 0.3
+      },
+      "date": null,
+      "budgetUsd": 0.3,
+      "spentUsd": 0,
+      "source": "bench/results/continuity-opencode-gemma12b.json"
+    },
+    {
+      "path": "continuity-opencode-ledger-neural.json",
+      "sha256": "1e2693463426841e736221f5645376ca84665bdbecdd55fd9fff46deed7104b1",
+      "bytes": 3694,
+      "kind": "report",
+      "sourceKind": "live",
+      "model": "deepseek/deepseek-flash",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/continuity-opencode.ts --live --max-cost-usd=0.2 --json",
+      "args": {
+        "live": true,
+        "maxCostUsd": 0.2
+      },
+      "date": null,
+      "budgetUsd": 0.2,
+      "spentUsd": 0.011023,
+      "source": "bench/results/continuity-opencode-ledger-neural.json"
+    },
+    {
+      "path": "continuity-opencode-live.json",
+      "sha256": "aebabf076c3fef528436b529a71721fceec0c9994ec2e5102cf3afc5977d00c8",
+      "bytes": 3627,
+      "kind": "report",
+      "sourceKind": "live",
+      "model": "deepseek/deepseek-flash",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/continuity-opencode.ts --live --max-cost-usd=0.3 --json",
+      "args": {
+        "live": true,
+        "maxCostUsd": 0.3
+      },
+      "date": null,
+      "budgetUsd": 0.3,
+      "spentUsd": 0.021983,
+      "source": "bench/results/continuity-opencode-live.json"
+    },
+    {
+      "path": "continuity-opencode-neural-on.json",
+      "sha256": "cec228df23fb0a76b60c3871b8bd91a0a6de23dd27a610ef76b8d3fff5307bb7",
+      "bytes": 1491,
+      "kind": "report",
+      "sourceKind": "live",
+      "model": "deepseek/deepseek-flash",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/continuity-opencode.ts --live --max-cost-usd=0.2 --json",
+      "args": {
+        "live": true,
+        "maxCostUsd": 0.2
+      },
+      "date": null,
+      "budgetUsd": 0.2,
+      "spentUsd": 0.007323,
+      "source": "bench/results/continuity-opencode-neural-on.json"
+    },
+    {
+      "path": "models/attention-nn-v1.json",
+      "sha256": "0a50123843e5b15245c1bb9eb15c9c64215234cb297883f0b937fec7f804c2b0",
+      "bytes": 10952,
+      "kind": "model",
+      "sourceKind": "synthetic-llm",
+      "model": "attention-nn",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dir=bench/results/attention-synth-full --epochs=20 --hidden=24 --out=~/.memd/models/attention-nn-v1.json",
+      "args": {
+        "dir": "bench/results/attention-synth-full",
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T02:49:44.285Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "~/.memd/models/attention-nn-v1.json"
+    },
+    {
+      "path": "models/attention-nn.json",
+      "sha256": "b4fb451592ac53fa7aeca3c720f5b42a22541f2fcfb0dbfa6754772cb143dda0",
+      "bytes": 10942,
+      "kind": "model",
+      "sourceKind": "synthetic-llm",
+      "model": "attention-nn",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/attention-nn.ts --dir=bench/results/attention-synth-combined --epochs=20 --hidden=24 --out=~/.memd/models/attention-nn.json",
+      "args": {
+        "dir": "bench/results/attention-synth-combined",
+        "epochs": 20,
+        "hidden": 24
+      },
+      "date": "2026-12-16T03:13:18.629Z",
+      "budgetUsd": null,
+      "spentUsd": null,
+      "source": "~/.memd/models/attention-nn.json"
+    },
+    {
+      "path": "p206-live-real.json",
+      "sha256": "1e951443f587e3b118b3931df8dc2151601d0ac425ee952b731431038ea33889",
+      "bytes": 104410,
+      "kind": "report",
+      "sourceKind": "live",
+      "model": "deepseek/deepseek-flash",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/p2-06-opencode.ts --live --groups=A,B,C --tasks=sec03,rag01 --repetitions=3 --order=rotate --max-cost-usd=3 --json --out-report=bench/results/p206-live-real.json",
+      "args": {
+        "live": true,
+        "groups": "A,B,C",
+        "tasks": "sec03,rag01",
+        "repetitions": 3,
+        "order": "rotate",
+        "maxCostUsd": 3
+      },
+      "date": null,
+      "budgetUsd": 3,
+      "spentUsd": 0.160973,
+      "source": "bench/results/p206-live-real.json"
+    },
+    {
+      "path": "p206-pilot-abc.json",
+      "sha256": "312cbf69d9973279c52c7347a31d6213e0638317530893ab4003be18e37dae97",
+      "bytes": 51922,
+      "kind": "report",
+      "sourceKind": "live",
+      "model": "deepseek/deepseek-flash",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/p2-06-opencode.ts --live --groups=A,B,C --tasks=cart,ledger,discount --repetitions=2 --order=rotate --max-cost-usd=1 --json --out-report=bench/results/p206-pilot-abc.json",
+      "args": {
+        "live": true,
+        "groups": "A,B,C",
+        "tasks": "cart,ledger,discount",
+        "repetitions": 2,
+        "order": "rotate",
+        "maxCostUsd": 1
+      },
+      "date": null,
+      "budgetUsd": 1,
+      "spentUsd": 0.100546,
+      "source": "bench/results/p206-pilot-abc.json"
+    },
+    {
+      "path": "p206-smoke-cart-paid.json",
+      "sha256": "b1c74e1002de8bf0462ba1fce4bfb290d73bbc99d4bfcf0f510a3e417d20eeda",
+      "bytes": 14960,
+      "kind": "report",
+      "sourceKind": "live",
+      "model": "deepseek/deepseek-flash",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/p2-06-opencode.ts --live --groups=A,B,C --tasks=cart --repetitions=1 --order=rotate --max-cost-usd=0.5 --json --out-report=bench/results/p206-smoke-cart-paid.json",
+      "args": {
+        "live": true,
+        "groups": "A,B,C",
+        "tasks": "cart",
+        "repetitions": 1,
+        "order": "rotate",
+        "maxCostUsd": 0.5
+      },
+      "date": null,
+      "budgetUsd": 0.5,
+      "spentUsd": 0.018979,
+      "source": "bench/results/p206-smoke-cart-paid.json"
+    },
+    {
+      "path": "p206-smoke-cart.json",
+      "sha256": "c96cafb3cee82cdcf4f2732d17b91cfe2ba2359c2bca372841a5dcd6ad6f932c",
+      "bytes": 10905,
+      "kind": "report",
+      "sourceKind": "live",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "commit": "47a1911939efb08a054f1fdc88c8958ee94730f7",
+      "command": "bun bench/p2-06-opencode.ts --live --groups=A,B,C --tasks=cart --repetitions=1 --order=rotate --max-cost-usd=0 --json --out-report=bench/results/p206-smoke-cart.json",
+      "args": {
+        "live": true,
+        "groups": "A,B,C",
+        "tasks": "cart",
+        "repetitions": 1,
+        "order": "rotate",
+        "maxCostUsd": 0
+      },
+      "date": null,
+      "budgetUsd": 0,
+      "spentUsd": 0,
+      "source": "bench/results/p206-smoke-cart.json"
+    }
+  ],
+  "datasets": [
+    {
+      "path": "bench/results/attention-synth-adversarial/projects.jsonl",
+      "bytes": 1678629,
+      "lines": 131,
+      "sha256": "ff9140247ee63b324ec67595899cd3593bedb45f8f8b53f9eed7d2bddf9cee98",
+      "regenerate": "bun bench/attention-data-gen.ts --suite=adversarial --dir=bench/results/attention-synth-adversarial"
+    },
+    {
+      "path": "bench/results/attention-synth-combined/projects.jsonl",
+      "bytes": 32103711,
+      "lines": 7968,
+      "sha256": "f610de294e64d95b5dbb39032e0f710700798e19a607f4ee16b2910d8b8e5eda",
+      "regenerate": "bun bench/attention-data-gen.ts --suite=default --dir=bench/results/attention-synth-full && bun bench/attention-data-gen.ts --suite=default --dir=bench/results/attention-synth-rl && cat bench/results/attention-synth-full/projects.jsonl bench/results/attention-synth-rl/projects.jsonl > bench/results/attention-synth-combined/projects.jsonl"
+    },
+    {
+      "path": "bench/results/attention-synth-complex/projects.jsonl",
+      "bytes": 29253777,
+      "lines": 1177,
+      "sha256": "e07cd7ab5b80e1fb82c348a97e0e37ca22ed8862d6d64f7e39f37e0c8fd22bd1",
+      "regenerate": "bun bench/attention-data-gen.ts --suite=complex --dir=bench/results/attention-synth-complex"
+    },
+    {
+      "path": "bench/results/attention-synth-full/projects.jsonl",
+      "bytes": 27160568,
+      "lines": 6748,
+      "sha256": "078c01813ee73b5fd89fb5ee17ca06c9c4cf32958dad664ded1380297d32bf72",
+      "regenerate": "bun bench/attention-data-gen.ts --suite=default --dir=bench/results/attention-synth-full"
+    },
+    {
+      "path": "bench/results/attention-synth-pilot/projects.jsonl",
+      "bytes": 132512,
+      "lines": 32,
+      "sha256": "990c59be56fe11e9eff68b61d448fe7dd60f2671cd33acea1f86cb1d9ee27fcd",
+      "regenerate": "bun bench/attention-data-gen.ts --suite=default --dir=bench/results/attention-synth-pilot"
+    },
+    {
+      "path": "bench/results/attention-synth-pilot2/projects.jsonl",
+      "bytes": 104500,
+      "lines": 28,
+      "sha256": "3c2d1f70dfcf3e4046729530673f45095b2825f52fdb268d588bd69d32aca532",
+      "regenerate": "bun bench/attention-data-gen.ts --suite=default --dir=bench/results/attention-synth-pilot2"
+    },
+    {
+      "path": "bench/results/attention-synth-rl/projects.jsonl",
+      "bytes": 4943143,
+      "lines": 1220,
+      "sha256": "f577943c01d1d19ebc94ba82cfb4c2318530c6e3cc2b9c3cc847c07a9a50aa67",
+      "regenerate": "bun bench/attention-data-gen.ts --suite=default --dir=bench/results/attention-synth-rl"
+    },
+    {
+      "path": "bench/results/attention-synth-trajectory/projects.jsonl",
+      "bytes": 1738589,
+      "lines": 111,
+      "sha256": "b175f5f5121ee72c9788714a7a239a851ffd40d5ffe87afcb864257cc65c7ac1",
+      "regenerate": "bun bench/attention-data-gen.ts --suite=trajectory --dir=bench/results/attention-synth-trajectory"
+    },
+    {
+      "path": "bench/results/attention-synth-validation/projects.jsonl",
+      "bytes": 1092244,
+      "lines": 91,
+      "sha256": "1864a1c72c3ccaaac8974aef3a7831560e018e382bd07d6a8d4f9fb6e2086b22",
+      "regenerate": "bun bench/attention-data-gen.ts --suite=validation --dir=bench/results/attention-synth-validation"
+    }
+  ]
+}

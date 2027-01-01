@@ -1,0 +1,168 @@
+{
+  "benchmark": "continuity-opencode",
+  "live": true,
+  "model": "deepseek/deepseek-flash",
+  "passed": true,
+  "maxCostUsd": 0.3,
+  "spentUsd": 0.021983,
+  "gates": [
+    {
+      "name": "without_continuity_measured",
+      "value": 1,
+      "threshold": 1,
+      "op": "==",
+      "passed": true
+    },
+    {
+      "name": "with_continuity_measured",
+      "value": 1,
+      "threshold": 1,
+      "op": "==",
+      "passed": true
+    },
+    {
+      "name": "continuity_acceptance",
+      "value": 1,
+      "threshold": 0.8,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "continuity_non_worse_acceptance",
+      "value": 1,
+      "threshold": 1,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "continuity_reduces_tokens_ratio",
+      "value": 0.607,
+      "threshold": 0.2,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "continuity_reduces_steps",
+      "value": 6,
+      "threshold": 2,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "continuity_reduces_cost",
+      "value": 0.009121,
+      "threshold": 0.001,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "continuity_reduces_time",
+      "value": 8205,
+      "threshold": 5000,
+      "op": ">=",
+      "passed": true
+    },
+    {
+      "name": "seed_state_ready",
+      "value": 1,
+      "threshold": 1,
+      "op": "==",
+      "passed": true
+    },
+    {
+      "name": "seed_snapshot_ready",
+      "value": 1,
+      "threshold": 1,
+      "op": "==",
+      "passed": true
+    },
+    {
+      "name": "cost_within_cap",
+      "value": 0.021983,
+      "threshold": 0.3,
+      "op": "<=",
+      "passed": true
+    }
+  ],
+  "deltas": {
+    "score": 0,
+    "tokens": 41507,
+    "tokenReductionRatio": 0.607,
+    "steps": 6,
+    "costUsd": 0.009121,
+    "durationMs": 8205
+  },
+  "results": [
+    {
+      "mode": "without_continuity",
+      "agent": "build",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 42065,
+      "steps": 21,
+      "toolEvents": 36,
+      "tokens": {
+        "input": 64939,
+        "output": 3462,
+        "cacheRead": 818944,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.015552,
+      "sessionID": "ses_d833aa96affeFvbDEUHUkcokso",
+      "acceptance": {
+        "criteria": {
+          "module_export": true,
+          "total_cents": true,
+          "item_count": true,
+          "integer_cents": true,
+          "tests_exit0": true
+        },
+        "score": 1,
+        "passed": true,
+        "testsExitCode": 0
+      },
+      "seed": {
+        "mode": "without_continuity"
+      },
+      "errors": []
+    },
+    {
+      "mode": "with_continuity",
+      "agent": "software-engineer",
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 33860,
+      "steps": 15,
+      "toolEvents": 18,
+      "tokens": {
+        "input": 23747,
+        "output": 3147,
+        "cacheRead": 132224,
+        "cacheWrite": 0
+      },
+      "costUsd": 0.006431,
+      "sessionID": "ses_d833a0275ffeKWpxi9005BQ7yE",
+      "acceptance": {
+        "criteria": {
+          "module_export": true,
+          "total_cents": true,
+          "item_count": true,
+          "integer_cents": true,
+          "tests_exit0": true
+        },
+        "score": 1,
+        "passed": true,
+        "testsExitCode": 0
+      },
+      "seed": {
+        "mode": "with_continuity",
+        "projectID": "prj_e51a5c949be0c0a01afad379",
+        "planID": "plan_b7497379188e4cffb797",
+        "workID": "step:plan_b7497379188e4cffb797:step_c1b7133d84b24defac87",
+        "suspended": true,
+        "snapshotVersion": 7
+      },
+      "errors": []
+    }
+  ]
+}

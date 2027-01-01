@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "identity": "v09:synthetic-specializations",
+  "family": "v0.9-synthetic-deterministic",
+  "benchmark": "synthetic-specializations",
+  "protocolVersion": "1.0",
+  "nowMs": 1797854400000,
+  "seed": "seed-42",
+  "command": "bun bench/synthetic-specializations.ts --json",
+  "sourceRevision": {
+    "baseCommit": "e328e89a5c37f2a8be78ec1a3cceeb04a2b8f2be",
+    "baseDescription": "v0.8 E10 checkpoint (e328e89)",
+    "worktreeState": "uncommitted-v0.9",
+    "artifactCommit": null,
+    "note": "Artefatos gerados no worktree v0.9 (E-SPAWN/E11–E14) sobre a base e328e89, sem commit próprio; nenhum commit é reivindicado para estes baselines."
+  },
+  "comparability": {
+    "family": "v0.9-synthetic-deterministic",
+    "scope": "baseline congelado determinístico/offline da suíte v0.9 (E12/E13/E14) em cenários sintéticos controlados",
+    "comparableWith": [
+      "mesmo benchmark, mesma protocolVersion, mesmos cenários sintéticos (nowMs/seed fixos) e mesma métrica/gate deste baseline"
+    ],
+    "notComparableWith": [
+      "baseline congelado E10 do alias-recall (fixture 28/28) — família E10 separada, benchmark e fixture distintos",
+      "baselines históricos/live (ex.: alias-recall E9 em cópia do banco real) — dados não sintéticos, fora desta família",
+      "outros benchmarks v0.9 (projeto-h-eval, synthetic-specializations, synthetic-strategies-attention) entre si — cenários, protocolos e métricas distintos"
+    ],
+    "requires": [
+      "mesmo benchmark",
+      "mesma protocolVersion",
+      "mesmos cenários sintéticos (nowMs/seed fixos)",
+      "mesma métrica/gate"
+    ],
+    "noCognitiveGainClaim": true,
+    "syntheticData": true,
+    "offline": true,
+    "live": false,
+    "historical": false
+  },
+  "limits": [
+    "Cenário sintético controlado em Store(':memory:') com relógio fixo; não representa sessões reais, produção ou OpenCode.",
+    "Sem LLM, rede ou escrita no estado oficial (~/.memd); llmCalls=0, networkCalls=0.",
+    "Dado sintético não é prova/evidência real (evidence=false, isProof=false); não há alegação de ganho cognitivo.",
+    "Métricas de tokens, isolamento e separação de prova valem apenas para os cenários pré-registrados deste benchmark.",
+    "Baseline congelado v0.9 (família v0.9-synthetic-deterministic): não comparável ao baseline E10 do alias-recall nem a medições históricas/live; dados sintéticos, sem alegação de ganho cognitivo."
+  ],
+  "projection": {
+    "benchmark": "synthetic-specializations",
+    "protocolVersion": "1.0",
+    "nowMs": 1797854400000,
+    "seed": "seed-42",
+    "seedPolicy": "seed base 'seed-42'; cenários usam seed-<id> e relógio fixo (FIXED_NOW)",
+    "reportHash": "91921d03c8e9c725f5abd7f9c3ecb7fe4c09325b8a3956aa2c8ce7fdaea47b4c",
+    "reportManifest": null,
+    "metrics": {
+      "scenarios": [
+        {
+          "id": "builder-verify-before-claim",
+          "role": "builder",
+          "statement": "Rodar typecheck e testes antes de declarar a entrega como concluída."
+        },
+        {
+          "id": "planner-scope-before-plan",
+          "role": "planner",
+          "statement": "Delimitar escopo e critérios de aceite antes de detalhar o plano."
+        },
+        {
+          "id": "se-evidence-before-memory",
+          "role": "software-engineer",
+          "statement": "Registrar memória apenas após confirmar evidência real e separar hipóteses."
+        }
+      ],
+      "proposals": {
+        "valid": 3,
+        "validCreated": 3,
+        "idempotentReused": 3,
+        "rejected": 17,
+        "rejectedByReason": {
+          "role_invalido": 2,
+          "kind_invalido": 1,
+          "scope_invalido": 1,
+          "projectID_obrigatorio_para_scope_project": 1,
+          "origem_generator_invalida": 1,
+          "origem_sourceLabel_invalida": 1,
+          "protocolo_nao_suportado": 1,
+          "cenario_ausente": 1,
+          "cenario_nao_preregistrado": 1,
+          "cenario_papel_incompativel": 1,
+          "seed_invalida": 1,
+          "conteudo_vazio": 1,
+          "conteudo_sensivel": 1,
+          "orcamento_invalido": 1,
+          "orcamento_declarado_excede_teto": 1,
+          "orcamento_excedido": 1
+        },
+        "unexpectedRejections": []
+      },
+      "tokens": {
+        "textBudgetTokens": 120,
+        "compactBudgetTokens": 80,
+        "maxScenarioTokens": 120,
+        "scenarioMaxTokensRespected": true,
+        "tightCapTokens": 20,
+        "tightCapIncluded": 0,
+        "tightCapOmitted": 2,
+        "textUnchangedAtTightCap": true,
+        "fullCapIncluded": 2,
+        "fullCapOmitted": 0,
+        "prefixPreserved": true,
+        "noteIDsUnchanged": true,
+        "noTruncation": true,
+        "directTightBudgetIncluded": 0,
+        "directTightBudgetOmitted": 2,
+        "directTightBudgetAllOrNothing": true,
+        "directFullUsedTokens": 101
+      },
+      "isolation": {
+        "roleScopedBuilderForBuilder": 1,
+        "roleScopedPlannerForBuilder": 0,
+        "proposedNotInjected": true,
+        "builderBlockHasBuilder": true,
+        "builderBlockExcludesPlanner": true,
+        "plannerBlockHasPlanner": true,
+        "plannerBlockExcludesBuilder": true,
+        "projectScopedInOwnProject": true,
+        "projectScopedLeakedToOtherProject": false,
+        "unvalidatedStoreSameTextAsBaseline": true,
+        "unvalidatedStoreSameHashAsBaseline": true,
+        "retireRemovesFromValidated": true,
+        "retirePreservesRow": true,
+        "retireLedgerAudited": true
+      },
+      "proofSeparation": {
+        "syntheticInNotes": 0,
+        "syntheticInToolEvidence": 0,
+        "syntheticSearchHits": 0,
+        "syntheticInRealSpecializations": 0,
+        "syntheticInAgentSpecializations": 0,
+        "acceptanceVerifiedWithSynthetic": false,
+        "acceptanceInvalidSyntheticRefs": 2,
+        "outcomeCreditedSyntheticIDs": 0,
+        "memoryUtilityForSynthetic": 0,
+        "memoryFoundWithSynthetic": false,
+        "inputLabeledSynthetic": true,
+        "inputLabeledNotProof": true
+      },
+      "determinism": {
+        "sameInputSameIDAcrossStores": true,
+        "sameInputSameFingerprintAcrossStores": true,
+        "sameInputSameHashAcrossStores": true,
+        "fingerprintRecomputed": true,
+        "reproposalIdempotentCount": 1,
+        "fixedIds": [
+          "synspec_e31137905e664f5e"
+        ]
+      },
+      "flags": {
+        "syntheticData": true,
+        "evidence": false,
+        "isProof": false,
+        "offline": true,
+        "llmCalls": 0,
+        "networkCalls": 0
+      }
+    },
+    "gates": {
+      "total": 46,
+      "passed": 46,
+      "failed": 0,
+      "failedNames": [],
+      "allPassed": true
+    },
+    "passed": true,
+    "reproducible": true
+  },
+  "hash": "a458cb053a494bf34c690001b8f794072262a07f7b0833d27740eff19b4866e3"
+}
